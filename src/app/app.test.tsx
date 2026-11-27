@@ -230,6 +230,7 @@ describe('failure screens', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Ошибка конфигурации демо' })).toBeVisible();
     expect(screen.getByText(/название бренда/)).toBeVisible();
+    expect(screen.getByText(DEMO_STRIP_TEXT)).toBeVisible();
     expect(screen.getByRole('button', { name: 'Перезагрузить страницу' })).toBeVisible();
   });
 

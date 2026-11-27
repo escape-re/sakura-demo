@@ -1,4 +1,4 @@
-import { DEMO_STRIP_TEXT } from './copy';
+import { DemoStrip } from '../components/DemoStrip';
 
 interface ConfigErrorScreenProps {
   readonly issues: readonly string[];
@@ -11,9 +11,7 @@ interface ConfigErrorScreenProps {
 export function ConfigErrorScreen({ issues }: ConfigErrorScreenProps) {
   return (
     <div className="min-h-screen bg-paper text-ink">
-      <div className="bg-hero px-3 py-2 text-center text-xs leading-snug text-paper sm:text-sm">
-        <p>{DEMO_STRIP_TEXT}</p>
-      </div>
+      <DemoStrip />
       <main className="mx-auto w-full max-w-2xl px-4 py-16">
         <h1 className="font-display text-3xl font-semibold leading-tight sm:text-4xl">
           Ошибка конфигурации демо

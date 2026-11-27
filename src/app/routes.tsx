@@ -13,6 +13,7 @@ import { OrderPage } from '../pages/OrderPage';
 import { PaymentPage } from '../pages/PaymentPage';
 import { PrivacyPage } from '../pages/PrivacyPage';
 import { ReviewsPage } from '../pages/ReviewsPage';
+import { CartModeOnly, FeatureRoute } from './guards';
 
 interface AppRoutesProps {
   readonly config: SiteConfig;
@@ -24,7 +25,6 @@ interface AppRoutesProps {
  */
 export function AppRoutes({ config }: AppRoutesProps) {
   const { features } = config;
-  const phoneOnly = features.orderMode === 'phone-only';
 
   return (
     <Routes>
@@ -32,29 +32,56 @@ export function AppRoutes({ config }: AppRoutesProps) {
       <Route path="/menu" element={<Navigate to="/menu/sushi" replace />} />
       <Route path="/menu/:category" element={<MenuPage config={config} />} />
       <Route path="/menu/:category/:subcategory" element={<MenuPage config={config} />} />
-      <Route path="/cart" element={phoneOnly ? <Navigate to="/" replace /> : <CartPage config={config} />} />
+      <Route
+        path="/cart"
+        element={
+          <CartModeOnly config={config}>
+            <CartPage config={config} />
+          </CartModeOnly>
+        }
+      />
       <Route
         path="/checkout"
-        element={phoneOnly ? <Navigate to="/" replace /> : <CheckoutPage config={config} />}
+        element={
+          <CartModeOnly config={config}>
+            <CheckoutPage config={config} />
+          </CartModeOnly>
+        }
       />
       <Route
         path="/payment"
-        element={phoneOnly ? <Navigate to="/" replace /> : <PaymentPage config={config} />}
+        element={
+          <CartModeOnly config={config}>
+            <PaymentPage config={config} />
+          </CartModeOnly>
+        }
       />
       <Route
         path="/order/:number"
-        element={phoneOnly ? <Navigate to="/" replace /> : <OrderPage config={config} />}
+        element={
+          <CartModeOnly config={config}>
+            <OrderPage config={config} />
+          </CartModeOnly>
+        }
       />
       <Route
         path="/reviews"
-        element={features.reviews ? <ReviewsPage config={config} /> : <NotFoundPage config={config} />}
+        element={
+          <FeatureRoute config={config} enabled={features.reviews}>
+            <ReviewsPage config={config} />
+          </FeatureRoute>
+        }
       />
       <Route path="/about" element={<AboutPage config={config} />} />
       <Route path="/contacts" element={<ContactsPage config={config} />} />
       <Route path="/privacy" element={<PrivacyPage config={config} />} />
       <Route
         path="/admin"
-        element={features.demoAdmin ? <AdminPage config={config} /> : <NotFoundPage config={config} />}
+        element={
+          <FeatureRoute config={config} enabled={features.demoAdmin}>
+            <AdminPage config={config} />
+          </FeatureRoute>
+        }
       />
       <Route path="*" element={<NotFoundPage config={config} />} />
     </Routes>
