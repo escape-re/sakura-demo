@@ -1,5 +1,6 @@
 import { BrowserRouter } from 'react-router-dom';
 
+import { CartProvider } from '../cart/CartProvider';
 import type { SiteConfig } from '../config/site';
 import { AppLayout } from './AppLayout';
 import { AppRoutes } from './routes';
@@ -14,9 +15,11 @@ interface AppProps {
 /** Router-free root: the test helper mounts it inside a memory router. */
 export function AppContent({ config }: AppProps) {
   return (
-    <AppLayout config={config}>
-      <AppRoutes config={config} />
-    </AppLayout>
+    <CartProvider config={config}>
+      <AppLayout config={config}>
+        <AppRoutes config={config} />
+      </AppLayout>
+    </CartProvider>
   );
 }
 

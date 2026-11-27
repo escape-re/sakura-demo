@@ -64,7 +64,7 @@ describe('app shell', () => {
       'href',
       `tel:${firstPhone.tel}`,
     );
-    expect(within(header).queryByRole('link', { name: /корзин/i })).toBeNull();
+    expect(within(header).getByRole('link', { name: /Корзина/ })).toHaveAttribute('href', '/cart');
     expect(within(header).queryByRole('link', { name: /демо-админ/i })).toBeNull();
   });
 

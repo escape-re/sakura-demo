@@ -1,7 +1,9 @@
 import { Link } from 'react-router-dom';
 
 import { buildNavItems } from '../app/navigation';
+import { useCart } from '../cart/CartProvider';
 import type { SiteConfig } from '../config/site';
+import { formatPositionCount } from '../lib/format';
 import { BrandMark } from './BrandMark';
 
 interface SiteHeaderProps {
@@ -11,6 +13,8 @@ interface SiteHeaderProps {
 export function SiteHeader({ config }: SiteHeaderProps) {
   const navItems = buildNavItems(config);
   const primaryPhone = config.brand.phones.at(0);
+  const showCart = config.features.orderMode === 'cart';
+  const { menuItemCount } = useCart();
 
   return (
     <header className="border-b border-ink/10 bg-paper">
@@ -44,7 +48,42 @@ export function SiteHeader({ config }: SiteHeaderProps) {
               Позвонить
             </a>
           ) : null}
-          {/* The cart entry point goes into this slot in ticket #4. */}
+          {showCart ? (
+            <>
+              <Link
+                to="/cart"
+                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 bg-paper-raised px-3 text-sm font-medium text-ink transition-colors hover:border-ink"
+              >
+                <svg
+                  viewBox="0 0 24 24"
+                  className="h-5 w-5"
+                  fill="none"
+                  stroke="currentColor"
+                  strokeWidth="1.8"
+                  strokeLinecap="round"
+                  strokeLinejoin="round"
+                  aria-hidden="true"
+                  focusable="false"
+                >
+                  <path d="M4 5h2l2.2 10.2a2 2 0 0 0 2 1.6h6.4a2 2 0 0 0 2-1.6L20 8H7" />
+                  <circle cx="10" cy="20" r="1" />
+                  <circle cx="17" cy="20" r="1" />
+                </svg>
+                <span>Корзина</span>
+                <span
+                  aria-hidden="true"
+                  className="inline-flex min-w-6 items-center justify-center rounded-full bg-vermilion px-1.5 text-xs font-semibold tabular-nums text-on-vermilion"
+                >
+                  {menuItemCount}
+                </span>
+              </Link>
+              <span aria-live="polite" aria-atomic="true" className="sr-only">
+                {menuItemCount === 0
+                  ? 'Корзина пуста'
+                  : `В корзине ${formatPositionCount(menuItemCount)}`}
+              </span>
+            </>
+          ) : null}
         </div>
       </div>
     </header>

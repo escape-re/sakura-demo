@@ -2,6 +2,7 @@ import { useCallback, useState } from 'react';
 import { Link, useParams } from 'react-router-dom';
 
 import { usePageTitle } from '../app/use-page-title';
+import { useCart } from '../cart/CartProvider';
 import { MenuCard } from '../components/menu/MenuCard';
 import { MenuItemDialog } from '../components/menu/MenuItemDialog';
 import type { SiteConfig } from '../config/site';
@@ -50,11 +51,18 @@ interface MenuViewProps {
 function MenuView({ config, resolved }: MenuViewProps) {
   usePageTitle(config, 'Меню');
 
+  const { addMenuItem } = useCart();
   const [openItemId, setOpenItemId] = useState<string | null>(null);
   const openItem = resolved.items.find((item) => item.id === openItemId) ?? null;
 
   const handleOpen = useCallback((item: MenuItem) => setOpenItemId(item.id), []);
   const handleClose = useCallback(() => setOpenItemId(null), []);
+
+  const canAddToCart = config.features.orderMode === 'cart';
+  const handleAdd = useCallback(
+    (item: MenuItem, quantity = 1) => addMenuItem(item.id, quantity),
+    [addMenuItem],
+  );
 
   return (
     <section className="mx-auto w-full max-w-6xl px-4 py-10 sm:py-14">
@@ -125,12 +133,22 @@ function MenuView({ config, resolved }: MenuViewProps) {
       <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
         {resolved.items.map((item) => (
           <li key={item.id} className="min-w-0">
-            <MenuCard item={item} onOpen={handleOpen} />
+            <MenuCard
+              item={item}
+              onOpen={handleOpen}
+              onAdd={canAddToCart ? handleAdd : undefined}
+            />
           </li>
         ))}
       </ul>
 
-      {openItem !== null ? <MenuItemDialog item={openItem} onClose={handleClose} /> : null}
+      {openItem !== null ? (
+        <MenuItemDialog
+          item={openItem}
+          onClose={handleClose}
+          onAdd={canAddToCart ? handleAdd : undefined}
+        />
+      ) : null}
     </section>
   );
 }
