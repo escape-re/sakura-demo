@@ -2,6 +2,7 @@ import { BrowserRouter } from 'react-router-dom';
 
 import { CartProvider } from '../cart/CartProvider';
 import type { SiteConfig } from '../config/site';
+import { OrdersProvider } from '../orders/OrdersProvider';
 import { AppLayout } from './AppLayout';
 import { AppRoutes } from './routes';
 
@@ -16,9 +17,11 @@ interface AppProps {
 export function AppContent({ config }: AppProps) {
   return (
     <CartProvider config={config}>
-      <AppLayout config={config}>
-        <AppRoutes config={config} />
-      </AppLayout>
+      <OrdersProvider>
+        <AppLayout config={config}>
+          <AppRoutes config={config} />
+        </AppLayout>
+      </OrdersProvider>
     </CartProvider>
   );
 }
