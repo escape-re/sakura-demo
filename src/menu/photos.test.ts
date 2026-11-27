@@ -14,7 +14,7 @@ import {
   type Photo,
 } from './index';
 
-/** Independent catalogue of the 26 processed originals from `.agent-notes/photos`. */
+/** Independent catalogue of the 21 processed originals documented in `docs/photo-credits.md`. */
 const EXPECTED_SLUGS = [
   'hero-sushi-platter',
   'cat-sushi-nigiri',
@@ -37,11 +37,6 @@ const EXPECTED_SLUGS = [
   'item-sushi-ikura',
   'item-sushi-crab',
   'item-chuka-salad',
-  'alt-hero-dark',
-  'alt-philly-roll',
-  'alt-california-square',
-  'alt-rolls-overhead',
-  'alt-salmon-roll-clean',
 ] as const;
 
 const PHOTOS_DIR = resolve(process.cwd(), 'src/assets/photos');
@@ -67,7 +62,7 @@ function allPhotos(): readonly Photo[] {
 }
 
 describe('photo manifest', () => {
-  it('covers exactly the 26 documented slugs', () => {
+  it('covers exactly the 21 documented slugs', () => {
     expect([...PHOTO_SLUGS].sort()).toEqual([...EXPECTED_SLUGS].sort());
     expect(Object.keys(PHOTO_ASSETS)).toHaveLength(EXPECTED_SLUGS.length);
   });

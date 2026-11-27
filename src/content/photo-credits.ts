@@ -1,10 +1,10 @@
 /**
- * Photo attributions for the 26 local Wikimedia Commons originals.
+ * Photo attributions for the 21 local Wikimedia Commons originals.
  *
- * The same typed list feeds the privacy page section `#photo-credits` and
- * `docs/photo-credits.md`, so the documentation and the live attribution cannot
- * drift apart. Authors, titles and licences come from
- * `.agent-notes/photos/catalog.md` and were not invented here.
+ * This typed list is the single source of truth: it feeds the privacy page
+ * section `#photo-credits` and `docs/photo-credits.md`, and the documentation
+ * test fails when the two drift apart. Authors, titles and licences came from
+ * the Wikimedia Commons file pages and were not invented here.
  */
 
 import type { PhotoSlug } from '../menu';
@@ -210,40 +210,5 @@ export const PHOTO_CREDITS: readonly PhotoCredit[] = [
     'Benoît Prieur',
     'CC0 1.0',
     'https://commons.wikimedia.org/wiki/File:Salade_wakame_(Paris).JPG',
-  ),
-  photoCredit(
-    'alt-hero-dark',
-    'Teriyaki Chicken Sushi Roll and Avocado and Prawn Tempura Sushi Rolls - Sakura Kaiten Sushi',
-    'Alpha',
-    'CC BY-SA 2.0',
-    'https://commons.wikimedia.org/wiki/File:Teriyaki_Chicken_Sushi_Roll_and_Avocado_and_Prawn_Tempura_Sushi_Rolls_-_Sakura_Kaiten_Sushi.jpg',
-  ),
-  photoCredit(
-    'alt-philly-roll',
-    'Philly roll',
-    'Quinn Dombrowski',
-    'CC BY-SA 2.0',
-    'https://commons.wikimedia.org/wiki/File:Philly_roll.jpg',
-  ),
-  photoCredit(
-    'alt-california-square',
-    'California Crab Sushi Roll',
-    'Satdeep Gill',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:California_Crab_Sushi_Roll.jpg',
-  ),
-  photoCredit(
-    'alt-rolls-overhead',
-    'Sushi in Arabia 1',
-    'Marifer Veloz',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:Sushi_in_Arabia_1.jpg',
-  ),
-  photoCredit(
-    'alt-salmon-roll-clean',
-    'Sushi mit Lachs (26545054116)',
-    'Tim Reckmann',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Sushi_mit_Lachs_(26545054116).jpg',
   ),
 ];

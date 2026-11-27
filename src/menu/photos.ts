@@ -10,7 +10,6 @@
 import type {
   MenuCategoryId,
   MenuItem,
-  MenuItemPhoto,
   MenuSubcategoryId,
   Photo,
   PhotoSlug,
@@ -58,16 +57,6 @@ import sushiCrabSmall from '../assets/photos/item-sushi-crab-600.webp';
 import sushiCrabLarge from '../assets/photos/item-sushi-crab-1200.webp';
 import chukaSaladSmall from '../assets/photos/item-chuka-salad-600.webp';
 import chukaSaladLarge from '../assets/photos/item-chuka-salad-1200.webp';
-import altHeroSmall from '../assets/photos/alt-hero-dark-600.webp';
-import altHeroLarge from '../assets/photos/alt-hero-dark-1200.webp';
-import altPhillySmall from '../assets/photos/alt-philly-roll-600.webp';
-import altPhillyLarge from '../assets/photos/alt-philly-roll-1200.webp';
-import altCaliforniaSmall from '../assets/photos/alt-california-square-600.webp';
-import altCaliforniaLarge from '../assets/photos/alt-california-square-1200.webp';
-import altRollsSmall from '../assets/photos/alt-rolls-overhead-600.webp';
-import altRollsLarge from '../assets/photos/alt-rolls-overhead-1200.webp';
-import altSalmonSmall from '../assets/photos/alt-salmon-roll-clean-600.webp';
-import altSalmonLarge from '../assets/photos/alt-salmon-roll-clean-1200.webp';
 
 const PHOTO_WIDTH = 1200;
 const PHOTO_HEIGHT = 900;
@@ -84,7 +73,7 @@ function photo(slug: PhotoSlug, small: string, large: string, alt: string): Phot
 }
 
 /**
- * All 26 processed originals. The record is keyed by the documented slug, so a
+ * All 21 processed originals. The record is keyed by the documented slug, so a
  * missing asset or an untyped slug is a compile error.
  */
 export const PHOTO_ASSETS = {
@@ -214,36 +203,6 @@ export const PHOTO_ASSETS = {
     chukaSaladLarge,
     'Салат чука с кунжутом в белой пиале',
   ),
-  'alt-hero-dark': photo(
-    'alt-hero-dark',
-    altHeroSmall,
-    altHeroLarge,
-    'Ролл под соусом на чёрной тарелке',
-  ),
-  'alt-philly-roll': photo(
-    'alt-philly-roll',
-    altPhillySmall,
-    altPhillyLarge,
-    'Кусок ролла с лососем и сливочным сыром',
-  ),
-  'alt-california-square': photo(
-    'alt-california-square',
-    altCaliforniaSmall,
-    altCaliforniaLarge,
-    'Калифорния-ролл на квадратной тарелке с соевым соусом',
-  ),
-  'alt-rolls-overhead': photo(
-    'alt-rolls-overhead',
-    altRollsSmall,
-    altRollsLarge,
-    'Роллы на деревянной доске, вид сверху',
-  ),
-  'alt-salmon-roll-clean': photo(
-    'alt-salmon-roll-clean',
-    altSalmonSmall,
-    altSalmonLarge,
-    'Ролл с лососем и авокадо на белом фоне',
-  ),
 } satisfies Record<PhotoSlug, Photo>;
 
 /** Every processed slug, in catalogue order. */
@@ -267,7 +226,7 @@ const MENU_ITEM_PHOTO_SLUGS: Readonly<Partial<Record<string, PhotoSlug>>> = {
 };
 
 /** Resolves the photo for a menu item, or `null` for the branded placeholder. */
-export function resolveMenuItemPhoto(item: Pick<MenuItem, 'id'>): MenuItemPhoto | null {
+export function resolveMenuItemPhoto(item: Pick<MenuItem, 'id'>): Photo | null {
   const slug = MENU_ITEM_PHOTO_SLUGS[item.id];
 
   return slug === undefined ? null : PHOTO_ASSETS[slug];

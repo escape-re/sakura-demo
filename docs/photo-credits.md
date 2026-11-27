@@ -1,12 +1,12 @@
 # Атрибуции фотографий
 
-Все 26 фотографий демо «Сакура» скачаны с [Wikimedia Commons](https://commons.wikimedia.org/) и обработаны локально. Таблица повторяет данные из `src/content/photo-credits.ts`, которые отображаются в разделе `#photo-credits` на странице [политики](../src/pages/PrivacyPage.tsx).
+Все 21 фотография демо «Сакура» скачана с [Wikimedia Commons](https://commons.wikimedia.org/) и обработана локально. Единственный источник данных — `src/content/photo-credits.ts`: он же наполняет раздел `#photo-credits` на странице [политики](../src/pages/PrivacyPage.tsx), а тест `src/content/photo-credits.test.ts` сверяет таблицу ниже с типизированным списком, поэтому они не расходятся.
 
 ## Условия использования
 
-- Все 26 изображений изменены: **кадрированы до 4:3 и переведены в WebP** (качество ≈80, ширины 600 и 1200 px, метаданные удалены).
-- 14 фотографий — CC BY-SA: производные изображения (наши кропы) распространяются по той же лицензии, что и оригиналы.
-- 11 фотографий — CC BY: указаны автор, название, лицензия и изменение.
+- Все 21 изображение изменено: **кадрировано до 4:3 и переведено в WebP** (качество ≈80, ширины 600 и 1200 px, метаданные удалены).
+- 10 фотографий — CC BY-SA: производные изображения (наши кропы) распространяются по той же лицензии, что и оригиналы.
+- 10 фотографий — CC BY: указаны автор, название, лицензия и изменение.
 - 1 фотография — CC0 (`item-chuka-salad`): атрибуция не требуется, но указана для полноты.
 - Авторы и лицензии взяты из страниц-источников, а не придуманы. Для работ, где автор в метаданных не указан, указан загрузивший участник с пометкой.
 
@@ -35,10 +35,3 @@
 | `item-sushi-ikura` | Ikura gunkan maki sushi by LWY in Fukuoka | LWY | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](<https://commons.wikimedia.org/wiki/File:Ikura_gunkan_maki_sushi_by_LWY_in_Fukuoka.jpg>) |
 | `item-sushi-crab` | Kani gunkan maki | RightCowLeftCoast | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](<https://commons.wikimedia.org/wiki/File:Kani_gunkan_maki.jpg>) |
 | `item-chuka-salad` | Salade wakame (Paris) | Benoît Prieur | [CC0 1.0](https://creativecommons.org/publicdomain/zero/1.0/) | [Commons](<https://commons.wikimedia.org/wiki/File:Salade_wakame_(Paris).JPG>) |
-| `alt-hero-dark` | Teriyaki Chicken Sushi Roll and Avocado and Prawn Tempura Sushi Rolls - Sakura Kaiten Sushi | Alpha | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](<https://commons.wikimedia.org/wiki/File:Teriyaki_Chicken_Sushi_Roll_and_Avocado_and_Prawn_Tempura_Sushi_Rolls_-_Sakura_Kaiten_Sushi.jpg>) |
-| `alt-philly-roll` | Philly roll | Quinn Dombrowski | [CC BY-SA 2.0](https://creativecommons.org/licenses/by-sa/2.0) | [Commons](<https://commons.wikimedia.org/wiki/File:Philly_roll.jpg>) |
-| `alt-california-square` | California Crab Sushi Roll | Satdeep Gill | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](<https://commons.wikimedia.org/wiki/File:California_Crab_Sushi_Roll.jpg>) |
-| `alt-rolls-overhead` | Sushi in Arabia 1 | Marifer Veloz | [CC BY-SA 4.0](https://creativecommons.org/licenses/by-sa/4.0) | [Commons](<https://commons.wikimedia.org/wiki/File:Sushi_in_Arabia_1.jpg>) |
-| `alt-salmon-roll-clean` | Sushi mit Lachs (26545054116) | Tim Reckmann | [CC BY 2.0](https://creativecommons.org/licenses/by/2.0) | [Commons](<https://commons.wikimedia.org/wiki/File:Sushi_mit_Lachs_(26545054116).jpg>) |
-
-Альтернативные кадры (`alt-*`) обработаны по тому же правилу и лежат в manifest, но сейчас не выводятся на экранах: они запасные для плиток и карточек. Их атрибуции остаются в таблице, потому что файлы входят в поставку демо.

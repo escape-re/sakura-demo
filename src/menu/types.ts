@@ -15,7 +15,7 @@ export interface RawMenuItem {
   readonly text: string;
 }
 
-/** The 26 processed originals documented in `.agent-notes/photos/catalog.md`. */
+/** The 21 photo originals documented in `docs/photo-credits.md`. */
 export type PhotoSlug =
   | 'hero-sushi-platter'
   | 'cat-sushi-nigiri'
@@ -37,12 +37,7 @@ export type PhotoSlug =
   | 'item-sushi-shrimp'
   | 'item-sushi-ikura'
   | 'item-sushi-crab'
-  | 'item-chuka-salad'
-  | 'alt-hero-dark'
-  | 'alt-philly-roll'
-  | 'alt-california-square'
-  | 'alt-rolls-overhead'
-  | 'alt-salmon-roll-clean';
+  | 'item-chuka-salad';
 
 /**
  * One local WebP photo with both width candidates.
@@ -59,9 +54,6 @@ export interface Photo {
   readonly alt: string;
 }
 
-/** A photo attached to a menu item; kept as an alias for the menu seam. */
-export type MenuItemPhoto = Photo;
-
 /** Typed menu item the UI renders; normalized once from the raw snapshot. */
 export interface MenuItem {
   readonly id: string;
@@ -72,7 +64,7 @@ export interface MenuItem {
   readonly weight: number | null;
   readonly count: number | null;
   readonly description: string | null;
-  readonly photo: MenuItemPhoto | null;
+  readonly photo: Photo | null;
 }
 
 export interface MenuSubcategory {
