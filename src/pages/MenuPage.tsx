@@ -61,6 +61,7 @@ function MenuView({ config, resolved }: MenuViewProps) {
   const handleClose = useCallback(() => setOpenItemId(null), []);
 
   const canAddToCart = config.features.orderMode === 'cart';
+  const primaryPhone = config.brand.phones.at(0);
   const handleAdd = useCallback(
     (item: MenuItem, quantity = 1) => addMenuItem(item.id, quantity),
     [addMenuItem],
@@ -175,6 +176,7 @@ function MenuView({ config, resolved }: MenuViewProps) {
           item={openItem}
           onClose={handleClose}
           onAdd={canAddToCart ? handleAdd : undefined}
+          callPhone={canAddToCart ? undefined : primaryPhone}
         />
       ) : null}
     </section>
