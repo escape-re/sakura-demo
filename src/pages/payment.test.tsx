@@ -89,6 +89,16 @@ describe('payment route guards', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Оформление' })).toBeVisible();
   });
 
+  it('keeps phone-only visitors away from the payment screen', async () => {
+    seedPaymentDraft();
+    renderApp({ config: presets['phone-only'], route: '/payment' });
+
+    expect(
+      await screen.findByRole('heading', { level: 1, name: 'Доставка роллов' }),
+    ).toBeVisible();
+    expect(screen.queryByText(paymentBanner)).toBeNull();
+  });
+
   it('opens the payment screen with a valid draft and the flag on', () => {
     seedPaymentDraft();
     renderApp({ config: full, route: '/payment' });
