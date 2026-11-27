@@ -1,0 +1,40 @@
+name: Checks
+
+on:
+  workflow_call:
+    inputs:
+      pages-artifact:
+        description: Build and upload the site as a GitHub Pages artifact
+        type: boolean
+        default: false
+
+jobs:
+  checks:
+    name: Typecheck, test and build
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+      - name: Set up Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+      - name: Install dependencies
+        run: npm ci
+      - name: Typecheck
+        run: npm run typecheck
+      - name: Test
+        run: npm test
+      - name: Build
+        run: npm run build
+      - name: Check build
+        run: npm run check:build
+      - name: Configure Pages
+        if: inputs.pages-artifact
+        uses: actions/configure-pages@v5
+      - name: Upload Pages artifact
+        if: inputs.pages-artifact
+        uses: actions/upload-pages-artifact@v3
+        with:
+          path: dist

@@ -1,0 +1,107 @@
+@import "tailwindcss";
+
+@theme {
+  --color-paper: #f7f3ec;
+  --color-paper-raised: #fffcf5;
+  --color-ink: #1b1b1b;
+  --color-vermilion: #d2451e;
+  --color-hero: #131110;
+  /*
+   * AA token pairs (computed by src/lib/contrast.test.ts):
+   * - ink on paper 15.57:1, ink/70 on paper 6.04:1, ink on paper-raised 16.81:1;
+   * - vermilion on paper 4.12:1 is a fill/icon colour below AA for small text,
+   *   so text links and form errors use vermilion-ink: 5.48:1 on paper and
+   *   5.91:1 on paper-raised;
+   * - white on vermilion 4.55:1 keeps button labels at AA.
+   */
+  --color-vermilion-ink: #b03a19;
+  --color-on-vermilion: #ffffff;
+
+  --font-display: "Playfair Display", "Times New Roman", serif;
+  --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+}
+
+@layer base {
+  html {
+    -webkit-text-size-adjust: 100%;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    background-color: var(--color-paper);
+    color: var(--color-ink);
+    font-family: var(--font-sans);
+    -webkit-font-smoothing: antialiased;
+  }
+
+  h1,
+  h2,
+  h3,
+  h4,
+  h5,
+  h6 {
+    font-family: var(--font-display);
+  }
+
+  :focus-visible {
+    outline: 3px solid var(--color-vermilion);
+    outline-offset: 2px;
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    html {
+      scroll-behavior: auto;
+    }
+
+    *,
+    *::before,
+    *::after {
+      animation-duration: 0.01ms !important;
+      animation-iteration-count: 1 !important;
+      transition-duration: 0.01ms !important;
+    }
+  }
+}
+
+@layer components {
+  .skip-link {
+    position: absolute;
+    top: -4rem;
+    left: 0.75rem;
+    z-index: 50;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
+    border-radius: 9999px;
+    background-color: var(--color-ink);
+    color: var(--color-paper);
+    padding: 0.5rem 1rem;
+    font-size: 0.875rem;
+    transition: top 150ms ease;
+  }
+
+  .skip-link:focus,
+  .skip-link:focus-visible {
+    top: 0.75rem;
+  }
+
+  /* Branded menu placeholders: paper/vermilion/ink gradients, no grey boxes. */
+  .item-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-paper);
+  }
+
+  .item-visual--sushi {
+    background-image: radial-gradient(100% 100% at 18% 8%, #fdfaf4 0%, #f4e7d6 46%, #e8cdb2 100%);
+  }
+
+  .item-visual--rolls {
+    background-image: radial-gradient(120% 120% at 84% 12%, #fdf7ef 0%, #f3ddca 44%, #e4b89b 100%);
+  }
+
+  .item-visual--sets {
+    background-image: linear-gradient(145deg, #2a2320 0%, #4a2a1e 56%, #7c3621 100%);
+  }
+}
