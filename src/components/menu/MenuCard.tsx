@@ -1,5 +1,5 @@
 import type { MenuItem } from '../../menu';
-import { formatCount, formatRubles, formatWeight } from '../../lib/format';
+import { formatItemMeta, formatRubles, itemMetaParts } from '../../lib/format';
 import { MenuItemVisual } from './MenuItemVisual';
 
 interface MenuCardProps {
@@ -14,10 +14,7 @@ interface MenuCardProps {
  * a sibling button (never nested) so both actions stay valid and keyboard-safe.
  */
 export function MenuCard({ item, onOpen, onAdd }: MenuCardProps) {
-  const meta = [
-    item.weight === null ? null : formatWeight(item.weight),
-    item.count === null ? null : formatCount(item.count),
-  ].filter((part): part is string => part !== null);
+  const meta = itemMetaParts(item.weight, item.count);
   // Spans are laid out as flex items, so their text runs together in the
   // accessible name. Name the card explicitly instead and keep the thumbnail
   // decorative, so the name is the dish, its weight/count and its price.
@@ -40,7 +37,7 @@ export function MenuCard({ item, onOpen, onAdd }: MenuCardProps) {
         <span className="flex flex-1 flex-col gap-1 p-3">
           <span className="break-words text-sm font-medium leading-snug text-ink">{item.name}</span>
           {meta.length > 0 ? (
-            <span className="text-xs leading-snug text-ink/70">{meta.join(' · ')}</span>
+            <span className="text-xs leading-snug text-ink/70">{formatItemMeta(item.weight, item.count)}</span>
           ) : null}
           <span className="mt-auto pr-11 pt-2 text-sm font-semibold text-ink">
             {formatRubles(item.price)}

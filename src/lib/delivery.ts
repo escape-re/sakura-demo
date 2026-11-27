@@ -11,6 +11,7 @@
  */
 
 import type { FulfillmentMethod } from './checkout';
+import type { MoneyRules } from './money';
 
 export type DeliveryCostStatus =
   | 'pickup'
@@ -26,8 +27,8 @@ export interface DeliveryCostInput {
   /** Surcharge of the selected zone; `null` while no zone is selected. */
   readonly zoneSurcharge: number | null;
   readonly zonesEnabled: boolean;
-  readonly minimumOrder: number;
-  readonly freeDeliveryThreshold: number;
+  /** Minimum order and free-delivery threshold from the site config. */
+  readonly rules: MoneyRules;
 }
 
 export interface DeliveryCostResult {
@@ -47,16 +48,16 @@ export function calculateDeliveryCost(input: DeliveryCostInput): DeliveryCostRes
     return { status: 'pickup', deliveryCost: 0, total: subtotal, missingToMinimum: 0 };
   }
 
-  if (subtotal < input.minimumOrder) {
+  if (subtotal < input.rules.minimumOrder) {
     return {
       status: 'below-minimum',
       deliveryCost: null,
       total: subtotal,
-      missingToMinimum: input.minimumOrder - subtotal,
+      missingToMinimum: input.rules.minimumOrder - subtotal,
     };
   }
 
-  if (!zonesEnabled || subtotal >= input.freeDeliveryThreshold) {
+  if (!zonesEnabled || subtotal >= input.rules.freeDeliveryThreshold) {
     return { status: 'free', deliveryCost: 0, total: subtotal, missingToMinimum: 0 };
   }
 

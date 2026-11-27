@@ -18,7 +18,7 @@ import {
   validateCheckout,
 } from '../lib/checkout';
 import { calculateDeliveryCost } from '../lib/delivery';
-import { formatRubles } from '../lib/format';
+import { formatZoneSurcharge } from '../lib/format';
 import { menuItems } from '../menu';
 import { buildOrderLines } from '../orders/order';
 import { useOrders } from '../orders/OrdersProvider';
@@ -39,10 +39,6 @@ const CHECKOUT_FIELDS: ReadonlySet<string> = new Set(CHECKOUT_FIELD_ORDER);
 
 function isCheckoutField(value: string): value is CheckoutField {
   return CHECKOUT_FIELDS.has(value);
-}
-
-function describeZoneSurcharge(surcharge: number): string {
-  return surcharge === 0 ? 'без надбавки' : formatRubles(surcharge);
 }
 
 function toDraft(values: CheckoutFormValues) {
@@ -125,17 +121,9 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
         subtotal: totals.subtotal,
         zoneSurcharge,
         zonesEnabled,
-        minimumOrder: config.money.minimumOrder,
-        freeDeliveryThreshold: config.money.freeDeliveryThreshold,
+        rules: config.money,
       }),
-    [
-      values.fulfillment,
-      totals.subtotal,
-      zoneSurcharge,
-      zonesEnabled,
-      config.money.minimumOrder,
-      config.money.freeDeliveryThreshold,
-    ],
+    [values.fulfillment, totals.subtotal, zoneSurcharge, zonesEnabled, config.money],
   );
 
   function updateField<K extends keyof CheckoutFormValues>(
@@ -388,7 +376,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
                       <option value="">Выберите зону доставки</option>
                       {zones.map((zone) => (
                         <option key={zone.id} value={zone.id}>
-                          {`${zone.label} — ${describeZoneSurcharge(zone.surcharge)}`}
+                          {`${zone.label} — ${formatZoneSurcharge(zone.surcharge)}`}
                         </option>
                       ))}
                     </select>

@@ -6,7 +6,7 @@ import { ContactFacts } from '../components/ContactFacts';
 import { DeliveryTerms } from '../components/DeliveryTerms';
 import { PhotoImage } from '../components/PhotoImage';
 import type { SiteConfig } from '../config/site';
-import { formatCount, formatPositionCount, formatRubles, formatWeight } from '../lib/format';
+import { formatItemMeta, formatPositionCount, formatRubles } from '../lib/format';
 import {
   CATEGORY_PHOTOS,
   HERO_PHOTO,
@@ -26,15 +26,6 @@ const REVIEWS_PREVIEW_COUNT = 3;
 
 interface HomePageProps {
   readonly config: SiteConfig;
-}
-
-function formatItemMeta(weight: number | null, count: number | null): string {
-  return [
-    weight === null ? null : formatWeight(weight),
-    count === null ? null : formatCount(count),
-  ]
-    .filter((part): part is string => part !== null)
-    .join(' · ');
 }
 
 /**

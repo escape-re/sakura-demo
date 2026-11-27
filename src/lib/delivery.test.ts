@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
 import { calculateDeliveryCost, type DeliveryCostInput } from './delivery';
@@ -8,8 +9,7 @@ function input(patch: Partial<DeliveryCostInput> = {}): DeliveryCostInput {
     subtotal: 300,
     zoneSurcharge: 50,
     zonesEnabled: true,
-    minimumOrder: 300,
-    freeDeliveryThreshold: 900,
+    rules: { minimumOrder: 300, freeDeliveryThreshold: 900 },
     ...patch,
   };
 }

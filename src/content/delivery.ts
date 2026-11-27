@@ -6,7 +6,7 @@
  */
 
 import type { SiteConfig } from '../config/site';
-import { formatRubles } from '../lib/format';
+import { formatRubles, formatZoneSurcharge } from '../lib/format';
 
 export interface DeliveryTerms {
   /** `40–70 минут` from `brand.expectedTime`. */
@@ -20,10 +20,6 @@ export function formatExpectedTime(config: SiteConfig): string {
   const { minMinutes, maxMinutes } = config.brand.expectedTime;
 
   return `${minMinutes}–${maxMinutes} минут`;
-}
-
-function formatZoneSurcharge(surcharge: number): string {
-  return surcharge === 0 ? 'без надбавки' : formatRubles(surcharge);
 }
 
 /**
