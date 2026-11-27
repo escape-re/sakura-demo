@@ -13,6 +13,7 @@ import type { SiteConfig } from '../config/site';
 import { calculateCartTotals, type CartTotals, type MoneyLine } from '../lib/money';
 import { menuItems } from '../menu';
 import {
+  EMPTY_CART,
   addAdditionLine,
   addMenuLine,
   countMenuItems,
@@ -63,6 +64,8 @@ export interface CartContextValue {
   readonly addAddition: (additionId: string, quantity?: number) => void;
   readonly setAdditionQuantity: (additionId: string, quantity: number) => void;
   readonly removeAddition: (additionId: string) => void;
+  /** Empties the cart after a successful demo order. */
+  readonly clearCart: () => void;
 }
 
 const CartContext = createContext<CartContextValue | null>(null);
@@ -108,6 +111,9 @@ export function CartProvider({ config, children }: CartProviderProps) {
   const removeAddition = useCallback((additionId: string) => {
     setCart((current) => removeAdditionLine(current, additionId));
   }, []);
+  const clearCart = useCallback(() => {
+    setCart(EMPTY_CART);
+  }, []);
 
   const { minimumOrder, freeDeliveryThreshold } = config.money;
   const totals = useMemo(
@@ -134,6 +140,7 @@ export function CartProvider({ config, children }: CartProviderProps) {
       addAddition,
       setAdditionQuantity,
       removeAddition,
+      clearCart,
     }),
     [
       cart,
@@ -145,6 +152,7 @@ export function CartProvider({ config, children }: CartProviderProps) {
       addAddition,
       setAdditionQuantity,
       removeAddition,
+      clearCart,
     ],
   );
 

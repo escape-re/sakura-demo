@@ -1,6 +1,6 @@
 import { describe, expect, it } from 'vitest';
 
-import { formatCount, formatPositionCount, formatRubles, formatWeight } from './format';
+import { formatCount, formatPhone, formatPositionCount, formatRubles, formatWeight } from './format';
 
 describe('formatRubles', () => {
   it('formats integer rubles with grouped digits and the ruble sign', () => {
@@ -38,5 +38,17 @@ describe('formatPositionCount', () => {
     [143, '143 позиции'],
   ])('pluralizes %i as %s', (count, expected) => {
     expect(formatPositionCount(count)).toBe(expected);
+  });
+});
+
+
+describe('formatPhone', () => {
+  it('formats a normalized Russian number for display', () => {
+    expect(formatPhone('+79064032868')).toBe('+7 906 403-28-68');
+    expect(formatPhone('+79377358585')).toBe('+7 937 735-85-85');
+  });
+
+  it('returns unexpected input unchanged instead of inventing digits', () => {
+    expect(formatPhone('+1 555 0100')).toBe('+1 555 0100');
   });
 });
