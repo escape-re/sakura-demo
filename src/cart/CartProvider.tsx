@@ -15,9 +15,9 @@ import { calculateCartTotals, type CartTotals, type MoneyLine } from '../lib/mon
 import { menuItems } from '../menu';
 import {
   EMPTY_CART,
-  MAX_LINE_QUANTITY,
   addAdditionLine,
   addMenuLine,
+  clampQuantity,
   countMenuItems,
   removeAdditionLine,
   removeMenuLine,
@@ -53,15 +53,6 @@ function toMoneyLines(
 
     return price === undefined ? [] : [{ price, quantity: line.quantity }];
   });
-}
-
-/** Mirrors the clamp in `cart.ts` so analytics reports what the cart accepts. */
-function clampQuantity(quantity: number): number {
-  if (!Number.isFinite(quantity)) {
-    return 0;
-  }
-
-  return Math.min(MAX_LINE_QUANTITY, Math.max(0, Math.trunc(quantity)));
 }
 
 function trackAdd(itemId: string, quantity: number): void {
@@ -105,7 +96,7 @@ interface CartProviderProps {
  * written back after every change. With unusable storage it simply lives in
  * memory: reading and writing never throw and never show a user-facing error.
  * Money totals come from the pure `lib/money` module and receive the config's
- * money rules, so ticket #5 can extend them with delivery cost in one place.
+ * money rules; delivery cost is calculated separately at checkout.
  */
 export function CartProvider({ config, children }: CartProviderProps) {
   const [cart, setCart] = useState<CartState>(() =>

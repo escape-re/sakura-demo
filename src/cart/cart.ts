@@ -15,7 +15,7 @@ export const MAX_LINE_QUANTITY = 99;
 export const EMPTY_CART: CartState = { menuLines: [], additionLines: [] };
 
 /** Integer quantity in `0..99`; invalid input becomes zero. */
-function clampQuantity(quantity: number): number {
+export function clampQuantity(quantity: number): number {
   if (!Number.isFinite(quantity)) {
     return 0;
   }
