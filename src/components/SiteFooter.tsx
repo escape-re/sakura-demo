@@ -9,7 +9,7 @@ interface SiteFooterProps {
   readonly config: SiteConfig;
 }
 
-const LINK_CLASS_NAME = 'inline-flex min-h-11 items-center text-ink/80 hover:underline';
+const LINK_CLASS_NAME = 'inline-flex min-h-11 min-w-11 items-center text-ink/80 hover:underline';
 
 /**
  * Site footer: brand, phones, address, hours, navigation that respects feature

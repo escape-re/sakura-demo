@@ -6,7 +6,15 @@
   --color-ink: #1b1b1b;
   --color-vermilion: #d2451e;
   --color-hero: #131110;
-  /* White on vermilion reaches 4.56:1; paper only reaches 4.12:1. */
+  /*
+   * AA token pairs (computed by src/lib/contrast.test.ts):
+   * - ink on paper 15.57:1, ink/70 on paper 6.04:1, ink on paper-raised 16.81:1;
+   * - vermilion on paper 4.12:1 is a fill/icon colour below AA for small text,
+   *   so text links and form errors use vermilion-ink: 5.48:1 on paper and
+   *   5.91:1 on paper-raised;
+   * - white on vermilion 4.55:1 keeps button labels at AA.
+   */
+  --color-vermilion-ink: #b03a19;
   --color-on-vermilion: #ffffff;
 
   --font-display: "Playfair Display", "Times New Roman", serif;
@@ -61,6 +69,9 @@
     top: -4rem;
     left: 0.75rem;
     z-index: 50;
+    display: inline-flex;
+    min-height: 2.75rem;
+    align-items: center;
     border-radius: 9999px;
     background-color: var(--color-ink);
     color: var(--color-paper);
@@ -69,6 +80,7 @@
     transition: top 150ms ease;
   }
 
+  .skip-link:focus,
   .skip-link:focus-visible {
     top: 0.75rem;
   }

@@ -31,9 +31,9 @@ import {
 } from '../payment/storage';
 
 const FIELD_CLASS =
-  'mt-1 w-full rounded-xl border border-ink/20 bg-paper-raised px-3 py-2 text-base text-ink outline-none focus:border-vermilion focus:ring-2 focus:ring-vermilion/30';
+  'mt-1 min-h-11 w-full rounded-xl border border-ink/20 bg-paper-raised px-3 py-2 text-base text-ink focus:border-vermilion';
 const LABEL_CLASS = 'block text-sm font-medium text-ink';
-const ERROR_CLASS = 'mt-1 text-sm text-vermilion';
+const ERROR_CLASS = 'mt-1 text-sm text-vermilion-ink';
 
 const CHECKOUT_FIELDS: ReadonlySet<string> = new Set(CHECKOUT_FIELD_ORDER);
 
@@ -196,6 +196,9 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
     }
 
     if (delivery.status === 'below-minimum') {
+      // The form is valid but delivery is blocked: move focus to the summary
+      // that explains the missing amount instead of leaving the press silent.
+      document.getElementById('checkout-summary')?.focus();
       return;
     }
 
@@ -472,7 +475,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
           <div>
             <label
               htmlFor="checkout-consent"
-              className="flex items-start gap-2 text-sm leading-relaxed text-ink"
+              className="flex min-h-11 items-start gap-2 py-1 text-sm leading-relaxed text-ink"
             >
               <input
                 type="checkbox"
@@ -492,7 +495,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
                   to="/privacy"
                   target="_blank"
                   rel="noreferrer"
-                  className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion"
+                  className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
                 >
                   политикой конфиденциальности
                 </Link>
@@ -514,7 +517,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
           >
             Оформить заказ
           </button>
-          <p className="text-xs leading-relaxed text-ink/60">
+          <p className="text-xs leading-relaxed text-ink/70">
             Это демонстрационный заказ: он не отправляется на кухню и ни к чему не обязывает.
           </p>
         </div>

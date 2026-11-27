@@ -18,12 +18,17 @@ export function MenuCard({ item, onOpen, onAdd }: MenuCardProps) {
     item.weight === null ? null : formatWeight(item.weight),
     item.count === null ? null : formatCount(item.count),
   ].filter((part): part is string => part !== null);
+  // Spans are laid out as flex items, so their text runs together in the
+  // accessible name. Name the card explicitly instead and keep the thumbnail
+  // decorative, so the name is the dish, its weight/count and its price.
+  const accessibleName = [item.name, ...meta, formatRubles(item.price)].join(', ');
 
   return (
     <div className="relative h-full min-w-0">
       <button
         type="button"
         aria-haspopup="dialog"
+        aria-label={accessibleName}
         onClick={(event) => {
           // Keep the card as the element that had focus, so closing the dialog can return there.
           event.currentTarget.focus();

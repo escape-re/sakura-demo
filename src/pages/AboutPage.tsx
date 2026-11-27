@@ -85,14 +85,14 @@ export function AboutPage({ config }: AboutPageProps) {
               <blockquote className="text-base leading-relaxed text-ink/80">
                 {quote.text}
               </blockquote>
-              <figcaption className="mt-3 text-sm leading-relaxed text-ink/60">
+              <figcaption className="mt-3 text-sm leading-relaxed text-ink/70">
                 {quote.author} · {quote.source}
               </figcaption>
             </figure>
             <p className="mt-4">
               <Link
                 to="/reviews"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
               >
                 Все отзывы
               </Link>

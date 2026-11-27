@@ -184,7 +184,7 @@ export function PaymentPage({ config }: PaymentPageProps) {
           </button>
           <Link
             to="/checkout"
-            className="inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 text-sm font-medium text-ink underline decoration-ink/30 underline-offset-2 transition-colors hover:text-vermilion"
+            className="inline-flex min-h-11 w-full items-center justify-center rounded-full px-5 text-sm font-medium text-ink underline decoration-ink/30 underline-offset-2 transition-colors hover:text-vermilion-ink"
           >
             Вернуться к оформлению
           </Link>

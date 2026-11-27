@@ -7,7 +7,7 @@ interface MapLinkProps {
 }
 
 const DEFAULT_CLASS_NAME =
-  'inline-flex min-h-11 items-center text-sm font-medium text-vermilion hover:underline';
+  'inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline';
 
 /**
  * Opens the kitchen address in Yandex Maps in a new tab.

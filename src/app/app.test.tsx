@@ -49,6 +49,29 @@ describe('app shell', () => {
     expectShell();
   });
 
+  it('has exactly one level-one heading on every route', () => {
+    for (const route of [...shellRoutes, '/unknown']) {
+      const view = renderApp({ route });
+
+      expect(screen.getAllByRole('heading', { level: 1 }), route).toHaveLength(1);
+      view.unmount();
+    }
+  });
+
+  it('moves focus to the main landmark from the skip link', async () => {
+    const user = userEvent.setup();
+    renderApp({ route: '/' });
+
+    await user.tab();
+
+    const skipLink = screen.getByRole('link', { name: 'Перейти к содержимому' });
+    expect(skipLink).toHaveFocus();
+
+    await user.keyboard('{Enter}');
+
+    expect(screen.getByRole('main')).toHaveFocus();
+  });
+
   it('exposes the brand wordmark and navigation placeholders in the header', () => {
     renderApp();
 
@@ -153,6 +176,36 @@ describe('app routing', () => {
     expect(screen.getByRole('link', { name: 'На главную' })).toHaveAttribute('href', '/');
     expect(screen.getByRole('link', { name: 'В меню' })).toHaveAttribute('href', '/menu');
     expect(screen.getByText(DEMO_STRIP_TEXT)).toBeVisible();
+  });
+
+  it('opens a deep link with a hash at the linked section and focuses its heading', () => {
+    renderApp({ route: '/privacy#photo-credits' });
+
+    const heading = screen.getByRole('heading', { level: 2, name: 'Атрибуции фотографий' });
+
+    expect(heading).toHaveFocus();
+    expect(vi.mocked(Element.prototype.scrollIntoView)).toHaveBeenCalled();
+
+    const credits = document.getElementById('photo-credits');
+    expect(credits).not.toBeNull();
+    expect(credits).toContainElement(heading);
+  });
+
+  it('reaches the photo credits from the footer link and focuses the section heading', async () => {
+    const user = userEvent.setup();
+    renderApp({ route: '/' });
+
+    await user.click(
+      within(screen.getByRole('contentinfo')).getByRole('link', {
+        name: 'Атрибуции фотографий',
+      }),
+    );
+
+    const heading = await screen.findByRole('heading', { level: 2, name: 'Атрибуции фотографий' });
+
+    await waitFor(() => expect(heading).toHaveFocus());
+    expect(document.title).toBe(`${brand.name} — Политика конфиденциальности`);
+    expect(vi.mocked(Element.prototype.scrollIntoView)).toHaveBeenCalled();
   });
 
   it('updates the title, scrolls to top and focuses the heading on navigation', async () => {

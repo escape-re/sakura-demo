@@ -312,7 +312,7 @@ describe('phone and admin events', () => {
     };
     renderApp({ config: phoneOnlyWithCounter, route: '/menu/sushi' });
 
-    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+    await user.click(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
     const call = within(dialog).getByRole('link', { name: /Позвонить/ });

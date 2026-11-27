@@ -22,7 +22,9 @@ function deliveryValue(delivery: DeliveryCostResult): string {
 export function CheckoutSummary({ subtotal, delivery }: CheckoutSummaryProps) {
   return (
     <section
+      id="checkout-summary"
       aria-label="Итог заказа"
+      tabIndex={-1}
       className="h-fit rounded-2xl border border-ink/10 bg-paper-raised p-4 lg:sticky lg:top-4"
     >
       <dl className="space-y-2">
@@ -40,7 +42,7 @@ export function CheckoutSummary({ subtotal, delivery }: CheckoutSummaryProps) {
         </div>
       </dl>
       {delivery.status === 'below-minimum' ? (
-        <p className="mt-3 text-sm font-medium text-vermilion">
+        <p className="mt-3 text-sm font-medium text-vermilion-ink">
           До минимального заказа не хватает {formatRubles(delivery.missingToMinimum)}.
         </p>
       ) : null}

@@ -129,7 +129,7 @@ describe('full preset', () => {
       screen.getByRole('button', { name: `Добавить «${chuka.name}» в корзину` }),
     ).toBeVisible();
 
-    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/u }));
+    await user.click(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }));
 
     const dialog = screen.getByRole('dialog', { name: chuka.name });
     expect(within(dialog).getByRole('group', { name: /Количество/u })).toBeVisible();

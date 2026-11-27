@@ -30,7 +30,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
+                  className="inline-flex min-h-11 min-w-11 items-center text-ink/80 hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -77,7 +77,12 @@ export function SiteHeader({ config }: SiteHeaderProps) {
                   {menuItemCount}
                 </span>
               </Link>
-              <span aria-live="polite" aria-atomic="true" className="sr-only">
+              <span
+                role="status"
+                aria-live="polite"
+                aria-atomic="true"
+                className="sr-only"
+              >
                 {menuItemCount === 0
                   ? 'Корзина пуста'
                   : `В корзине ${formatPositionCount(menuItemCount)}`}

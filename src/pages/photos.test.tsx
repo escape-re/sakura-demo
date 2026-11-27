@@ -103,21 +103,25 @@ describe('menu photos', () => {
     ).toBeNull();
   });
 
-  it('renders an item photo in the card with srcSet, lazy loading and dimensions', () => {
+  it('renders a decorative item thumbnail in the card with srcSet, lazy loading and dimensions', () => {
     renderApp({ config: full, route: '/menu/sushi' });
 
     const card = menuCard('Чука салат');
-    const image = within(card).getByRole('img');
+    const image = card.querySelector('img');
     const photo = resolveMenuItemPhoto({ id: 'sushi-chuka-salat' });
 
     expect(photo).not.toBeNull();
+    expect(image).not.toBeNull();
     expect(image).toHaveAttribute('src', photo?.src);
     expect(image).toHaveAttribute('srcset', photo?.srcSet);
     expect(image).toHaveAttribute('loading', 'lazy');
     expect(image).toHaveAttribute('width', '1200');
     expect(image).toHaveAttribute('height', '900');
-    expect(image.getAttribute('alt')).toMatch(/чука/i);
-    expect(image.getAttribute('alt')).not.toMatch(/фото/iu);
+    // The card already names the dish; the thumbnail must not repeat it in the
+    // accessible name, so it is decorative.
+    expect(image).toHaveAttribute('alt', '');
+    expect(image?.closest('[aria-hidden="true"]')).not.toBeNull();
+    expect(within(card).queryByRole('img')).toBeNull();
   });
 
   it('keeps the branded placeholder for an item without a photo', () => {
