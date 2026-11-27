@@ -1,0 +1,4111 @@
+<div id="sliderhug"><!doctype html>
+
+<!--[if IE]>
+<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<html lang=ru>
+<head profile="http://gmpg.org/xfn/11">
+<meta name="yandex-verification" content="d7d4065341b09fb8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="keywords" content="Sakura, Сакура, Камышин, Суши, роллы, сеты, запеченые, ассорти, пицца, доставка, заказ, заказ по телефону, японская кухня, общепит, еда, вкусно поесть, kamyshin, доставка суши и роллов, доставка пиццы, бесплатная доставка" />
+<meta name="description" content="Sakura, Сакура, Камышин, Суши, роллы, сеты, запеченые, ассорти, пицца, доставка, заказ, заказ по телефону, японская кухня, общепит, еда, вкусно поесть, kamyshin, доставка суши и роллов, доставка пиццы, бесплатная доставка" />
+
+<title> Sakura. Суши и роллы, пицца, гамбургеры&#8230;SakuraKam.com</title>
+
+<link rel="stylesheet" href="https://sakurakam.com/wp-content/themes/lyova/style.css" />
+<link href='http://fonts.googleapis.com/css?family=Roboto+Condensed:400,300,700&subset=cyrillic-ext,latin' rel='stylesheet' type='text/css'>
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+<script type="text/javascript" src="https://sakurakam.com/wp-content/themes/lyova/js/jquery.form.js"></script>
+
+<!-- Begin #bottomMenu -->
+
+<!--  javaScript -->
+<script>  
+<!--  // Стрим меню для мобильных устройств -->
+$(function(){
+	// Добавляем элемент select 
+	$('<select />').appendTo('#fdw');
+
+	//Добавляем опции в элемент select
+	$('<option />', {
+		'selected': 'selected',
+		'value' : '',
+		'text': 'Нажмите, чтобы выбрать рубрику...'
+	}).appendTo('nav select');
+
+	$('nav ul li a').each(function(){
+		var target = $(this);
+
+		$('<option />', {
+			'value' : target.attr('href'),
+			'text': target.text()
+		}).appendTo('nav select');
+
+	});
+
+	// Событие onclicking при нажатии на ссылку
+	$('nav select').on('change',function(){
+		window.location = $(this).find('option:selected').val();
+	});
+});
+
+// Выводим и скрываем подменю
+$(function(){
+	$('#fdw ul li').hover(
+		function () {
+			// Выводим подменю
+			$('ul', this).slideDown(150);
+		}, 
+		function () {
+			// Скрываем подменю
+			$('ul', this).slideUp(150);			
+		}
+	);
+});
+
+</script>
+
+ <script>
+$(function () {
+    $.scrollUp({
+        scrollName: 'scrollUp', //  ID элемента
+        topDistance: '300', // расстояние после которого появится кнопка (px)
+        topSpeed: 300, // скорость переноса (миллисекунды)
+        animation: 'fade', // вид анимации: fade, slide, none
+        animationInSpeed: 200, // скорость разгона анимации (миллисекунды)
+        animationOutSpeed: 200, // скорость торможения анимации (миллисекунды)
+        scrollText: '', // текст
+        activeOverlay: false, // задать CSS цвет активной точке scrollUp, например: '#00FFFF'
+    });
+});
+</script>
+
+<link rel='dns-prefetch' href='//s.w.org' />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/sakurakam.com\/wp-includes\/js\/wp-emoji-release.min.js"}};
+			!function(e,o,t){var a,n,r;function i(e){var t=o.createElement("script");t.src=e,t.type="text/javascript",o.getElementsByTagName("head")[0].appendChild(t)}for(r=Array("simple","flag","unicode8","diversity","unicode9"),t.supports={everything:!0,everythingExceptFlag:!0},n=0;n<r.length;n++)t.supports[r[n]]=function(e){var t,a,n=o.createElement("canvas"),r=n.getContext&&n.getContext("2d"),i=String.fromCharCode;if(!r||!r.fillText)return!1;switch(r.textBaseline="top",r.font="600 32px Arial",e){case"flag":return(r.fillText(i(55356,56806,55356,56826),0,0),n.toDataURL().length<3e3)?!1:(r.clearRect(0,0,n.width,n.height),r.fillText(i(55356,57331,65039,8205,55356,57096),0,0),a=n.toDataURL(),r.clearRect(0,0,n.width,n.height),r.fillText(i(55356,57331,55356,57096),0,0),a!==n.toDataURL());case"diversity":return r.fillText(i(55356,57221),0,0),a=(t=r.getImageData(16,16,1,1).data)[0]+","+t[1]+","+t[2]+","+t[3],r.fillText(i(55356,57221,55356,57343),0,0),a!=(t=r.getImageData(16,16,1,1).data)[0]+","+t[1]+","+t[2]+","+t[3];case"simple":return r.fillText(i(55357,56835),0,0),0!==r.getImageData(16,16,1,1).data[0];case"unicode8":return r.fillText(i(55356,57135),0,0),0!==r.getImageData(16,16,1,1).data[0];case"unicode9":return r.fillText(i(55358,56631),0,0),0!==r.getImageData(16,16,1,1).data[0]}return!1}(r[n]),t.supports.everything=t.supports.everything&&t.supports[r[n]],"flag"!==r[n]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[r[n]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(a=function(){t.readyCallback()},o.addEventListener?(o.addEventListener("DOMContentLoaded",a,!1),e.addEventListener("load",a,!1)):(e.attachEvent("onload",a),o.attachEvent("onreadystatechange",function(){"complete"===o.readyState&&t.readyCallback()})),(a=t.source||{}).concatemoji?i(a.concatemoji):a.wpemoji&&a.twemoji&&(i(a.twemoji),i(a.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='wp-customer-reviews-3-frontend-css'  href='https://sakurakam.com/wp-content/plugins/wp-customer-reviews/css/wp-customer-reviews-generated.css' type='text/css' media='all' />
+<link rel='stylesheet' id='wpt-lightbox-responsive-fancybox-css-css'  href='https://sakurakam.com/wp-content/plugins/fancy-lightbox/css/jquery.fancybox-1.3.7.css' type='text/css' media='all' />
+<link rel='stylesheet' id='page-list-style-css'  href='https://sakurakam.com/wp-content/plugins/page-list/css/page-list.css' type='text/css' media='all' />
+<link rel='stylesheet' id='taxonomy-image-plugin-public-css'  href='https://sakurakam.com/wp-content/plugins/taxonomy-images/css/style.css' type='text/css' media='screen' />
+<link rel='stylesheet' id='wp-paginate-css'  href='https://sakurakam.com/wp-content/plugins/wp-paginate/wp-paginate.css' type='text/css' media='screen' />
+<script type='text/javascript' src='https://sakurakam.com/wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-content/plugins/wp-customer-reviews/js/wp-customer-reviews.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-content/plugins/fancy-lightbox/js/jquery.fancybox-1.3.7.js'></script>
+<link rel='https://api.w.org/' href='https://sakurakam.com/wp-json/' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://sakurakam.com/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://sakurakam.com/wp-includes/wlwmanifest.xml" /> 
+
+<link rel="canonical" href="https://sakurakam.com/" />
+<link rel='shortlink' href='https://sakurakam.com/' />
+<link rel="alternate" type="application/json+oembed" href="https://sakurakam.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsakurakam.com%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://sakurakam.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsakurakam.com%2F&#038;format=xml" />
+<link rel="icon" href="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-270x270.jpg" />
+
+</head>
+<body>
+
+<header id="headerInner">
+
+<!-- Начало логотипа -->
+
+<div class="logo">
+<a href="https://sakurakam.com"><img src="http://sakurakam.com/wp-content/themes/lyova/images/logo.png" alt="Приятного аппетита!  Доставка по г. Камышину"/></a>
+</div>
+<!-- Конец логотипа -->
+
+<!-- Begin #bottomMenu -->
+<nav id="fdw">
+<div class="menu-menu-1-container"><ul id="menu-menu-1" class="menu"><li id="menu-item-21" class="menu-item menu-item-type-post_type menu-item-object-page current-menu-item page_item page-item-12 current_page_item menu-item-21"><a href="https://sakurakam.com/">Главная</a></li>
+<li id="menu-item-184" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-has-children menu-item-184"><a href="https://sakurakam.com/menyu/">Меню</a>
+<ul class="sub-menu">
+	<li id="menu-item-185" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-185"><a href="https://sakurakam.com/menyu/sushi/">СУШИ</a></li>
+	<li id="menu-item-214" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-214"><a href="https://sakurakam.com/menyu/rolly/">РОЛЛЫ</a></li>
+	<li id="menu-item-213" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-213"><a href="https://sakurakam.com/menyu/sety-2/">СЕТЫ</a></li>
+</ul>
+</li>
+<li id="menu-item-173" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-173"><a href="https://sakurakam.com/o-nas/">О нас</a></li>
+<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://sakurakam.com/kontakty/">Контакты</a></li>
+<li id="menu-item-188" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-188"><a href="https://sakurakam.com/otzyvy/">Отзывы</a></li>
+</ul></div></nav><!-- Конец #bottomMenu -->
+
+<div id="qv">
+<div id="qvimg"></div>
+
+<p>Доставка по г. Камышину </br>
+<strong><font color="#ff0000">+7-906-403-28-68 </font></strong></br>
+<strong><font color="#ff0000">+7-937-735-85-85 </strong></font>
+</br></br></p>
+
+</div>
+
+</header>
+
+<!-- Конец хидер -->
+
+	<style>
+		/***<add>***/
+		#huge_it_loading_image_1 {
+			height:400px;
+			width:1600px;
+			display: table-cell;
+			text-align: center;
+			vertical-align: middle;
+		}
+		#huge_it_loading_image_1.display {
+			display: table-cell;
+		}
+		#huge_it_loading_image_1.nodisplay {
+			display: none;
+		}
+		#huge_it_loading_image_1 img {
+			margin: auto 0;
+			width: 20% !important;
+
+		}
+
+		.huge_it_slideshow_image_wrap_1 {
+			height:400px;
+			width:1600px;
+			max-width: calc(100% - 0px);
+			position:relative;
+			display: block;
+			text-align: center;
+			/*HEIGHT FROM HEADER.PHP*/
+			clear:both;
+
+		float:none; margin:0px auto;			border-style: solid;
+			border-left: 0 !important;
+			border-right: 0 !important;
+		opacity:0		}
+
+		.huge_it_slideshow_image_wrap1_1.display {
+			width: 100%;
+			height: 100%;
+		}
+
+		.huge_it_slideshow_image_wrap1_1.display {
+			display: block;
+		}
+
+		.huge_it_slideshow_image_wrap1_1.nodisplay {
+			opacity: 0;
+		}
+
+		.huge_it_slideshow_image_wrap_1 * {
+			box-sizing: border-box;
+			-moz-box-sizing: border-box;
+			-webkit-box-sizing: border-box;
+		}
+
+		.huge_it_slideshow_image_1 {
+		 width: 100%;
+			height: 100%;
+		 max-width: 100%;
+			max-height: 100%;
+
+		}
+		.huge_it_slideshow_image_wrap1_1{
+			height:400px;
+			width:1600px;
+			max-width: 100%;
+		}
+		#huge_it_slideshow_left_1,
+		#huge_it_slideshow_right_1 {
+			cursor: pointer;
+			display:none;
+			height: 100%;
+			outline: medium none;
+			position: absolute;
+			z-index: 13;
+					margin-top: 0 !important;
+			top: 50%;
+			transform: translateY(-50%);
+				}
+
+		#huge_it_slideshow_left-ico_1,
+		#huge_it_slideshow_right-ico_1 {
+			z-index: 13;
+			-moz-box-sizing: content-box;
+			box-sizing: content-box;
+			cursor: pointer;
+			display: table;
+			left: -9999px;
+			line-height: 0;
+			margin-top: -15px;
+			position: absolute;
+			top: 50%;
+			/*z-index: 10135;*/
+		}
+		#huge_it_slideshow_left-ico_1:hover,
+		#huge_it_slideshow_right-ico_1:hover {
+			cursor: pointer;
+		}
+
+		.huge_it_slideshow_image_container_1 {
+			display: table;
+			position: relative;
+			top:0;
+			left:0;
+			text-align: center;
+			vertical-align: middle;
+			width:100%;
+			overflow:hidden;
+			height: 100%;
+		}
+
+		.huge_it_slideshow_title_text_1 {
+			text-decoration: none;
+			position: absolute;
+			z-index: 11;
+			display: inline-block;
+		 width: 24%;
+			/*height:
+		44 %;*/
+
+		right:3%;top:3%; padding: 2%;
+			text-align: right;
+			font-weight: bold;
+			color: #000000;
+
+			background: rgba(255,255,255,0.7)  !important;
+			border-style: solid;
+			font-size: 13px;
+			border-width: 0px;
+			border-color: #ffffff;
+			border-radius: 4px;
+		}
+
+		.huge_it_slideshow_description_text_1 {
+			text-decoration: none;
+			position: absolute;
+			z-index: 11;
+			border-style:solid;
+			display: inline-block;
+		
+			width:64%;
+			/*height:44%;*/
+		right:3%;bottom:3%;			padding:3%;
+			text-align:justify;
+			color:#ffffff;
+
+			background:rgba(0,0,0,0.7) !important;
+			border-style:solid;
+			font-size:13px;
+			border-width:0px;
+			border-color:#ffffff;
+			border-radius:0px;
+		}
+
+		.huge_it_slideshow_title_text_1.none, .huge_it_slideshow_description_text_1.none,
+		.huge_it_slideshow_title_text_1.hidden, .huge_it_slideshow_description_text_1.hidden	   {display:none;}
+
+		.huge_it_slideshow_title_text_1 h1, .huge_it_slideshow_description_text_1 h1,
+		.huge_it_slideshow_title_text_1 h2, .huge_it_slideshow_title_text_1 h2,
+		.huge_it_slideshow_title_text_1 h3, .huge_it_slideshow_title_text_1 h3,
+		.huge_it_slideshow_title_text_1 h4, .huge_it_slideshow_title_text_1 h4,
+		.huge_it_slideshow_title_text_1 p, .huge_it_slideshow_title_text_1 p,
+		.huge_it_slideshow_title_text_1 strong,  .huge_it_slideshow_title_text_1 strong,
+		.huge_it_slideshow_title_text_1 span, .huge_it_slideshow_title_text_1 span,
+		.huge_it_slideshow_title_text_1 ul, .huge_it_slideshow_title_text_1 ul,
+		.huge_it_slideshow_title_text_1 li, .huge_it_slideshow_title_text_1 li {
+			padding:2px;
+			margin:0;
+		}
+
+		.huge_it_slide_container_1 {
+			display: table-cell;
+			margin: 0 auto;
+			position: relative;
+			vertical-align: middle;
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+		}
+		.huge_it_slide_bg_1 {
+			margin: 0 auto;
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+		}
+		.huge_it_slide_bg_1 li img{
+			position: absolute;
+					/*top: -0px !important;
+                    left: -0px !important;*/
+			left:0;
+					height: 100%;
+		}
+		.huge_it_slide_bg_1 li iframe{
+			width: 100%;
+			height: 100%;
+		}
+		.huge_it_slider_1 {
+			width:100%;
+			height:100%;
+			display:table !important;
+			padding:0 !important;
+			margin:0 !important;
+
+		}
+		.huge_it_slideshow_image_item_1 {
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+			display: table-cell;
+			filter: Alpha(opacity=100);
+			opacity: 1;
+			position: absolute !important;
+			top:0 !important;
+			left:0 !important;
+			vertical-align: middle;
+			z-index: 1;
+			margin:0 !important;
+			padding:0 !important;
+			overflow: hidden !important;
+			border-radius: 0px !important;
+		}
+		.huge_it_slideshow_image_second_item_1 {
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+			display: table-cell;
+			filter: Alpha(opacity=0);
+			opacity: 0;
+			position: absolute !important;
+			top:0 !important;
+			left:0 !important;
+			vertical-align: middle;
+			overflow:hidden;
+			margin:0 !important;
+			visibility:visible !important;
+			padding:0 !important;
+			border-radius: 0px !important;
+		}
+		.huge_it_slideshow_image_second_item_1 a, .huge_it_slideshow_image_item_1 a {
+			display:block;
+			width:100%;
+			height:100%;
+		}
+
+		.huge_it_grid_1 {
+			display: none;
+			height: 100%;
+			overflow: hidden;
+			position: absolute;
+			width: 100%;
+		}
+		.huge_it_gridlet_1 {
+			opacity: 1;
+			filter: Alpha(opacity=100);
+			position: absolute;
+		}
+		.huge_it_slideshow_dots_container_1 {
+			display: table;
+			position: absolute;
+			width:100% !important;
+			height:100% !important;
+		}
+		.huge_it_slideshow_dots_thumbnails_1 {
+			margin: 0 auto;
+			overflow: hidden;
+			position: absolute;
+			width:100%;
+			height:30px;
+		}
+
+		.huge_it_slideshow_dots_1 {
+			display: inline-block;
+			position: relative;
+			cursor: pointer;
+			box-shadow: 1px 1px 1px rgba(0,0,0,0.1) inset, 1px 1px 1px rgba(255,255,255,0.1);
+			width:10px;
+			height: 10px;
+			border-radius: 10px;
+			background: #00f;
+			margin: 10px;
+			overflow: hidden;
+			z-index: 17;
+		}
+
+		.huge_it_slideshow_dots_active_1 {
+			opacity: 1;
+			filter: Alpha(opacity=100);
+		}
+		.huge_it_slideshow_dots_deactive_1 {
+
+		}
+
+		.huge_it_slideshow_image_wrap_1 {
+			background:#ffffff;
+			border-width:0px;
+			border-color:#ffffff;
+			border-radius:0px;
+		}
+		.huge_it_slideshow_image_wrap_1.nocolor {
+			background: transparent;
+		}
+
+		.huge_it_slideshow_dots_thumbnails_1 {
+					display:none;
+				}
+
+		.huge_it_slideshow_dots_1 {
+			background:#000000;
+		}
+
+		.huge_it_slideshow_dots_active_1 {
+			background:#ffffff;
+		}
+
+				/*//////////////////////slider thunbnail styles start///////////////////////////*/
+
+		.bx-viewport {
+			height: 100px !important;
+			-webkit-transform: translatez(0);
+		}
+		.entry-content .huge_it_slideshow_image_wrap_1 a{
+			border-bottom: none !important;
+		}
+		.entry-content .huge_it_slideshow_image_wrap_1 li{
+			margin:0 !important;
+			padding: 0 !important;
+		}
+		.entry-content .huge_it_slideshow_image_wrap_1 ul{
+			list-style-type:none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+		.bx-wrapper {
+			position: relative;
+			margin: 0 auto 0 auto;
+			padding: 0;
+			max-width: px !important;
+			*zoom: 1;
+			-ms-touch-action: pan-y;
+			touch-action: pan-y;
+		}
+		.huge_it_slideshow_thumbs_container_1{
+					display: none;
+				}
+		.huge_it_slideshow_thumbs_1{
+
+			margin: 0;
+		}
+		.huge_it_slideshow_thumbs_1 li{
+			display: inline-block;
+
+			height: 100px ;
+
+		}
+		.huge_it_slideshow_thumbnails_1 {
+			display: inline-block;
+			position: relative;
+			cursor: pointer;
+			background: #FFFFFF;
+			z-index: 17;
+			height: 100px;
+		}
+		.sl_thumb_img{
+			width: 100% !important;
+			height: 100% !important;
+			display: block;
+			margin: 0 auto;
+		}
+		.sl_thumb_img2{
+			height: 100% !important;
+			display: block;
+			margin: 0 auto;
+		}
+		.trans_back{
+			width: 100%;
+			height: 100%;
+			top:0;
+			position: absolute;
+			background:rgba(255,255,255,0.5);
+			transition: 0.3s ease;
+		}
+		.trans_back:hover{
+			background:none !important;
+		}
+		.play-icon.youtube {background:url(https://sakurakam.com/wp-content/plugins/slider-image/images/play.youtube.png) center center no-repeat;
+			width: 100%;
+			height: 100%;
+			top:0;
+			position: absolute;}
+
+		.play-icon.vimeo {background:url(https://sakurakam.com/wp-content/plugins/slider-image/images/play.vimeo.png) center center no-repeat;
+			width: 100%;
+			height: 100%;
+			top:0;
+			position: absolute;
+		}
+		.bx-wrapper {
+
+			border: 0 solid #fff;
+			background: #fff;
+		}
+
+		/*////////////slider thunbnail styles end//////////////*/
+
+				#huge_it_slideshow_left_1 {
+			left:0;
+			margin-top:-21px;
+			height:43px;
+			width:29px;
+			background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+			background-size: 200%;
+		}
+
+		#huge_it_slideshow_right_1 {
+			right:0;
+			margin-top:-21px;
+			height:43px;
+			width:29px;
+			background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+			background-size: 200%;
+
+		}
+				
+		@media screen and (max-width: 1600px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 13px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 13px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:10px;
+				height:10px;
+				border-radius:10px;
+				margin: 10px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-21px;
+				height:4343px;
+				width:29px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-21px;
+				height:43px;
+				width:29px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1572px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 12.7725px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 12.7725px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:9.825px;
+				height:9.825px;
+				border-radius:9.825px;
+				margin: 9.825px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-20.6325px;
+				height:42.247543px;
+				width:28.4925px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-20.6325px;
+				height:42.2475px;
+				width:28.4925px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1544px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 12.545px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 12.545px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:9.65px;
+				height:9.65px;
+				border-radius:9.65px;
+				margin: 9.65px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-20.265px;
+				height:41.49543px;
+				width:27.985px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-20.265px;
+				height:41.495px;
+				width:27.985px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1516px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 12.3175px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 12.3175px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:9.475px;
+				height:9.475px;
+				border-radius:9.475px;
+				margin: 9.475px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-19.8975px;
+				height:40.742543px;
+				width:27.4775px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-19.8975px;
+				height:40.7425px;
+				width:27.4775px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1488px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 12.09px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 12.09px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:9.3px;
+				height:9.3px;
+				border-radius:9.3px;
+				margin: 9.3px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-19.53px;
+				height:39.9943px;
+				width:26.97px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-19.53px;
+				height:39.99px;
+				width:26.97px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1460px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 11.8625px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 11.8625px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:9.125px;
+				height:9.125px;
+				border-radius:9.125px;
+				margin: 9.125px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-19.1625px;
+				height:39.237543px;
+				width:26.4625px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-19.1625px;
+				height:39.2375px;
+				width:26.4625px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1432px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 11.635px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 11.635px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:8.95px;
+				height:8.95px;
+				border-radius:8.95px;
+				margin: 8.95px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-18.795px;
+				height:38.48543px;
+				width:25.955px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-18.795px;
+				height:38.485px;
+				width:25.955px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1404px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 11.4075px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 11.4075px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:8.775px;
+				height:8.775px;
+				border-radius:8.775px;
+				margin: 8.775px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-18.4275px;
+				height:37.732543px;
+				width:25.4475px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-18.4275px;
+				height:37.7325px;
+				width:25.4475px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1376px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 11.18px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 11.18px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:8.6px;
+				height:8.6px;
+				border-radius:8.6px;
+				margin: 8.6px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-18.06px;
+				height:36.9843px;
+				width:24.94px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-18.06px;
+				height:36.98px;
+				width:24.94px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1348px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 10.9525px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 10.9525px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:8.425px;
+				height:8.425px;
+				border-radius:8.425px;
+				margin: 8.425px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-17.6925px;
+				height:36.227543px;
+				width:24.4325px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-17.6925px;
+				height:36.2275px;
+				width:24.4325px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1320px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 10.725px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 10.725px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:8.25px;
+				height:8.25px;
+				border-radius:8.25px;
+				margin: 8.25px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-17.325px;
+				height:35.47543px;
+				width:23.925px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-17.325px;
+				height:35.475px;
+				width:23.925px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1292px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 10.4975px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 10.4975px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:8.075px;
+				height:8.075px;
+				border-radius:8.075px;
+				margin: 8.075px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-16.9575px;
+				height:34.722543px;
+				width:23.4175px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-16.9575px;
+				height:34.7225px;
+				width:23.4175px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1264px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 10.27px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 10.27px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:7.9px;
+				height:7.9px;
+				border-radius:7.9px;
+				margin: 7.9px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-16.59px;
+				height:33.9743px;
+				width:22.91px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-16.59px;
+				height:33.97px;
+				width:22.91px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1236px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 10.0425px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 10.0425px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:7.725px;
+				height:7.725px;
+				border-radius:7.725px;
+				margin: 7.725px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-16.2225px;
+				height:33.217543px;
+				width:22.4025px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-16.2225px;
+				height:33.2175px;
+				width:22.4025px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1208px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 9.815px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 9.815px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:7.55px;
+				height:7.55px;
+				border-radius:7.55px;
+				margin: 7.55px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-15.855px;
+				height:32.46543px;
+				width:21.895px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-15.855px;
+				height:32.465px;
+				width:21.895px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1180px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 9.5875px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 9.5875px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:7.375px;
+				height:7.375px;
+				border-radius:7.375px;
+				margin: 7.375px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-15.4875px;
+				height:31.712543px;
+				width:21.3875px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-15.4875px;
+				height:31.7125px;
+				width:21.3875px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1152px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 9.36px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 9.36px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:7.2px;
+				height:7.2px;
+				border-radius:7.2px;
+				margin: 7.2px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-15.12px;
+				height:30.9643px;
+				width:20.88px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-15.12px;
+				height:30.96px;
+				width:20.88px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1124px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 9.1325px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 9.1325px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:7.025px;
+				height:7.025px;
+				border-radius:7.025px;
+				margin: 7.025px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-14.7525px;
+				height:30.207543px;
+				width:20.3725px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-14.7525px;
+				height:30.2075px;
+				width:20.3725px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1096px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 8.905px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 8.905px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:6.85px;
+				height:6.85px;
+				border-radius:6.85px;
+				margin: 6.85px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-14.385px;
+				height:29.45543px;
+				width:19.865px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-14.385px;
+				height:29.455px;
+				width:19.865px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1068px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 8.6775px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 8.6775px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:6.675px;
+				height:6.675px;
+				border-radius:6.675px;
+				margin: 6.675px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-14.0175px;
+				height:28.702543px;
+				width:19.3575px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-14.0175px;
+				height:28.7025px;
+				width:19.3575px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1040px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 8.45px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 8.45px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:6.5px;
+				height:6.5px;
+				border-radius:6.5px;
+				margin: 6.5px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-13.65px;
+				height:27.9543px;
+				width:18.85px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-13.65px;
+				height:27.95px;
+				width:18.85px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 1012px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 8.2225px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 8.2225px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:6.325px;
+				height:6.325px;
+				border-radius:6.325px;
+				margin: 6.325px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-13.2825px;
+				height:27.197543px;
+				width:18.3425px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-13.2825px;
+				height:27.1975px;
+				width:18.3425px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 984px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 7.995px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 7.995px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:6.15px;
+				height:6.15px;
+				border-radius:6.15px;
+				margin: 6.15px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-12.915px;
+				height:26.44543px;
+				width:17.835px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-12.915px;
+				height:26.445px;
+				width:17.835px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 956px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 7.7675px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 7.7675px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:5.975px;
+				height:5.975px;
+				border-radius:5.975px;
+				margin: 5.975px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-12.5475px;
+				height:25.692543px;
+				width:17.3275px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-12.5475px;
+				height:25.6925px;
+				width:17.3275px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 928px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 7.54px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 7.54px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:5.8px;
+				height:5.8px;
+				border-radius:5.8px;
+				margin: 5.8px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-12.18px;
+				height:24.9443px;
+				width:16.82px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-12.18px;
+				height:24.94px;
+				width:16.82px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 900px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 7.3125px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 7.3125px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:5.625px;
+				height:5.625px;
+				border-radius:5.625px;
+				margin: 5.625px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-11.8125px;
+				height:24.187543px;
+				width:16.3125px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-11.8125px;
+				height:24.1875px;
+				width:16.3125px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 872px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 7.085px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 7.085px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:5.45px;
+				height:5.45px;
+				border-radius:5.45px;
+				margin: 5.45px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-11.445px;
+				height:23.43543px;
+				width:15.805px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-11.445px;
+				height:23.435px;
+				width:15.805px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 844px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 6.8575px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 6.8575px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:5.275px;
+				height:5.275px;
+				border-radius:5.275px;
+				margin: 5.275px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-11.0775px;
+				height:22.682543px;
+				width:15.2975px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-11.0775px;
+				height:22.6825px;
+				width:15.2975px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 816px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 6.63px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 6.63px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:5.1px;
+				height:5.1px;
+				border-radius:5.1px;
+				margin: 5.1px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-10.71px;
+				height:21.9343px;
+				width:14.79px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-10.71px;
+				height:21.93px;
+				width:14.79px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 788px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 6.4025px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 6.4025px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:4.925px;
+				height:4.925px;
+				border-radius:4.925px;
+				margin: 4.925px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-10.3425px;
+				height:21.177543px;
+				width:14.2825px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-10.3425px;
+				height:21.1775px;
+				width:14.2825px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 760px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 6.175px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 6.175px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:4.75px;
+				height:4.75px;
+				border-radius:4.75px;
+				margin: 4.75px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-9.975px;
+				height:20.42543px;
+				width:13.775px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-9.975px;
+				height:20.425px;
+				width:13.775px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 732px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 5.9475px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 5.9475px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:4.575px;
+				height:4.575px;
+				border-radius:4.575px;
+				margin: 4.575px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-9.6075px;
+				height:19.672543px;
+				width:13.2675px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-9.6075px;
+				height:19.6725px;
+				width:13.2675px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 704px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 5.72px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 5.72px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:4.4px;
+				height:4.4px;
+				border-radius:4.4px;
+				margin: 4.4px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-9.24px;
+				height:18.9243px;
+				width:12.76px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-9.24px;
+				height:18.92px;
+				width:12.76px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 676px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 5.4925px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 5.4925px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:4.225px;
+				height:4.225px;
+				border-radius:4.225px;
+				margin: 4.225px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-8.8725px;
+				height:18.167543px;
+				width:12.2525px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-8.8725px;
+				height:18.1675px;
+				width:12.2525px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 648px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 5.265px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 5.265px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:4.05px;
+				height:4.05px;
+				border-radius:4.05px;
+				margin: 4.05px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-8.505px;
+				height:17.41543px;
+				width:11.745px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-8.505px;
+				height:17.415px;
+				width:11.745px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 620px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 5.0375px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 5.0375px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:3.875px;
+				height:3.875px;
+				border-radius:3.875px;
+				margin: 3.875px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-8.1375px;
+				height:16.662543px;
+				width:11.2375px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-8.1375px;
+				height:16.6625px;
+				width:11.2375px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 592px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 4.81px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 4.81px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:3.7px;
+				height:3.7px;
+				border-radius:3.7px;
+				margin: 3.7px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-7.77px;
+				height:15.9143px;
+				width:10.73px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-7.77px;
+				height:15.91px;
+				width:10.73px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 564px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 4.5825px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 4.5825px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:3.525px;
+				height:3.525px;
+				border-radius:3.525px;
+				margin: 3.525px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-7.4025px;
+				height:15.157543px;
+				width:10.2225px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-7.4025px;
+				height:15.1575px;
+				width:10.2225px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 536px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 4.355px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 4.355px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:3.35px;
+				height:3.35px;
+				border-radius:3.35px;
+				margin: 3.35px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-7.035px;
+				height:14.40543px;
+				width:9.715px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-7.035px;
+				height:14.405px;
+				width:9.715px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 508px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 4.1275px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 4.1275px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:3.175px;
+				height:3.175px;
+				border-radius:3.175px;
+				margin: 3.175px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-6.6675px;
+				height:13.652543px;
+				width:9.2075px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-6.6675px;
+				height:13.6525px;
+				width:9.2075px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 480px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 3.9px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 3.9px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:3px;
+				height:3px;
+				border-radius:3px;
+				margin: 3px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-6.3px;
+				height:12.943px;
+				width:8.7px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-6.3px;
+				height:12.9px;
+				width:8.7px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 452px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 3.6725px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 3.6725px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:2.825px;
+				height:2.825px;
+				border-radius:2.825px;
+				margin: 2.825px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-5.9325px;
+				height:12.147543px;
+				width:8.1925px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-5.9325px;
+				height:12.1475px;
+				width:8.1925px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 424px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 3.445px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 3.445px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:2.65px;
+				height:2.65px;
+				border-radius:2.65px;
+				margin: 2.65px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-5.565px;
+				height:11.39543px;
+				width:7.685px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-5.565px;
+				height:11.395px;
+				width:7.685px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 396px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 3.2175px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 3.2175px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:2.475px;
+				height:2.475px;
+				border-radius:2.475px;
+				margin: 2.475px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-5.1975px;
+				height:10.642543px;
+				width:7.1775px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-5.1975px;
+				height:10.6425px;
+				width:7.1775px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 368px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 2.99px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 2.99px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:2.3px;
+				height:2.3px;
+				border-radius:2.3px;
+				margin: 2.3px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-4.83px;
+				height:9.8943px;
+				width:6.67px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-4.83px;
+				height:9.89px;
+				width:6.67px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 340px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 2.7625px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 2.7625px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:2.125px;
+				height:2.125px;
+				border-radius:2.125px;
+				margin: 2.125px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-4.4625px;
+				height:9.137543px;
+				width:6.1625px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-4.4625px;
+				height:9.1375px;
+				width:6.1625px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 312px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 2.535px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 2.535px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:1.95px;
+				height:1.95px;
+				border-radius:1.95px;
+				margin: 1.95px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-4.095px;
+				height:8.38543px;
+				width:5.655px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-4.095px;
+				height:8.385px;
+				width:5.655px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 284px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 2.3075px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 2.3075px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:1.775px;
+				height:1.775px;
+				border-radius:1.775px;
+				margin: 1.775px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-3.7275px;
+				height:7.632543px;
+				width:5.1475px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-3.7275px;
+				height:7.6325px;
+				width:5.1475px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 256px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 2.08px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 2.08px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:1.6px;
+				height:1.6px;
+				border-radius:1.6px;
+				margin: 1.6px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-3.36px;
+				height:6.8843px;
+				width:4.64px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-3.36px;
+				height:6.88px;
+				width:4.64px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 228px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 1.8525px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 1.8525px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:1.425px;
+				height:1.425px;
+				border-radius:1.425px;
+				margin: 1.425px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-2.9925px;
+				height:6.127543px;
+				width:4.1325px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-2.9925px;
+				height:6.1275px;
+				width:4.1325px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 200px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 1.625px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 1.625px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:1.25px;
+				height:1.25px;
+				border-radius:1.25px;
+				margin: 1.25px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-2.625px;
+				height:5.37543px;
+				width:3.625px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-2.625px;
+				height:5.375px;
+				width:3.625px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		@media screen and (max-width: 172px) {
+
+			.huge_it_slideshow_title_text_1 {
+
+				font-size: 1.3975px !important;
+
+			}
+			.huge_it_slideshow_description_text_1 {
+
+				font-size: 1.3975px !important;
+
+			}
+			.huge_it_slideshow_dots_thumbnails_1 .huge_it_slideshow_dots_1 {
+
+				width:1.075px;
+				height:1.075px;
+				border-radius:1.075px;
+				margin: 1.075px;
+
+			}
+					#huge_it_slideshow_left_1 {
+				left:0;
+				margin-top:-2.2575px;
+				height:4.622543px;
+				width:3.1175px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+				background-size: 200%;
+			}
+
+			#huge_it_slideshow_right_1 {
+				right:0;
+				margin-top:-2.2575px;
+				height:4.6225px;
+				width:3.1175px;
+				background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+				background-size: 200%;
+
+			}
+				}
+
+		
+		/***</add>***/
+
+	</style>
+
+
+	
+
+<script>
+    var pausehover="on";
+	var huge_video_playing={};
+	var autoplayMatch={};
+    var scrolling;
+    var ifhasthumb ="nonav";
+
+    scrolling = pausehover != 'on';
+
+    jQuery(window).load(function(){
+        if(!/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent))
+        setTimeout(function(){
+            jQuery('.huge_it_slide_container_1').mouseleave();
+        }, 10);
+    });
+</script>
+
+
+<!--  #######ADD YOUTUBE IFRAME TWICE######## -->
+<script>
+		
+	var YTdeferred = jQuery.Deferred();
+	window.onYouTubeIframeAPIReady = function() {
+		//resolve when youtube callback is called passing YT as a parameter
+		YTdeferred.resolve(window.YT);
+
+	};
+	YTdeferred.done(function(YT) {
+
+		jQuery('.huge-it-iframe').each(function(){
+			
+			var el_id = jQuery(this).attr('data-element-id');
+			var volume = HUGEIT_YT_IFRAMES['iframe'+el_id]['volume'];
+			
+			window['onPlayerReady'+el_id] = function(event) {
+				window['player_'+el_id]['setVolume'](volume);
+			}
+		});		
+
+		jQuery('.huge-it-iframe').each(function(){
+		
+			var id = jQuery(this).attr('id');
+			var el_id = jQuery(this).attr('data-element-id');
+			var controls = HUGEIT_YT_IFRAMES['iframe'+el_id]['controls'];
+			var showinfo = HUGEIT_YT_IFRAMES['iframe'+el_id]['showinfo'];
+			var url = HUGEIT_YT_IFRAMES['iframe'+el_id]['videoId'];
+			controls||(controls = 0);
+			showinfo||(showinfo = 0);
+			
+			window['player_'+el_id] = new YT.Player(id, {
+				height: '400',
+				width: '1600',
+				videoId: url,
+				playerVars: {
+					'controls': controls,
+					'showinfo': showinfo,
+					'rel':0
+				},
+				events: {
+					'onError': window['onPlayerError'+el_id],
+					'onReady': window['onPlayerReady'+el_id],
+					'onStateChange': window['onPlayerStateChange'+el_id],
+					'loop':1
+				}
+			});			
+		})
+	});
+	
+	jQuery(function(){
+
+		jQuery('.huge-it-iframe').each(function(){
+			
+			var el_id = jQuery(this).attr('data-element-id');
+			var quality = HUGEIT_YT_IFRAMES['iframe'+el_id]['quality'];	
+		
+			window['onPlayerStateChange'+el_id] = function(event) {
+		
+				if (event.data == YT.PlayerState.PLAYING) {
+					HUGEIT_YT_IFRAMES['iframe'+el_id]['state']='played';
+					event.target.setPlaybackQuality(quality);
+				}
+			}
+		});
+	
+	});
+	function stopYoutubeVideo(currentVideo,nextVideo) {
+
+		if(currentVideo) {
+			(HUGEIT_YT_IFRAMES['iframe'+currentVideo]['state'])?currentVideo&&(window['player_'+currentVideo]['pauseVideo']()):currentVideo&&(window['player_'+currentVideo]['stopVideo']());
+		}
+		nextVideo&&HUGEIT_YT_IFRAMES['iframe'+nextVideo]['autoplay']&&(window['player_'+nextVideo]['playVideo']());
+	}	
+	
+	function stopVimeoVideo(currentVideo,nextVideo){
+		jQuery(currentVideo).vimeo('pause');
+		jQuery(nextVideo).vimeo('play');
+	}
+/*** <Vimeo> initialize And youtube autopay ***/ 
+
+	jQuery( window ).load(function() {	
+
+		(function VimeoOptionsReady(){ //calling funtion once
+				jQuery('.huge-it-iframe-vimeo').each(function(){
+					var el_id = jQuery(this).attr('data-element-id');
+					jQuery(this).vimeo('setColor',HUGEIT_VIMEOS['iframe'+el_id]['color']);
+					jQuery(this).vimeo('setVolume',HUGEIT_VIMEOS['iframe'+el_id]['volume']);
+				})
+		}());
+		
+		if('' == 'on') {
+							
+
+			if(jQuery('.huge-it-iframe-vimeo.autoplay').length) {
+								
+				(function AutoplayVimeo() {
+					var setplayVideo = setInterval(hugeitframe, 100);
+					function hugeitframe() {
+						var vimeo1 = jQuery('.huge_it_slider_1 li').first().find('.autoplay')
+							if(vimeo1.length) {
+								vimeo1.vimeo('play');
+								clearInterval(setplayVideo);
+							}
+					}
+				}());
+			}
+			
+			if(jQuery('.huge-it-iframe.autoplay').length) {
+									
+				(function AutoplayYoutube() {
+					var setplayVideo = setInterval(hugeitframe, 100);
+					function hugeitframe() {
+						jQuery('.huge-it-iframe.autoplay').each(function(){
+							
+						var el_id = jQuery(this).attr('data-element-id');
+						
+						if(window['player_'+el_id]) {
+							window['player_'+el_id]['playVideo']();
+							clearInterval(setplayVideo);
+						}
+						});	
+					}
+				}());
+			}
+		}
+	});
+
+/*** </Vimeo> initialize***/ 
+
+</script>
+<!--  </#######ADD YOUTUBE IFRAME TWICE END########>-->
+		
+	
+<script>
+
+	jQuery(document).ready(function() {
+
+		jQuery('.thumb_wrapper').on('click', function(ev) {
+			var myid = jQuery(this).data('rowid');
+			myid = parseInt(myid);
+			eval('player_' + myid + '.playVideo()');
+			ev.preventDefault();
+
+		});
+	});
+
+	if(typeof sliderID_array =="undefined") {
+		var sliderID_array=[];
+	}
+
+	var data_1 = [];
+	var event_stack_1 = [];
+	data_1["0"]=[];data_1["0"]["id"]="0";data_1["0"]["image_url"]="http://sakurakam.com/wp-content/uploads/2016/11/slide.jpg";data_1["0"]["description"]="";data_1["0"]["alt"]="";	var huge_it_trans_in_progress_1 = false;
+	var huge_it_transition_duration_1 = 1000;
+	var huge_interval = {};
+	var id_array_index = sliderID_array.length;
+
+		  sliderID_array[id_array_index] =       // Stop autoplay.
+      window.clearInterval(huge_interval['huge_it_playInterval_'+1]);
+	  
+     var huge_it_current_key_1 = '';
+	 function huge_it_move_dots_1() {
+        var image_left = jQuery(".huge_it_slideshow_dots_active_1").position().left;
+        var image_right = jQuery(".huge_it_slideshow_dots_active_1").position().left + jQuery(".huge_it_slideshow_dots_active_1").outerWidth(true);
+       
+      }
+      function huge_it_testBrowser_cssTransitions_1() {
+        return huge_it_testDom_1('Transition');
+      }
+      function huge_it_testBrowser_cssTransforms3d_1() {
+        return huge_it_testDom_1('Perspective');
+      }
+      function huge_it_testDom_1(prop) {
+        // Browser vendor CSS prefixes.
+        var browserVendors = ['', '-webkit-', '-moz-', '-ms-', '-o-', '-khtml-'];
+        // Browser vendor DOM prefixes.
+        var domPrefixes = ['', 'Webkit', 'Moz', 'ms', 'O', 'Khtml'];
+        var i = domPrefixes.length;
+        while (i--) {
+          if (typeof document.body.style[domPrefixes[i] + prop] !== 'undefined') {
+            return true;
+          }
+        }
+        return false;
+      }
+		function huge_it_cube_1(tz, ntx, nty, nrx, nry, wrx, wry, current_image_class, next_image_class, direction) {
+		
+        /* If browser does not support 3d transforms/CSS transitions.*/
+        if (!huge_it_testBrowser_cssTransitions_1()) {
+			jQuery(".huge_it_slideshow_dots_1").removeClass("huge_it_slideshow_dots_active_1").addClass("huge_it_slideshow_dots_deactive_1");
+        jQuery("#huge_it_dots_" + huge_it_current_key_1 + "_1").removeClass("huge_it_slideshow_dots_deactive_1").addClass("huge_it_slideshow_dots_active_1");
+          return huge_it_fallback_1(current_image_class, next_image_class, direction);
+        }
+        if (!huge_it_testBrowser_cssTransforms3d_1()) {
+          return huge_it_fallback3d_1(current_image_class, next_image_class, direction);
+        }
+		  jQuery(current_image_class).css({'z-index': 'none'});
+          jQuery(next_image_class).css({'z-index' : 2});
+        huge_it_trans_in_progress_1 = true;
+        /* Set active thumbnail.*/
+		jQuery(".huge_it_slideshow_dots_1").removeClass("huge_it_slideshow_dots_active_1").addClass("huge_it_slideshow_dots_deactive_1");  
+		jQuery("#huge_it_dots_" + huge_it_current_key_1 + "_1").removeClass("huge_it_slideshow_dots_deactive_1").addClass("huge_it_slideshow_dots_active_1");
+        jQuery(".huge_it_slide_bg_1").css('perspective', 1000);
+        jQuery(current_image_class).css({
+          transform : 'translateZ(' + tz + 'px)',
+          backfaceVisibility : 'hidden'
+        });
+		
+		 jQuery(".huge_it_slideshow_image_wrap_1,.huge_it_slide_bg_1,.huge_it_slideshow_image_item_1,.huge_it_slideshow_image_second_item_1 ").css('overflow', 'visible');
+		
+        jQuery(next_image_class).css({
+          opacity : 1,
+          filter: 'Alpha(opacity=100)',
+          backfaceVisibility : 'hidden',
+          transform : 'translateY(' + nty + 'px) translateX(' + ntx + 'px) rotateY('+ nry +'deg) rotateX('+ nrx +'deg)'
+        });
+        jQuery(".huge_it_slider_1").css({
+          transform: 'translateZ(-' + tz + 'px)',
+          transformStyle: 'preserve-3d'
+        });
+        /* Execution steps.*/
+        setTimeout(function () {
+          jQuery(".huge_it_slider_1").css({
+            transition: 'all ' + huge_it_transition_duration_1 + 'ms ease-in-out',
+            transform: 'translateZ(-' + tz + 'px) rotateX('+ wrx +'deg) rotateY('+ wry +'deg)'
+          });
+        }, 20);
+        /* After transition.*/
+        jQuery(".huge_it_slider_1").one('webkitTransitionEnd transitionend otransitionend oTransitionEnd mstransitionend', jQuery.proxy(huge_it_after_trans));
+        function huge_it_after_trans() {
+		  jQuery(".huge_it_slide_bg_1,.huge_it_slideshow_image_item_1,.huge_it_slideshow_image_second_item_1 ").css('overflow', 'hidden');
+		  jQuery(".huge_it_slide_bg_1").removeAttr('style');
+          jQuery(current_image_class).removeAttr('style');
+          jQuery(next_image_class).removeAttr('style');
+          jQuery(".huge_it_slider_1").removeAttr('style');
+		 // alert(current_image_class+' '+next_image_class);
+          jQuery(current_image_class).css({'opacity' : 0, filter: 'Alpha(opacity=0)', 'z-index': 1});
+          jQuery(next_image_class).css({'opacity' : 1, filter: 'Alpha(opacity=100)', 'z-index' : 2});
+         // huge_it_change_watermark_container_1();
+          huge_it_trans_in_progress_1 = false;
+          if (typeof event_stack_1 !== 'undefined' && event_stack_1.length > 0) {
+            key = event_stack_1[0].split("-");
+            event_stack_1.shift();
+            huge_it_change_image_1(key[0], key[1], data_1, true,false);
+          }
+        }
+      }
+      function huge_it_cubeH_1(current_image_class, next_image_class, direction) {
+        /* Set to half of image width.*/
+        var dimension = jQuery(current_image_class).width() / 2;
+        if (direction == 'right') {
+          huge_it_cube_1(dimension, dimension, 0, 0, 90, 0, -90, current_image_class, next_image_class, direction);
+        }
+        else if (direction == 'left') {
+          huge_it_cube_1(dimension, -dimension, 0, 0, -90, 0, 90, current_image_class, next_image_class, direction);
+        }
+      }
+      function huge_it_cubeV_1(current_image_class, next_image_class, direction) {
+        /* Set to half of image height.*/
+        var dimension = jQuery(current_image_class).height() / 2;
+        /* If next slide.*/
+        if (direction == 'right') {
+          huge_it_cube_1(dimension, 0, -dimension, 90, 0, -90, 0, current_image_class, next_image_class, direction);
+        }
+        else if (direction == 'left') {
+          huge_it_cube_1(dimension, 0, dimension, -90, 0, 90, 0, current_image_class, next_image_class, direction);
+        }
+      }
+      /* For browsers that does not support transitions.*/
+      function huge_it_fallback_1(current_image_class, next_image_class, direction) {
+        huge_it_fade_1(current_image_class, next_image_class, direction);
+      }
+      /* For browsers that support transitions, but not 3d transforms (only used if primary transition makes use of 3d-transforms).*/
+      function huge_it_fallback3d_1(current_image_class, next_image_class, direction) {
+        huge_it_sliceV_1(current_image_class, next_image_class, direction);
+      }
+      function huge_it_none_1(current_image_class, next_image_class, direction) {
+        jQuery(current_image_class).css({'opacity' : 0, 'z-index': 1});
+        jQuery(next_image_class).css({'opacity' : 1, 'z-index' : 2});
+
+        /* Set active thumbnail.*/
+        jQuery(".huge_it_slideshow_dots_1").removeClass("huge_it_slideshow_dots_active_1").addClass("huge_it_slideshow_dots_deactive_1");
+        jQuery("#huge_it_dots_" + huge_it_current_key_1 + "_1").removeClass("huge_it_slideshow_dots_deactive_1").addClass("huge_it_slideshow_dots_active_1");
+      }
+      function huge_it_fade_1(current_image_class, next_image_class, direction) {
+		if (huge_it_testBrowser_cssTransitions_1()) {
+			
+          jQuery(next_image_class).css('transition', 'opacity ' + huge_it_transition_duration_1 + 'ms linear');
+		  jQuery(current_image_class).css('transition', 'opacity ' + huge_it_transition_duration_1 + 'ms linear');
+          jQuery(current_image_class).css({'opacity' : 0, 'z-index': 1});
+          jQuery(next_image_class).css({'opacity' : 1, 'z-index' : 2});
+        }
+        else {
+		
+          jQuery(current_image_class).animate({'opacity' : 0, 'z-index' : 1}, huge_it_transition_duration_1);
+          jQuery(next_image_class).animate({
+              'opacity' : 1,
+              'z-index': 2
+            }, {
+              duration: huge_it_transition_duration_1,
+              complete: function () {return false;}
+            });
+          // For IE.
+          jQuery(current_image_class).fadeTo(huge_it_transition_duration_1, 0);
+          jQuery(next_image_class).fadeTo(huge_it_transition_duration_1, 1);
+        }
+
+		jQuery(".huge_it_slideshow_dots_1").removeClass("huge_it_slideshow_dots_active_1").addClass("huge_it_slideshow_dots_deactive_1");
+		jQuery("#huge_it_dots_" + huge_it_current_key_1 + "_1").removeClass("huge_it_slideshow_dots_deactive_1").addClass("huge_it_slideshow_dots_active_1");
+      }
+      function huge_it_grid_1(cols, rows, ro, tx, ty, sc, op, current_image_class, next_image_class, direction) {
+        /* If browser does not support CSS transitions.*/
+        if (!huge_it_testBrowser_cssTransitions_1()) {
+			jQuery(".huge_it_slideshow_dots_1").removeClass("huge_it_slideshow_dots_active_1").addClass("huge_it_slideshow_dots_deactive_1");
+        jQuery("#huge_it_dots_" + huge_it_current_key_1 + "_1").removeClass("huge_it_slideshow_dots_deactive_1").addClass("huge_it_slideshow_dots_active_1");
+          return huge_it_fallback_1(current_image_class, next_image_class, direction);
+		  
+        }
+        huge_it_trans_in_progress_1 = true;
+        /* Set active thumbnail.*/
+		jQuery(".huge_it_slideshow_dots_1").removeClass("huge_it_slideshow_dots_active_1").addClass("huge_it_slideshow_dots_deactive_1");
+        jQuery("#huge_it_dots_" + huge_it_current_key_1 + "_1").removeClass("huge_it_slideshow_dots_deactive_1").addClass("huge_it_slideshow_dots_active_1");
+        /* The time (in ms) added to/subtracted from the delay total for each new gridlet.*/
+        var count = (huge_it_transition_duration_1) / (cols + rows);
+        /* Gridlet creator (divisions of the image grid, positioned with background-images to replicate the look of an entire slide image when assembled)*/
+        function huge_it_gridlet(width, height, top, img_top, left, img_left, src, imgWidth, imgHeight, c, r) {
+          var delay = (c + r) * count;
+          /* Return a gridlet elem with styles for specific transition.*/
+          return jQuery('<div class="huge_it_gridlet_1" />').css({
+            width : width,
+            height : height,
+            top : top,
+            left : left,
+            backgroundImage : 'url("' + src + '")',
+            backgroundColor: jQuery(".huge_it_slideshow_image_wrap_1").css("background-color"),
+            /*backgroundColor: rgba(0, 0, 0, 0),*/
+            backgroundRepeat: 'no-repeat',
+            backgroundPosition : img_left + 'px ' + img_top + 'px',
+            backgroundSize : imgWidth + 'px ' + imgHeight + 'px',
+            transition : 'all ' + huge_it_transition_duration_1 + 'ms ease-in-out ' + delay + 'ms',
+            transform : 'none'
+          });
+        }
+        /* Get the current slide's image.*/
+        var cur_img = jQuery(current_image_class).find('img');
+        /* Create a grid to hold the gridlets.*/
+        var grid = jQuery('<div />').addClass('huge_it_grid_1');
+        /* Prepend the grid to the next slide (i.e. so it's above the slide image).*/
+        jQuery(current_image_class).prepend(grid);
+        /* vars to calculate positioning/size of gridlets*/
+        var cont = jQuery(".huge_it_slide_bg_1");
+        var imgWidth = cur_img.width();
+        var imgHeight = cur_img.height();
+        var contWidth = cont.width(),
+            contHeight = cont.height(),
+            imgSrc = cur_img.attr('src'),/*.replace('/thumb', ''),*/
+            colWidth = Math.floor(contWidth / cols),
+            rowHeight = Math.floor(contHeight / rows),
+            colRemainder = contWidth - (cols * colWidth),
+            colAdd = Math.ceil(colRemainder / cols),
+            rowRemainder = contHeight - (rows * rowHeight),
+            rowAdd = Math.ceil(rowRemainder / rows),
+            leftDist = 0,
+            img_leftDist = (jQuery(".huge_it_slide_bg_1").width() - cur_img.width()) / 2;
+        /* tx/ty args can be passed as 'auto'/'min-auto' (meaning use slide width/height or negative slide width/height).*/
+        tx = tx === 'auto' ? contWidth : tx;
+        tx = tx === 'min-auto' ? - contWidth : tx;
+        ty = ty === 'auto' ? contHeight : ty;
+        ty = ty === 'min-auto' ? - contHeight : ty;
+        /* Loop through cols*/
+        for (var i = 0; i < cols; i++) {
+          var topDist = 0,
+              img_topDst = (jQuery(".huge_it_slide_bg_1").height() - cur_img.height()) / 2,
+              newColWidth = colWidth;
+          /* If imgWidth (px) does not divide cleanly into the specified number of cols, adjust individual col widths to create correct total.*/
+          if (colRemainder > 0) {
+            var add = colRemainder >= colAdd ? colAdd : colRemainder;
+            newColWidth += add;
+            colRemainder -= add;
+          }
+          /* Nested loop to create row gridlets for each col.*/
+          for (var j = 0; j < rows; j++)  {
+            var newRowHeight = rowHeight,
+                newRowRemainder = rowRemainder;
+            /* If contHeight (px) does not divide cleanly into the specified number of rows, adjust individual row heights to create correct total.*/
+            if (newRowRemainder > 0) {
+              add = newRowRemainder >= rowAdd ? rowAdd : rowRemainder;
+              newRowHeight += add;
+              newRowRemainder -= add;
+            }
+            /* Create & append gridlet to grid.*/
+            grid.append(huge_it_gridlet(newColWidth, newRowHeight, topDist, img_topDst, leftDist, img_leftDist, imgSrc, imgWidth, imgHeight, i, j));
+            topDist += newRowHeight;
+            img_topDst -= newRowHeight;
+          }
+          img_leftDist -= newColWidth;
+          leftDist += newColWidth;
+        }
+        /* Set event listener on last gridlet to finish transitioning.*/
+        var last_gridlet = grid.children().last();
+        /* Show grid & hide the image it replaces.*/
+        grid.show();
+        cur_img.css('opacity', 0);
+        /* Add identifying classes to corner gridlets (useful if applying border radius).*/
+        grid.children().first().addClass('rs-top-left');
+        grid.children().last().addClass('rs-bottom-right');
+        grid.children().eq(rows - 1).addClass('rs-bottom-left');
+        grid.children().eq(- rows).addClass('rs-top-right');
+        /* Execution steps.*/
+        setTimeout(function () {
+          grid.children().css({
+            opacity: op,
+            transform: 'rotate('+ ro +'deg) translateX('+ tx +'px) translateY('+ ty +'px) scale('+ sc +')'
+          });
+        }, 1);
+        jQuery(next_image_class).css('opacity', 1);
+        /* After transition.*/
+        jQuery(last_gridlet).one('webkitTransitionEnd transitionend otransitionend oTransitionEnd mstransitionend', jQuery.proxy(huge_it_after_trans));
+        function huge_it_after_trans() {
+          jQuery(current_image_class).css({'opacity' : 0, 'z-index': 1});
+          jQuery(next_image_class).css({'opacity' : 1, 'z-index' : 2});
+          cur_img.css('opacity', 1);
+          grid.remove();
+          huge_it_trans_in_progress_1 = false;
+          if (typeof event_stack_1 !== 'undefined' && event_stack_1.length > 0) {
+            key = event_stack_1[0].split("-");
+            event_stack_1.shift();
+            huge_it_change_image_1(key[0], key[1], data_1, true,false);
+          }
+        }
+      }
+      function huge_it_sliceH_1(current_image_class, next_image_class, direction) {
+        if (direction == 'right') {
+          var translateX = 'min-auto';
+        }
+        else if (direction == 'left') {
+          var translateX = 'auto';
+        }
+        huge_it_grid_1(1, 8, 0, translateX, 0, 1, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_sliceV_1(current_image_class, next_image_class, direction) {
+        if (direction == 'right') {
+          var translateY = 'min-auto';
+        }
+        else if (direction == 'left') {
+          var translateY = 'auto';
+        }
+        huge_it_grid_1(10, 1, 0, 0, translateY, 1, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_slideV_1(current_image_class, next_image_class, direction) {
+        if (direction == 'right') {
+          var translateY = 'auto';
+        }
+        else if (direction == 'left') {
+          var translateY = 'min-auto';
+        }
+        huge_it_grid_1(1, 1, 0, 0, translateY, 1, 1, current_image_class, next_image_class, direction);
+      }
+      function huge_it_slideH_1(current_image_class, next_image_class, direction) {
+        if (direction == 'right') {
+          var translateX = 'min-auto';
+        }
+        else if (direction == 'left') {
+          var translateX = 'auto';
+        }
+        huge_it_grid_1(1, 1, 0, translateX, 0, 1, 1, current_image_class, next_image_class, direction);
+      }
+      function huge_it_scaleOut_1(current_image_class, next_image_class, direction) {
+        huge_it_grid_1(1, 1, 0, 0, 0, 1.5, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_scaleIn_1(current_image_class, next_image_class, direction) {
+        huge_it_grid_1(1, 1, 0, 0, 0, 0.5, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_blockScale_1(current_image_class, next_image_class, direction) {
+        huge_it_grid_1(8, 6, 0, 0, 0, .6, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_kaleidoscope_1(current_image_class, next_image_class, direction) {
+        huge_it_grid_1(10, 8, 0, 0, 0, 1, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_fan_1(current_image_class, next_image_class, direction) {
+        if (direction == 'right') {
+          var rotate = 45;
+          var translateX = 100;
+        }
+        else if (direction == 'left') {
+          var rotate = -45;
+          var translateX = -100;
+        }
+        huge_it_grid_1(1, 10, rotate, translateX, 0, 1, 0, current_image_class, next_image_class, direction);
+      }
+      function huge_it_blindV_1(current_image_class, next_image_class, direction) {
+        huge_it_grid_1(1, 8, 0, 0, 0, .7, 0, current_image_class, next_image_class);
+      }
+      function huge_it_blindH_1(current_image_class, next_image_class, direction) {
+        huge_it_grid_1(10, 1, 0, 0, 0, .7, 0, current_image_class, next_image_class);
+      }
+      function huge_it_random_1(current_image_class, next_image_class, direction) {
+        var anims = ['sliceH', 'sliceV', 'slideH', 'slideV', 'scaleOut', 'scaleIn', 'blockScale', 'kaleidoscope', 'fan', 'blindH', 'blindV'];
+        /* Pick a random transition from the anims array.*/
+        this["huge_it_" + anims[Math.floor(Math.random() * anims.length)] + "_1"](current_image_class, next_image_class, direction);
+      }
+      
+      function iterator_1() {
+	      return 1;
+     }
+	 
+     function huge_it_change_image_1(current_key, key, data_1, from_effect, clicked) {
+
+	     if (data_1[key]) {
+
+		     if (!from_effect) {
+			     // Change image key.
+			     jQuery("#huge_it_current_image_key_1").val(key);
+			     current_key = jQuery(".huge_it_slideshow_dots_active_1").attr("data-image_key");
+		     }
+
+		     if (huge_it_trans_in_progress_1) {
+			     event_stack_1.push(current_key + '-' + key);
+			     return;
+		     }
+
+		     var direction = 'right';
+		     if (huge_it_current_key_1 > key) {
+			     direction = 'left';
+		     }
+		     else if (huge_it_current_key_1 == key) {
+			     return false;
+		     }
+
+		     // Set active thumbnail position.
+
+		     huge_it_current_key_1 = key;
+		     jQuery("#huge_it_slideshow_image_1").attr('data-image_id', data_1[key]["id"]);
+
+
+		     jQuery(".huge_it_slideshow_title_text_1").html(data_1[key]["alt"]);
+		     jQuery(".huge_it_slideshow_description_text_1").html(data_1[key]["description"]);
+
+		     var current_image_class = "#image_id_1_" + data_1[current_key]["id"];
+		     var next_image_class = "#image_id_1_" + data_1[key]["id"];
+
+
+		     if (jQuery(current_image_class).find('.huge_it_video_frame_1').length > 0) {
+			     var streffect = 'random';
+			     if (streffect == "cubeV" || streffect == "cubeH" || streffect == "none" || streffect == "fade") {
+				     huge_it_random_1(current_image_class, next_image_class, direction);
+			     } else {
+				     huge_it_fade_1(current_image_class, next_image_class, direction);
+			     }
+		     } else {
+			     huge_it_random_1(current_image_class, next_image_class, direction);
+		     }
+
+
+		     jQuery('.huge_it_slideshow_title_text_1').removeClass('none');
+		     if (jQuery('.huge_it_slideshow_title_text_1').html() == "") {
+			     jQuery('.huge_it_slideshow_title_text_1').addClass('none');
+		     }
+
+		     jQuery('.huge_it_slideshow_description_text_1').removeClass('none');
+		     if (jQuery('.huge_it_slideshow_description_text_1').html() == "") {
+			     jQuery('.huge_it_slideshow_description_text_1').addClass('none');
+		     }
+
+
+		     jQuery(current_image_class).find('.huge_it_slideshow_title_text_1').addClass('none');
+		     jQuery(current_image_class).find('.huge_it_slideshow_description_text_1').addClass('none');
+		     huge_it_move_dots_1();
+		     		     /*** <vy api>  for vimeo and youtube stop pause play etc... ***/
+		     var nextVideo = jQuery('#video_id_1_' + key).attr('data-element-id');
+		     var currentVideo = jQuery('#video_id_1_' + current_key).attr('data-element-id');
+		     /*** add ***/
+		     (currentVideo || nextVideo) && stopYoutubeVideo(currentVideo, nextVideo);
+		     if ((jQuery('#player_1_' + current_key)).hasClass('huge-it-iframe-vimeo')) {
+			     jQuery('#player_1_' + current_key).vimeo('pause');
+
+		     }
+		     if ((jQuery('#player_1_' + key)).hasClass('huge-it-iframe-vimeo') && ('' == 'on')) {
+			     jQuery('#player_1_' + key).vimeo('play');
+		     }
+		     /*** </vy api>***/
+		     window.clearInterval(huge_interval['huge_it_playInterval_' +1]);
+		     play_1();
+	     }
+
+     }
+	var staticthumbWidth;
+	jQuery(window).load(function() {
+		staticthumbWidth = jQuery('#huge_it_thumb_slider>li').width();
+
+	});
+     function huge_it_popup_resize_1() {
+
+	     var staticsliderwidth =1600;
+	     var sliderwidth =1600;
+	     var bodyWidth = jQuery(window).width();
+	     var parentWidth = jQuery(".huge_it_slideshow_image_wrap_1").parent().width();
+
+	     if (sliderwidth > parentWidth) {
+		     sliderwidth = parentWidth;
+	     }
+	     if (sliderwidth > bodyWidth) {
+		     sliderwidth = bodyWidth;
+	     }
+		var str=400/(staticsliderwidth);
+                var str2 =100/1600;
+                var sliderDynamicImageHeight = sliderwidth*str;
+                                    var sliderDynamicThumbHeight = 0;
+                
+                jQuery('.huge_it_slideshow_image_wrap_1').css({'max-height':sliderDynamicImageHeight+sliderDynamicThumbHeight});
+                jQuery('.huge_it_slideshow_image_wrap1_1').css({'max-height':sliderDynamicImageHeight});
+                jQuery('.huge_it_slideshow_thumbs_1 li').css({'max-height':sliderDynamicThumbHeight});
+
+                jQuery("#huge_it_loading_image_1").css({display: "none"});
+                jQuery(".huge_it_slideshow_image_wrap1_1").css({opacity: 1});
+				jQuery(".huge_it_slideshow_image_wrap_1").removeClass("nocolor");
+
+
+
+		if ("resize"=="crop"){
+                        jQuery(".huge_it_slider_ul li img").each(function(){
+                            if(jQuery(this).prop('naturalWidth')>jQuery(this).prop('naturalHeight'))
+                                jQuery(this).css({'width':'100%','height':'auto'/*,'top':'50%','left':'50%','transform':'translate( -50%, -50% )'*/});
+                            else{
+                                jQuery(this).css({'height':'100%','width':'auto'/*,'top':'50%','left':'50%','transform':'translate( -50%, -50% )'*/});
+                            }
+                        });
+		}
+                                    jQuery(".huge_it_slideshow_image_wrap_1").css({opacity:1});
+                      }
+      
+      jQuery(window).load(function () {
+		jQuery(window).resize(function() {
+			huge_it_popup_resize_1();
+		});
+		
+		jQuery('#huge_it_slideshow_left_1').on('click',function(){
+			huge_it_change_image_1(parseInt(jQuery('#huge_it_current_image_key_1').val()), (parseInt(jQuery('#huge_it_current_image_key_1').val()) - iterator_1()) >= 0 ? (parseInt(jQuery('#huge_it_current_image_key_1').val()) - iterator_1()) % data_1.length : data_1.length - 1, data_1,false,true);
+			return false;
+		});
+		
+		jQuery('#huge_it_slideshow_right_1').on('click',function(){
+			huge_it_change_image_1(parseInt(jQuery('#huge_it_current_image_key_1').val()), (parseInt(jQuery('#huge_it_current_image_key_1').val()) + iterator_1()) % data_1.length, data_1,false,true);
+			return false;
+		});
+	
+
+		
+	
+		
+		huge_it_popup_resize_1();
+        /* Disable right click.*/
+        jQuery('div[id^="huge_it_container"]').bind("contextmenu", function () {
+          return false;
+        });
+        			
+		/*HOVER SLIDESHOW*/
+		jQuery("#huge_it_slideshow_image_container_1, .huge_it_slideshow_image_container_1, .huge_it_slideshow_dots_container_1,#huge_it_slideshow_right_1,#huge_it_slideshow_left_1").hover(function(){
+			jQuery("#huge_it_slideshow_right_1").css({'display':'inline'});
+			jQuery("#huge_it_slideshow_left_1").css({'display':'inline'});
+		},function(){
+			jQuery("#huge_it_slideshow_right_1").css({'display':'none'});
+			jQuery("#huge_it_slideshow_left_1").css({'display':'none'});
+		});
+		
+		if(pausehover=="on" && !/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){
+			jQuery("#huge_it_slideshow_image_container_1, .huge_it_slideshow_image_container_1").hover(function(){
+				window.clearInterval(huge_interval['huge_it_playInterval_'+1]);
+                scrolling = false;
+			},function(){
+				window.clearInterval(huge_interval['huge_it_playInterval_'+1]);
+                scrolling = true;                                   
+				play_1();
+			});		
+		}	
+          play_1();        
+      });
+        function play_1(){
+            if(scrolling ){
+                huge_interval['huge_it_playInterval_'+1] = setInterval(function () {
+                  var iterator = 1;
+                  huge_it_change_image_1(parseInt(jQuery('#huge_it_current_image_key_1').val()), (parseInt(jQuery('#huge_it_current_image_key_1').val()) + iterator) % data_1.length, data_1,false,false);
+                }, '5000');
+            }                              
+            if(/Android|webOS|iPhone|iPad|iPod|BlackBerry|IEMobile|Opera Mini/i.test(navigator.userAgent)){
+                    huge_interval['huge_it_playInterval_'+1] = setInterval(function () {
+                        var iterator = 1;
+                        huge_it_change_image_1(parseInt(jQuery('#huge_it_current_image_key_1').val()), (parseInt(jQuery('#huge_it_current_image_key_1').val()) + iterator) % data_1.length, data_1,false,false);
+                    }, '5000');
+            }
+      
+        }
+      jQuery(window).focus(function() {
+        var i_1 = 0;
+        jQuery(".huge_it_slider_1").children("div").each(function () {
+          if (jQuery(this).css('opacity') == 1) {
+            jQuery("#huge_it_current_image_key_1").val(i_1);
+          }
+          i_1++;
+        });
+      });
+      jQuery(window).blur(function() {
+	console.log(event_stack_1);
+        window.clearInterval(huge_interval['huge_it_playInterval_'+1]);
+      });  
+      jQuery(window).focus(function() {
+		play_1()
+	});     
+    </script>
+<style>
+
+.imgc_slider #slider77 {
+	border-color: aqua;
+    border-width: 3px;
+	text-transform: uppercase;
+	list-style: none;
+	outline: none;
+}
+
+	.thumb_image{
+		  position: absolute;
+		  width: 100%;
+		  height: 100%;
+		  top: 0;
+		  left:0;
+	}
+	.entry-content a{
+		border-bottom: none !important;
+	}
+	.play-button-slider{
+		top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+	}
+	.youtube-icon { position: absolute;
+    
+    background:url(https://sakurakam.com/wp-content/plugins/slider-image/images/play.youtube.png) center center no-repeat;background-size:14%;}
+</style>
+	
+<div class="huge_it_slideshow_image_wrap_1 ">
+			<div id="huge_it_loading_image_1" class="nodisplay"> <img src="https://sakurakam.com/wp-content/plugins/slider-image/Front_images/loading/loading1.gif"  alt="" width="100" height="100" style=" margin: 0 auto;" /> </div>
+		<div class="huge_it_slideshow_image_wrap1_1" class="display">
+	            
+		<!-- ##########################DOTS######################### -->
+        <div class="huge_it_slideshow_dots_container_1">
+			  <div class="huge_it_slideshow_dots_thumbnails_1">
+				  							  <div id="huge_it_dots_0_1"
+							       class="huge_it_slideshow_dots_1 huge_it_slideshow_dots_active_1"
+							       onclick="if(jQuery(this).hasClass('huge_it_slideshow_dots_active_1')) { return false; } huge_it_change_image_1(parseInt(jQuery('#huge_it_current_image_key_1').val()), '0', data_1,false,true);return false;"
+							       data-image_id="3"
+							       data-image_key="0"></div>
+							  			  </div>
+			
+							<a id="huge_it_slideshow_left_1" href="#">
+					<div id="huge_it_slideshow_left-ico_1">
+					<div><i class="huge_it_slideshow_prev_btn_1 fa"></i></div></div>
+				</a>
+				
+				<a id="huge_it_slideshow_right_1" href="#">
+					<div id="huge_it_slideshow_right-ico_1">
+					<div><i class="huge_it_slideshow_next_btn_1 fa"></i></div></div>
+				</a>
+					</div>
+	  <!-- ##########################IMAGES######################### -->
+
+      <div id="huge_it_slideshow_image_container_1" class="huge_it_slideshow_image_container_1">        
+        <div class="huge_it_slide_container_1">
+          <div class="huge_it_slide_bg_1">
+            <ul class="huge_it_slider_1">
+			  					  <li class="huge_it_slideshow_image_item_1" id="image_id_1_0">      
+						                                                						<img id="huge_it_slideshow_image_1_0" class="huge_it_slideshow_image_1" src="http://sakurakam.com/wp-content/uploads/2016/11/slide.jpg"  alt="" data-image_id="3" />
+								
+						<div class="huge_it_slideshow_title_text_1 none">
+													</div>
+						<div class="huge_it_slideshow_description_text_1 none">
+													</div>
+					  </li>
+					              </ul>
+          </div>
+		  <input  type="hidden" id="huge_it_current_image_key_1" value="0" />
+        </div>
+      </div>
+	</div>
+<!-- slider thumbs  -->
+
+<script>
+	jQuery(document).ready(function(jQuery) {
+		setInterval(function() {
+			jQuery('.huge_it_slider_1').find("li").each(function() {
+
+				if (jQuery(this).css("opacity") == "1") {
+
+					var img_id = jQuery(this).attr('id');
+					jQuery('.huge_it_slideshow_thumbs_1').each(function() {
+						var allListElements = jQuery('li[id=' + img_id + ']');
+
+						jQuery(this).find(allListElements).not(".bx-clone").each(function() {
+							jQuery('.huge_it_slideshow_thumbs_1 li').find(".trans_back").css('background', 'rgba(255,255,255,0.3)');
+							jQuery(this).find('.trans_back').css('background', 'none');
+						})
+					})
+				}
+			})
+		}, 100)
+	})
+</script>
+
+	
+
+		</div>
+	</div>
+<!-- Начало врапер -->
+<section id="wrapper">
+<div id="middle">
+<div id="content">
+
+
+   		
+<!-- Начало .singlecont -->
+
+<article id="singlecont">
+				
+
+
+<div class="cont">
+<table style="width: 995px; height: 468px;" border="0" cellspacing="0" cellpadding="0" align="center">
+<tbody>
+<tr>
+<td style="text-align: center; width: 143px;"></td>
+<td style="text-align: center; width: 221px;"><a href="http://sakurakam.com/menyu/rolly/"><img class="alignnone wp-image-56 size-full" src="http://sakurakam.com/wp-content/uploads/2016/11/2.png" alt="Роллы" width="180" height="180" srcset="https://sakurakam.com/wp-content/uploads/2016/11/2.png 180w, https://sakurakam.com/wp-content/uploads/2016/11/2-150x150.png 150w, https://sakurakam.com/wp-content/uploads/2016/11/2-80x80.png 80w" sizes="(max-width: 180px) 100vw, 180px" /></a></td>
+<td style="text-align: center; width: 242px;"><a href="http://sakurakam.com/menyu/sety-2/"><img class="alignnone wp-image-57 size-full" src="http://sakurakam.com/wp-content/uploads/2016/11/3.png" alt="Сеты" width="180" height="180" srcset="https://sakurakam.com/wp-content/uploads/2016/11/3.png 180w, https://sakurakam.com/wp-content/uploads/2016/11/3-150x150.png 150w, https://sakurakam.com/wp-content/uploads/2016/11/3-80x80.png 80w" sizes="(max-width: 180px) 100vw, 180px" /></a></td>
+<td style="text-align: center; width: 10.9px;"></td>
+<td style="text-align: center; width: 223.1px;"><a href="http://sakurakam.com/menyu/sushi/"><img class="alignnone wp-image-55 size-full" src="http://sakurakam.com/wp-content/uploads/2016/11/1-2.png" alt="Суши" width="180" height="180" srcset="https://sakurakam.com/wp-content/uploads/2016/11/1-2.png 180w, https://sakurakam.com/wp-content/uploads/2016/11/1-2-150x150.png 150w, https://sakurakam.com/wp-content/uploads/2016/11/1-2-80x80.png 80w" sizes="(max-width: 180px) 100vw, 180px" /></a></td>
+<td style="text-align: center; width: 145px;"></td>
+</tr>
+<tr>
+<td style="width: 143px;" align="center"></td>
+<td style="width: 221px;" align="center"><span style="font-size: 18pt;"><a href="http://sakurakam.com/menyu/rolly/">РОЛЛЫ</a></span></td>
+<td style="width: 242px;" align="center"><span style="font-size: 18pt;"><a href="http://sakurakam.com/menyu/sety-2/">СЕТЫ</a></span></td>
+<td style="width: 10.9px;" align="center"></td>
+<td style="width: 223.1px;" align="center"><span style="font-size: 18pt;"><a href="http://sakurakam.com/menyu/sushi/">СУШИ</a></span></td>
+<td style="width: 145px;" align="center"></td>
+</tr>
+<tr>
+<td style="text-align: center; width: 985px;" colspan="6">&nbsp;</p>
+<p><span style="color: #ff0000;"><strong><span style="font-size: 24pt;">Приятного аппетита!</span></strong></span></p>
+<p><strong><span style="color: #808080;"><span style="color: #000000;">Доставка по г. Камышин от</span> </span><span style="color: #ff0000;">9</span><span style="color: #808080;"><span style="color: #ff0000;">00 р.</span></span></strong></p>
+<p><strong><span style="color: #808080;"><span style="color: #ff0000;"><span style="color: #000000;">по городу доплата к доставке</span>+50р.</span></span></strong></p>
+<p><strong><span style="color: #808080;"><span style="color: #000000;">на дальние адреса <span style="color: #ff0000;">+100р.</span></span></span></strong></p>
+<p><strong><span style="color: #808080;"><span style="color: #000000;">Режим работы: Пн-Вс</span><span style="color: #000000;"> с</span> <span style="color: #ff0000;">10:00</span> <span style="color: #000000;">до</span> <span style="color: #ff0000;">22:00</span></span></strong></p>
+<p><strong><span style="color: #ff0000;">График работы в праздничные дни:</span></strong></p>
+<p><strong><span style="color: #ff0000;">31.12. с 9:00 до 20:00</span></strong></p>
+<p><strong><span style="color: #ff0000;">1.</span></strong><strong><span style="color: #ff0000;">01. с 14:00 до 22:00</span></strong></p>
+<p><strong><span style="color: #ff0000;">2.01. в обычном режиме.</span></strong></td>
+</tr>
+</tbody>
+</table>
+</div>
+				
+
+</article><!-- Конец .синглконтент -->
+
+
+	
+
+
+</div><!-- Конец контент -->
+</div><!-- Конец мидл -->
+</section><!-- Конец врапер -->
+	
+<!-- Начало футер -->
+
+<footer id="footer">
+
+<div id="footerkin">
+
+<script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=HOF7xa-AolMRcYBz0vyEBmb4ek9AWL5N&amp;width=100%&amp;height=400&amp;lang=ru_RU&amp;sourceType=constructor&amp;scroll=true"></script>
+
+</div>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter22907731 = new Ya.Metrika({
+                    id:22907731,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/22907731" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</footer>
+<!-- Конец футер -->
+		<script type="text/javascript">
+			jQuery("a[href$='.jpg'], a[href$='.png'], a[href$='.jpeg'], a[href$='.gif']").fancybox();
+		</script>
+	
+	<style>
+		/***<add>***/
+		#huge_it_loading_image_ {
+			height:px;
+			width:px;
+			display: table-cell;
+			text-align: center;
+			vertical-align: middle;
+		}
+		#huge_it_loading_image_.display {
+			display: table-cell;
+		}
+		#huge_it_loading_image_.nodisplay {
+			display: none;
+		}
+		#huge_it_loading_image_ img {
+			margin: auto 0;
+			width: 20% !important;
+
+		}
+
+		.huge_it_slideshow_image_wrap_ {
+			height:0px;
+			width:0px;
+			max-width: calc(100% - 0px);
+			position:relative;
+			display: block;
+			text-align: center;
+			/*HEIGHT FROM HEADER.PHP*/
+			clear:both;
+
+		float:none; margin:0px auto;			border-style: solid;
+			border-left: 0 !important;
+			border-right: 0 !important;
+				}
+
+		.huge_it_slideshow_image_wrap1_.display {
+			width: 100%;
+			height: 100%;
+		}
+
+		.huge_it_slideshow_image_wrap1_.display {
+			display: block;
+		}
+
+		.huge_it_slideshow_image_wrap1_.nodisplay {
+			opacity: 0;
+		}
+
+		.huge_it_slideshow_image_wrap_ * {
+			box-sizing: border-box;
+			-moz-box-sizing: border-box;
+			-webkit-box-sizing: border-box;
+		}
+
+		.huge_it_slideshow_image_ {
+		 width: 100%;
+			height: 100%;
+		 max-width: 100%;
+			max-height: 100%;
+
+		}
+		.huge_it_slideshow_image_wrap1_{
+			height:0px;
+			width:0px;
+			max-width: 100%;
+		}
+		#huge_it_slideshow_left_,
+		#huge_it_slideshow_right_ {
+			cursor: pointer;
+			display:none;
+			height: 100%;
+			outline: medium none;
+			position: absolute;
+			z-index: 13;
+					margin-top: 0 !important;
+			top: 50%;
+			transform: translateY(-50%);
+				}
+
+		#huge_it_slideshow_left-ico_,
+		#huge_it_slideshow_right-ico_ {
+			z-index: 13;
+			-moz-box-sizing: content-box;
+			box-sizing: content-box;
+			cursor: pointer;
+			display: table;
+			left: -9999px;
+			line-height: 0;
+			margin-top: -15px;
+			position: absolute;
+			top: 50%;
+			/*z-index: 10135;*/
+		}
+		#huge_it_slideshow_left-ico_:hover,
+		#huge_it_slideshow_right-ico_:hover {
+			cursor: pointer;
+		}
+
+		.huge_it_slideshow_image_container_ {
+			display: table;
+			position: relative;
+			top:0;
+			left:0;
+			text-align: center;
+			vertical-align: middle;
+			width:100%;
+			overflow:hidden;
+			height: 100%;
+		}
+
+		.huge_it_slideshow_title_text_ {
+			text-decoration: none;
+			position: absolute;
+			z-index: 11;
+			display: inline-block;
+		 width: 24%;
+			/*height:
+		44 %;*/
+
+		right:3%;top:3%; padding: 2%;
+			text-align: right;
+			font-weight: bold;
+			color: #000000;
+
+			background: rgba(255,255,255,0.7)  !important;
+			border-style: solid;
+			font-size: 13px;
+			border-width: 0px;
+			border-color: #ffffff;
+			border-radius: 4px;
+		}
+
+		.huge_it_slideshow_description_text_ {
+			text-decoration: none;
+			position: absolute;
+			z-index: 11;
+			border-style:solid;
+			display: inline-block;
+		
+			width:64%;
+			/*height:44%;*/
+		right:3%;bottom:3%;			padding:3%;
+			text-align:justify;
+			color:#ffffff;
+
+			background:rgba(0,0,0,0.7) !important;
+			border-style:solid;
+			font-size:13px;
+			border-width:0px;
+			border-color:#ffffff;
+			border-radius:0px;
+		}
+
+		.huge_it_slideshow_title_text_.none, .huge_it_slideshow_description_text_.none,
+		.huge_it_slideshow_title_text_.hidden, .huge_it_slideshow_description_text_.hidden	   {display:none;}
+
+		.huge_it_slideshow_title_text_ h1, .huge_it_slideshow_description_text_ h1,
+		.huge_it_slideshow_title_text_ h2, .huge_it_slideshow_title_text_ h2,
+		.huge_it_slideshow_title_text_ h3, .huge_it_slideshow_title_text_ h3,
+		.huge_it_slideshow_title_text_ h4, .huge_it_slideshow_title_text_ h4,
+		.huge_it_slideshow_title_text_ p, .huge_it_slideshow_title_text_ p,
+		.huge_it_slideshow_title_text_ strong,  .huge_it_slideshow_title_text_ strong,
+		.huge_it_slideshow_title_text_ span, .huge_it_slideshow_title_text_ span,
+		.huge_it_slideshow_title_text_ ul, .huge_it_slideshow_title_text_ ul,
+		.huge_it_slideshow_title_text_ li, .huge_it_slideshow_title_text_ li {
+			padding:2px;
+			margin:0;
+		}
+
+		.huge_it_slide_container_ {
+			display: table-cell;
+			margin: 0 auto;
+			position: relative;
+			vertical-align: middle;
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+		}
+		.huge_it_slide_bg_ {
+			margin: 0 auto;
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+		}
+		.huge_it_slide_bg_ li img{
+			position: absolute;
+					/*top: -0px !important;
+                    left: -0px !important;*/
+			left:0;
+					height: 100%;
+		}
+		.huge_it_slide_bg_ li iframe{
+			width: 100%;
+			height: 100%;
+		}
+		.huge_it_slider_ {
+			width:100%;
+			height:100%;
+			display:table !important;
+			padding:0 !important;
+			margin:0 !important;
+
+		}
+		.huge_it_slideshow_image_item_ {
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+			display: table-cell;
+			filter: Alpha(opacity=100);
+			opacity: 1;
+			position: absolute !important;
+			top:0 !important;
+			left:0 !important;
+			vertical-align: middle;
+			z-index: 1;
+			margin:0 !important;
+			padding:0 !important;
+			overflow: hidden !important;
+			border-radius: 0px !important;
+		}
+		.huge_it_slideshow_image_second_item_ {
+			width:100%;
+			height:100%;
+			_width: inherit;
+			_height: inherit;
+			display: table-cell;
+			filter: Alpha(opacity=0);
+			opacity: 0;
+			position: absolute !important;
+			top:0 !important;
+			left:0 !important;
+			vertical-align: middle;
+			overflow:hidden;
+			margin:0 !important;
+			visibility:visible !important;
+			padding:0 !important;
+			border-radius: 0px !important;
+		}
+		.huge_it_slideshow_image_second_item_ a, .huge_it_slideshow_image_item_ a {
+			display:block;
+			width:100%;
+			height:100%;
+		}
+
+		.huge_it_grid_ {
+			display: none;
+			height: 100%;
+			overflow: hidden;
+			position: absolute;
+			width: 100%;
+		}
+		.huge_it_gridlet_ {
+			opacity: 1;
+			filter: Alpha(opacity=100);
+			position: absolute;
+		}
+		.huge_it_slideshow_dots_container_ {
+			display: table;
+			position: absolute;
+			width:100% !important;
+			height:100% !important;
+		}
+		.huge_it_slideshow_dots_thumbnails_ {
+			margin: 0 auto;
+			overflow: hidden;
+			position: absolute;
+			width:100%;
+			height:30px;
+		}
+
+		.huge_it_slideshow_dots_ {
+			display: inline-block;
+			position: relative;
+			cursor: pointer;
+			box-shadow: 1px 1px 1px rgba(0,0,0,0.1) inset, 1px 1px 1px rgba(255,255,255,0.1);
+			width:10px;
+			height: 10px;
+			border-radius: 10px;
+			background: #00f;
+			margin: 10px;
+			overflow: hidden;
+			z-index: 17;
+		}
+
+		.huge_it_slideshow_dots_active_ {
+			opacity: 1;
+			filter: Alpha(opacity=100);
+		}
+		.huge_it_slideshow_dots_deactive_ {
+
+		}
+
+		.huge_it_slideshow_image_wrap_ {
+			background:#ffffff;
+			border-width:0px;
+			border-color:#ffffff;
+			border-radius:0px;
+		}
+		.huge_it_slideshow_image_wrap_.nocolor {
+			background: transparent;
+		}
+
+		.huge_it_slideshow_dots_thumbnails_ {
+				}
+
+		.huge_it_slideshow_dots_ {
+			background:#000000;
+		}
+
+		.huge_it_slideshow_dots_active_ {
+			background:#ffffff;
+		}
+
+				/*//////////////////////slider thunbnail styles start///////////////////////////*/
+
+		.bx-viewport {
+			height: 100px !important;
+			-webkit-transform: translatez(0);
+		}
+		.entry-content .huge_it_slideshow_image_wrap_ a{
+			border-bottom: none !important;
+		}
+		.entry-content .huge_it_slideshow_image_wrap_ li{
+			margin:0 !important;
+			padding: 0 !important;
+		}
+		.entry-content .huge_it_slideshow_image_wrap_ ul{
+			list-style-type:none !important;
+			margin: 0 !important;
+			padding: 0 !important;
+		}
+		.bx-wrapper {
+			position: relative;
+			margin: 0 auto 0 auto;
+			padding: 0;
+			max-width: 1600px !important;
+			*zoom: 1;
+			-ms-touch-action: pan-y;
+			touch-action: pan-y;
+		}
+		.huge_it_slideshow_thumbs_container_{
+				}
+		.huge_it_slideshow_thumbs_{
+
+			margin: 0;
+		}
+		.huge_it_slideshow_thumbs_ li{
+			display: inline-block;
+
+			height: 100px ;
+
+		}
+		.huge_it_slideshow_thumbnails_ {
+			display: inline-block;
+			position: relative;
+			cursor: pointer;
+			background: #FFFFFF;
+			z-index: 17;
+			height: 100px;
+		}
+		.sl_thumb_img{
+			width: 100% !important;
+			height: 100% !important;
+			display: block;
+			margin: 0 auto;
+		}
+		.sl_thumb_img2{
+			height: 100% !important;
+			display: block;
+			margin: 0 auto;
+		}
+		.trans_back{
+			width: 100%;
+			height: 100%;
+			top:0;
+			position: absolute;
+			background:rgba(255,255,255,0.5);
+			transition: 0.3s ease;
+		}
+		.trans_back:hover{
+			background:none !important;
+		}
+		.play-icon.youtube {background:url(https://sakurakam.com/wp-content/plugins/slider-image/images/play.youtube.png) center center no-repeat;
+			width: 100%;
+			height: 100%;
+			top:0;
+			position: absolute;}
+
+		.play-icon.vimeo {background:url(https://sakurakam.com/wp-content/plugins/slider-image/images/play.vimeo.png) center center no-repeat;
+			width: 100%;
+			height: 100%;
+			top:0;
+			position: absolute;
+		}
+		.bx-wrapper {
+
+			border: 0 solid #fff;
+			background: #fff;
+		}
+
+		/*////////////slider thunbnail styles end//////////////*/
+
+				#huge_it_slideshow_left_ {
+			left:0;
+			margin-top:-21px;
+			height:43px;
+			width:29px;
+			background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) left  top no-repeat;
+			background-size: 200%;
+		}
+
+		#huge_it_slideshow_right_ {
+			right:0;
+			margin-top:-21px;
+			height:43px;
+			width:29px;
+			background:url(https://sakurakam.com/wp-content/plugins/slider-image/Front_images/arrows/arrows.simple.png) right top no-repeat;
+			background-size: 200%;
+
+		}
+				
+		/***</add>***/
+
+	</style>
+
+
+	
+
+<link rel='stylesheet' id='bxSlidercss-css'  href='https://sakurakam.com/wp-content/plugins/slider-image/style/jquery.bxslider.css' type='text/css' media='all' />
+<script type='text/javascript' src='https://sakurakam.com/wp-includes/js/wp-embed.min.js'></script>
+<script type='text/javascript'>
+/* <![CDATA[ */
+var hugeit_slider_obj = {"slideCount":"3","pauseTime":"5000","width_thumbs":"533","speed":"1000"};
+/* ]]> */
+</script>
+<script type='text/javascript' src='https://sakurakam.com/wp-content/plugins/slider-image/js/jquery.bxslider.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-content/plugins/slider-image/js/bxslider.setup.js'></script>
+
+
+</body>
+</html>
+

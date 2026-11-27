@@ -1,0 +1,298 @@
+<div id="sliderhug"><!doctype html>
+
+<!--[if IE]>
+<script src="http://html5shiv.googlecode.com/svn/trunk/html5.js"></script>
+<![endif]-->
+
+<html lang=ru>
+<head profile="http://gmpg.org/xfn/11">
+<meta name="yandex-verification" content="d7d4065341b09fb8" />
+<meta http-equiv="Content-Type" content="text/html; charset=UTF-8" />
+<meta name="keywords" content="Sakura, Сакура, Камышин, Суши, роллы, сеты, запеченые, ассорти, пицца, доставка, заказ, заказ по телефону, японская кухня, общепит, еда, вкусно поесть, kamyshin, доставка суши и роллов, доставка пиццы, бесплатная доставка" />
+<meta name="description" content="Sakura, Сакура, Камышин, Суши, роллы, сеты, запеченые, ассорти, пицца, доставка, заказ, заказ по телефону, японская кухня, общепит, еда, вкусно поесть, kamyshin, доставка суши и роллов, доставка пиццы, бесплатная доставка" />
+
+<title>Сложные &laquo;  Sakura. Суши и роллы, пицца, гамбургеры&#8230;SakuraKam.com</title>
+
+<link rel="stylesheet" href="https://sakurakam.com/wp-content/themes/lyova/style.css" />
+<link href='http://fonts.googleapis.com/css?family=Roboto+Condensed:400,300,700&subset=cyrillic-ext,latin' rel='stylesheet' type='text/css'>
+
+<script type="text/javascript" src="http://ajax.googleapis.com/ajax/libs/jquery/1.7.1/jquery.min.js"></script>
+<script type="text/javascript" src="https://sakurakam.com/wp-content/themes/lyova/js/jquery.form.js"></script>
+
+<!-- Begin #bottomMenu -->
+
+<!--  javaScript -->
+<script>  
+<!--  // Стрим меню для мобильных устройств -->
+$(function(){
+	// Добавляем элемент select 
+	$('<select />').appendTo('#fdw');
+
+	//Добавляем опции в элемент select
+	$('<option />', {
+		'selected': 'selected',
+		'value' : '',
+		'text': 'Нажмите, чтобы выбрать рубрику...'
+	}).appendTo('nav select');
+
+	$('nav ul li a').each(function(){
+		var target = $(this);
+
+		$('<option />', {
+			'value' : target.attr('href'),
+			'text': target.text()
+		}).appendTo('nav select');
+
+	});
+
+	// Событие onclicking при нажатии на ссылку
+	$('nav select').on('change',function(){
+		window.location = $(this).find('option:selected').val();
+	});
+});
+
+// Выводим и скрываем подменю
+$(function(){
+	$('#fdw ul li').hover(
+		function () {
+			// Выводим подменю
+			$('ul', this).slideDown(150);
+		}, 
+		function () {
+			// Скрываем подменю
+			$('ul', this).slideUp(150);			
+		}
+	);
+});
+
+</script>
+
+ <script>
+$(function () {
+    $.scrollUp({
+        scrollName: 'scrollUp', //  ID элемента
+        topDistance: '300', // расстояние после которого появится кнопка (px)
+        topSpeed: 300, // скорость переноса (миллисекунды)
+        animation: 'fade', // вид анимации: fade, slide, none
+        animationInSpeed: 200, // скорость разгона анимации (миллисекунды)
+        animationOutSpeed: 200, // скорость торможения анимации (миллисекунды)
+        scrollText: '', // текст
+        activeOverlay: false, // задать CSS цвет активной точке scrollUp, например: '#00FFFF'
+    });
+});
+</script>
+
+<link rel='dns-prefetch' href='//s.w.org' />
+		<script type="text/javascript">
+			window._wpemojiSettings = {"baseUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2\/72x72\/","ext":".png","svgUrl":"https:\/\/s.w.org\/images\/core\/emoji\/2\/svg\/","svgExt":".svg","source":{"concatemoji":"https:\/\/sakurakam.com\/wp-includes\/js\/wp-emoji-release.min.js"}};
+			!function(e,o,t){var a,n,r;function i(e){var t=o.createElement("script");t.src=e,t.type="text/javascript",o.getElementsByTagName("head")[0].appendChild(t)}for(r=Array("simple","flag","unicode8","diversity","unicode9"),t.supports={everything:!0,everythingExceptFlag:!0},n=0;n<r.length;n++)t.supports[r[n]]=function(e){var t,a,n=o.createElement("canvas"),r=n.getContext&&n.getContext("2d"),i=String.fromCharCode;if(!r||!r.fillText)return!1;switch(r.textBaseline="top",r.font="600 32px Arial",e){case"flag":return(r.fillText(i(55356,56806,55356,56826),0,0),n.toDataURL().length<3e3)?!1:(r.clearRect(0,0,n.width,n.height),r.fillText(i(55356,57331,65039,8205,55356,57096),0,0),a=n.toDataURL(),r.clearRect(0,0,n.width,n.height),r.fillText(i(55356,57331,55356,57096),0,0),a!==n.toDataURL());case"diversity":return r.fillText(i(55356,57221),0,0),a=(t=r.getImageData(16,16,1,1).data)[0]+","+t[1]+","+t[2]+","+t[3],r.fillText(i(55356,57221,55356,57343),0,0),a!=(t=r.getImageData(16,16,1,1).data)[0]+","+t[1]+","+t[2]+","+t[3];case"simple":return r.fillText(i(55357,56835),0,0),0!==r.getImageData(16,16,1,1).data[0];case"unicode8":return r.fillText(i(55356,57135),0,0),0!==r.getImageData(16,16,1,1).data[0];case"unicode9":return r.fillText(i(55358,56631),0,0),0!==r.getImageData(16,16,1,1).data[0]}return!1}(r[n]),t.supports.everything=t.supports.everything&&t.supports[r[n]],"flag"!==r[n]&&(t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&t.supports[r[n]]);t.supports.everythingExceptFlag=t.supports.everythingExceptFlag&&!t.supports.flag,t.DOMReady=!1,t.readyCallback=function(){t.DOMReady=!0},t.supports.everything||(a=function(){t.readyCallback()},o.addEventListener?(o.addEventListener("DOMContentLoaded",a,!1),e.addEventListener("load",a,!1)):(e.attachEvent("onload",a),o.attachEvent("onreadystatechange",function(){"complete"===o.readyState&&t.readyCallback()})),(a=t.source||{}).concatemoji?i(a.concatemoji):a.wpemoji&&a.twemoji&&(i(a.twemoji),i(a.wpemoji)))}(window,document,window._wpemojiSettings);
+		</script>
+		<style type="text/css">
+img.wp-smiley,
+img.emoji {
+	display: inline !important;
+	border: none !important;
+	box-shadow: none !important;
+	height: 1em !important;
+	width: 1em !important;
+	margin: 0 .07em !important;
+	vertical-align: -0.1em !important;
+	background: none !important;
+	padding: 0 !important;
+}
+</style>
+<link rel='stylesheet' id='wp-customer-reviews-3-frontend-css'  href='https://sakurakam.com/wp-content/plugins/wp-customer-reviews/css/wp-customer-reviews-generated.css' type='text/css' media='all' />
+<link rel='stylesheet' id='wpt-lightbox-responsive-fancybox-css-css'  href='https://sakurakam.com/wp-content/plugins/fancy-lightbox/css/jquery.fancybox-1.3.7.css' type='text/css' media='all' />
+<link rel='stylesheet' id='page-list-style-css'  href='https://sakurakam.com/wp-content/plugins/page-list/css/page-list.css' type='text/css' media='all' />
+<link rel='stylesheet' id='taxonomy-image-plugin-public-css'  href='https://sakurakam.com/wp-content/plugins/taxonomy-images/css/style.css' type='text/css' media='screen' />
+<link rel='stylesheet' id='wp-paginate-css'  href='https://sakurakam.com/wp-content/plugins/wp-paginate/wp-paginate.css' type='text/css' media='screen' />
+<script type='text/javascript' src='https://sakurakam.com/wp-includes/js/jquery/jquery.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-includes/js/jquery/jquery-migrate.min.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-content/plugins/wp-customer-reviews/js/wp-customer-reviews.js'></script>
+<script type='text/javascript' src='https://sakurakam.com/wp-content/plugins/fancy-lightbox/js/jquery.fancybox-1.3.7.js'></script>
+<link rel='https://api.w.org/' href='https://sakurakam.com/wp-json/' />
+<link rel="EditURI" type="application/rsd+xml" title="RSD" href="https://sakurakam.com/xmlrpc.php?rsd" />
+<link rel="wlwmanifest" type="application/wlwmanifest+xml" href="https://sakurakam.com/wp-includes/wlwmanifest.xml" /> 
+
+<link rel="canonical" href="https://sakurakam.com/menyu/rolly/slozhnye/" />
+<link rel='shortlink' href='https://sakurakam.com/?p=282' />
+<link rel="alternate" type="application/json+oembed" href="https://sakurakam.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsakurakam.com%2Fmenyu%2Frolly%2Fslozhnye%2F" />
+<link rel="alternate" type="text/xml+oembed" href="https://sakurakam.com/wp-json/oembed/1.0/embed?url=https%3A%2F%2Fsakurakam.com%2Fmenyu%2Frolly%2Fslozhnye%2F&#038;format=xml" />
+<link rel="icon" href="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-32x32.jpg" sizes="32x32" />
+<link rel="icon" href="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-192x192.jpg" sizes="192x192" />
+<link rel="apple-touch-icon-precomposed" href="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-180x180.jpg" />
+<meta name="msapplication-TileImage" content="https://sakurakam.com/wp-content/uploads/2016/12/cropped-Sakura_Logo00-270x270.jpg" />
+
+</head>
+<body>
+
+<header id="headerInner">
+
+<!-- Начало логотипа -->
+
+<div class="logo">
+<a href="https://sakurakam.com"><img src="http://sakurakam.com/wp-content/themes/lyova/images/logo.png" alt="Приятного аппетита!  Доставка по г. Камышину"/></a>
+</div>
+<!-- Конец логотипа -->
+
+<!-- Begin #bottomMenu -->
+<nav id="fdw">
+<div class="menu-menu-1-container"><ul id="menu-menu-1" class="menu"><li id="menu-item-21" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-21"><a href="https://sakurakam.com/">Главная</a></li>
+<li id="menu-item-184" class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor menu-item-has-children menu-item-184"><a href="https://sakurakam.com/menyu/">Меню</a>
+<ul class="sub-menu">
+	<li id="menu-item-185" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-185"><a href="https://sakurakam.com/menyu/sushi/">СУШИ</a></li>
+	<li id="menu-item-214" class="menu-item menu-item-type-post_type menu-item-object-page current-page-ancestor menu-item-214"><a href="https://sakurakam.com/menyu/rolly/">РОЛЛЫ</a></li>
+	<li id="menu-item-213" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-213"><a href="https://sakurakam.com/menyu/sety-2/">СЕТЫ</a></li>
+</ul>
+</li>
+<li id="menu-item-173" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-173"><a href="https://sakurakam.com/o-nas/">О нас</a></li>
+<li id="menu-item-42" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-42"><a href="https://sakurakam.com/kontakty/">Контакты</a></li>
+<li id="menu-item-188" class="menu-item menu-item-type-post_type menu-item-object-page menu-item-188"><a href="https://sakurakam.com/otzyvy/">Отзывы</a></li>
+</ul></div></nav><!-- Конец #bottomMenu -->
+
+<div id="qv">
+<div id="qvimg"></div>
+
+<p>Доставка по г. Камышину </br>
+<strong><font color="#ff0000">+7-906-403-28-68 </font></strong></br>
+<strong><font color="#ff0000">+7-937-735-85-85 </strong></font>
+</br></br></p>
+
+</div>
+
+</header>
+
+<!-- Конец хидер -->
+</div>
+<!-- Начало врапер -->
+<section id="wrapper">
+<div id="middle">
+<div id="content">
+
+
+   		
+<!-- Начало .singlecont -->
+
+<article id="singlecont">
+				
+
+<div class="breadcrumbs" xmlns:v="http://rdf.data-vocabulary.org/#"><a href="https://sakurakam.com/" rel="v:url" property="v:title">Главная</a> &raquo; <span typeof="v:Breadcrumb"><a rel="v:url" property="v:title" href="https://sakurakam.com/menyu/">Меню</a></span> &raquo; <span typeof="v:Breadcrumb"><a rel="v:url" property="v:title" href="https://sakurakam.com/menyu/rolly/">РОЛЛЫ</a></span> &raquo; <span class="current">Сложные</span></div><!-- .breadcrumbs -->
+<div class="cont">
+<p style="text-align: center;"><strong>Доставка бесплатная от</strong><span style="color: #ff0000;"><strong> 9</strong><strong>00 р.</strong></span> <strong>по г. Камышину. Режим работы: <span style="color: #808080;"><span style="color: #000000;">Пн-Вс</span></span></strong><strong> с <span style="color: #ff0000;">10:00</span> до <span style="color: #ff0000;">22:00</span></strong></p>
+
+<!-- Page-list plugin v.5.1 wordpress.org/plugins/page-list/ -->
+<div class="page-list page-list-ext ">
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/banito/" title="Бонито"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Banito-250x250.jpg" width="150" alt="Бонито" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/banito/" title="Бонито">Бонито</a></h3><div class="page-list-ext-meta">400</div><div class="page-list-ext-meta_dop">Рис, нори, угорь, огурец...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/bora-bora/" title="Бора бора"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Borabora-250x250.jpg" width="150" alt="Бора бора" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/bora-bora/" title="Бора бора">Бора бора</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">рис,нори,лосось,паприка...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/boston/" title="Бостон"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Boston-250x250.jpg" width="150" alt="Бостон" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/boston/" title="Бостон">Бостон</a></h3><div class="page-list-ext-meta">400</div><div class="page-list-ext-meta_dop">Сыр, угорь, огурец, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/butomaki/" title="Бутомаки"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Butomaki-250x250.jpg" width="150" alt="Бутомаки" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/butomaki/" title="Бутомаки">Бутомаки</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, снежный ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/venetsiya/" title="Венеция"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Veneciya-250x250.jpg" width="150" alt="Венеция" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/venetsiya/" title="Венеция">Венеция</a></h3><div class="page-list-ext-meta">400</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/gejsha/" title="Гейша"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Gaysha-250x250.jpg" width="150" alt="Гейша" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/gejsha/" title="Гейша">Гейша</a></h3><div class="page-list-ext-meta">550</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, креветка...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/grin/" title="Грин"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Green-250x250.jpg" width="150" alt="Грин" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/grin/" title="Грин">Грин</a></h3><div class="page-list-ext-meta">480</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, креветка...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/domashnij/" title="Домашний"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Domashny-250x250.jpg" width="150" alt="Домашний" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/domashnij/" title="Домашний">Домашний</a></h3><div class="page-list-ext-meta">420</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/duet/" title="Дуэт"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Duet-250x250.jpg" width="150" alt="Дуэт" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/duet/" title="Дуэт">Дуэт</a></h3><div class="page-list-ext-meta">470</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/zelenaya-reka/" title="Зеленая река"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Zelen_reka-250x250.jpg" width="150" alt="Зеленая река" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/zelenaya-reka/" title="Зеленая река">Зеленая река</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kajo/" title="Кайо"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kayo-250x250.jpg" width="150" alt="Кайо" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kajo/" title="Кайо">Кайо</a></h3><div class="page-list-ext-meta">420</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, майонез, угорь, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya/" title="Калифорния"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kaliforn-250x250.jpg" width="150" alt="Калифорния" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya/" title="Калифорния">Калифорния</a></h3><div class="page-list-ext-meta">350</div><div class="page-list-ext-meta_dop">Рис, нори, снежный краб, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-krevetkoj/" title="Калифорния с Креветкой"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kaleforn_s_krevet-250x250.jpg" width="150" alt="Калифорния с Креветкой" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-krevetkoj/" title="Калифорния с Креветкой">Калифорния с Креветкой</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, креветка...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-kunzhutom/" title="Калифорния с кунжутом"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kaliforn_s_kunzhut-250x250.jpg" width="150" alt="Калифорния с кунжутом" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-kunzhutom/" title="Калифорния с кунжутом">Калифорния с кунжутом</a></h3><div class="page-list-ext-meta">300</div><div class="page-list-ext-meta_dop">Рис, нори, снежный краб, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-losossem/" title="Калифорния с Лососсем"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kaliforniya_s_losos-250x250.jpg" width="150" alt="Калифорния с Лососсем" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-losossem/" title="Калифорния с Лососсем">Калифорния с Лососсем</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-eskolarom/" title="Калифорния с Эсколаром"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kaleforn_s_krevet-250x250.jpg" width="150" alt="Калифорния с Эсколаром" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kaliforniya-s-eskolarom/" title="Калифорния с Эсколаром">Калифорния с Эсколаром</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, эсколар ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kanada/" title="Канада"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kanada-250x250.jpg" width="150" alt="Канада" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kanada/" title="Канада">Канада</a></h3><div class="page-list-ext-meta">560</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/katana/" title="Катана"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Katana-250x250.jpg" width="150" alt="Катана" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/katana/" title="Катана">Катана</a></h3><div class="page-list-ext-meta">390</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/krabs/" title="Крабс"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Krabs-250x250.jpg" width="150" alt="Крабс" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/krabs/" title="Крабс">Крабс</a></h3><div class="page-list-ext-meta">450</div><div class="page-list-ext-meta_dop">рис,нори,снежный краб,огурец,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kuroj/" title="Курой"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Kuroy-250x250.jpg" width="150" alt="Курой" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/kuroj/" title="Курой">Курой</a></h3><div class="page-list-ext-meta">350</div><div class="page-list-ext-meta_dop">Рис, нори, копченая ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/losos-ogurec/" title="Лосось-Огурец"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Losos_s_avakad-250x250.jpg" width="150" alt="Лосось-Огурец" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/losos-ogurec/" title="Лосось-Огурец">Лосось-Огурец</a></h3><div class="page-list-ext-meta">330</div><div class="page-list-ext-meta_dop">Рис, нори, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/majami/" title="Майами"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Mayami-250x250.jpg" width="150" alt="Майами" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/majami/" title="Майами">Майами</a></h3><div class="page-list-ext-meta">400</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/meksikanskij/" title="Мексиканский"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Meksekan-250x250.jpg" width="150" alt="Мексиканский" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/meksikanskij/" title="Мексиканский">Мексиканский</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, жаренная ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/milano/" title="Милано"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Milano-250x250.jpg" width="150" alt="Милано" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/milano/" title="Милано">Милано</a></h3><div class="page-list-ext-meta">400</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/nezhnyj/" title="Нежный"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Nezhny-250x250.jpg" width="150" alt="Нежный" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/nezhnyj/" title="Нежный">Нежный</a></h3><div class="page-list-ext-meta">450</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/nnyu-jork/" title="Нью-йорк"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Newyork-250x250.jpg" width="150" alt="Нью-йорк" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/nnyu-jork/" title="Нью-йорк">Нью-йорк</a></h3><div class="page-list-ext-meta">530</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/ovoshhnoj/" title="Овощной"><img src="https://sakurakam.com/wp-content/uploads/2016/12/OVOSHHNOJ-250x250.png" width="150" alt="Овощной" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/ovoshhnoj/" title="Овощной">Овощной</a></h3><div class="page-list-ext-meta">270</div><div class="page-list-ext-meta_dop">Рис, нори, паприка, огурец, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/akinava/" title="Окинава"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Akinava-250x250.jpg" width="150" alt="Окинава" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/akinava/" title="Окинава">Окинава</a></h3><div class="page-list-ext-meta">420</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, креветка...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/prezident/" title="Президент"><img src="https://sakurakam.com/wp-content/uploads/2016/12/President-250x250.jpg" width="150" alt="Президент" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/prezident/" title="Президент">Президент</a></h3><div class="page-list-ext-meta">370</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, масаго...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/rok-n-roll/" title="Рок-н-Ролл"><img src="https://sakurakam.com/wp-content/uploads/2016/12/ROKNROLL-250x250.png" width="150" alt="Рок-н-Ролл" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/rok-n-roll/" title="Рок-н-Ролл">Рок-н-Ролл</a></h3><div class="page-list-ext-meta">420</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/sakura/" title="Сакура"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Sakura-250x250.jpg" width="150" alt="Сакура" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/sakura/" title="Сакура">Сакура</a></h3><div class="page-list-ext-meta">550</div><div class="page-list-ext-meta_dop">Рис, нори, креветка, огурец,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/salmon-skin/" title="Салмон скин"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Salmonskil-250x250.jpg" width="150" alt="Салмон скин" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/salmon-skin/" title="Салмон скин">Салмон скин</a></h3><div class="page-list-ext-meta">350</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, жаренная ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/samuraj/" title="Самурай"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Samuray-250x250.jpg" width="150" alt="Самурай" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/samuraj/" title="Самурай">Самурай</a></h3><div class="page-list-ext-meta">450</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/sensej/" title="Сенсей"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Sensey-250x250.jpg" width="150" alt="Сенсей" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/sensej/" title="Сенсей">Сенсей</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, креветка, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/slivochnyj/" title="Сливочный"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Slivochny-250x250.jpg" width="150" alt="Сливочный" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/slivochnyj/" title="Сливочный">Сливочный</a></h3><div class="page-list-ext-meta">340</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, яблоко, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/speshl/" title="Спешл"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Speshl-250x250.jpg" width="150" alt="Спешл" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/speshl/" title="Спешл">Спешл</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/taiti/" title="Таити"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Taiti-250x250.jpg" width="150" alt="Таити" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/taiti/" title="Таити">Таити</a></h3><div class="page-list-ext-meta">430</div><div class="page-list-ext-meta_dop">Тортилья сырная, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/tokio/" title="Токио"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Tokio-250x250.jpg" width="150" alt="Токио" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/tokio/" title="Токио">Токио</a></h3><div class="page-list-ext-meta">430</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/tortilya/" title="Тортилья"><img src="https://sakurakam.com/wp-content/uploads/2021/07/Tortilya-250x250.jpg" width="150" alt="Тортилья" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/tortilya/" title="Тортилья">Тортилья</a></h3><div class="page-list-ext-meta">410</div><div class="page-list-ext-meta_dop">тортилья сырная, сыр, огурец ..</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/filadelfiya/" title="Филадельфия"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Filadelf-250x250.jpg" width="150" alt="Филадельфия" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/filadelfiya/" title="Филадельфия">Филадельфия</a></h3><div class="page-list-ext-meta">550</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/filadelfiya-s-krevetkoj/" title="Филадельфия с Креветкой"><img src="https://sakurakam.com/wp-content/uploads/2023/12/Filadelfiya-s-krevetkoj-250x250.jpg" width="150" alt="Филадельфия с Креветкой" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/filadelfiya-s-krevetkoj/" title="Филадельфия с Креветкой">Филадельфия с Креветкой</a></h3><div class="page-list-ext-meta">550</div><div class="page-list-ext-meta_dop">Рис,нори,сыр,креветка</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/filadelfiya-s-ugrem/" title="Филадельфия с Угрем"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Filadeld_s_ugrem-250x250.jpg" width="150" alt="Филадельфия с Угрем" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/filadelfiya-s-ugrem/" title="Филадельфия с Угрем">Филадельфия с Угрем</a></h3><div class="page-list-ext-meta">420</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/fresh/" title="Фреш"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Fresh-250x250.jpg" width="150" alt="Фреш" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/fresh/" title="Фреш">Фреш</a></h3><div class="page-list-ext-meta">360</div><div class="page-list-ext-meta_dop">Рис, нори, курица, огурец, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/fudzi/" title="Фудзи"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Fudzi-250x250.jpg" width="150" alt="Фудзи" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/fudzi/" title="Фудзи">Фудзи</a></h3><div class="page-list-ext-meta">450</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось, ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/tsezar/" title="Цезарь"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Cezar-250x250.jpg" width="150" alt="Цезарь" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/tsezar/" title="Цезарь">Цезарь</a></h3><div class="page-list-ext-meta">380</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, копченая ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chiz-roll/" title="Чиз ролл"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Chizroll-250x250.jpg" width="150" alt="Чиз ролл" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chiz-roll/" title="Чиз ролл">Чиз ролл</a></h3><div class="page-list-ext-meta">480</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, угорь...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chikago/" title="Чикаго"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Chikago-250x250.jpg" width="150" alt="Чикаго" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chikago/" title="Чикаго">Чикаго</a></h3><div class="page-list-ext-meta">390</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, лосось...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chiken/" title="Чикен"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Chiken-250x250.jpg" width="150" alt="Чикен" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chiken/" title="Чикен">Чикен</a></h3><div class="page-list-ext-meta">350</div><div class="page-list-ext-meta_dop">Рис, нори, копченая ...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chiken-miks/" title="Чикен-микс"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Chikenmiks-250x250.jpg" width="150" alt="Чикен-микс" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/chiken-miks/" title="Чикен-микс">Чикен-микс</a></h3><div class="page-list-ext-meta">310</div><div class="page-list-ext-meta_dop">Рис, нори, копченая курица,...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/yamajka/" title="Ямайка"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Ymayka-250x250.jpg" width="150" alt="Ямайка" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/yamajka/" title="Ямайка">Ямайка</a></h3><div class="page-list-ext-meta">360</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, снежный краб...</div></div>
+<div class="page-list-ext-item"><div class="page-list-ext-image"><a href="https://sakurakam.com/menyu/rolly/slozhnye/gurman/" title="Гурман"><img src="https://sakurakam.com/wp-content/uploads/2016/12/Gurman-250x250.jpg" width="150" alt="Гурман" /></a></div> <h3 class="page-list-ext-title"><a href="https://sakurakam.com/menyu/rolly/slozhnye/gurman/" title="Гурман">Гурман</a></h3><div class="page-list-ext-meta">550</div><div class="page-list-ext-meta_dop">Рис, нори, сыр, снежный ...</div></div>
+
+</div>
+</div>
+				
+
+</article><!-- Конец .синглконтент -->
+
+
+	
+
+
+</div><!-- Конец контент -->
+</div><!-- Конец мидл -->
+</section><!-- Конец врапер -->
+	
+<!-- Начало футер -->
+
+<footer id="footer">
+
+<div id="footerkin">
+
+<script type="text/javascript" charset="utf-8" async src="https://api-maps.yandex.ru/services/constructor/1.0/js/?sid=HOF7xa-AolMRcYBz0vyEBmb4ek9AWL5N&amp;width=100%&amp;height=400&amp;lang=ru_RU&amp;sourceType=constructor&amp;scroll=true"></script>
+
+</div>
+<!-- Yandex.Metrika counter -->
+<script type="text/javascript">
+    (function (d, w, c) {
+        (w[c] = w[c] || []).push(function() {
+            try {
+                w.yaCounter22907731 = new Ya.Metrika({
+                    id:22907731,
+                    clickmap:true,
+                    trackLinks:true,
+                    accurateTrackBounce:true
+                });
+            } catch(e) { }
+        });
+
+        var n = d.getElementsByTagName("script")[0],
+            s = d.createElement("script"),
+            f = function () { n.parentNode.insertBefore(s, n); };
+        s.type = "text/javascript";
+        s.async = true;
+        s.src = "https://mc.yandex.ru/metrika/watch.js";
+
+        if (w.opera == "[object Opera]") {
+            d.addEventListener("DOMContentLoaded", f, false);
+        } else { f(); }
+    })(document, window, "yandex_metrika_callbacks");
+</script>
+<noscript><div><img src="https://mc.yandex.ru/watch/22907731" style="position:absolute; left:-9999px;" alt="" /></div></noscript>
+<!-- /Yandex.Metrika counter -->
+</footer>
+<!-- Конец футер -->
+		<script type="text/javascript">
+			jQuery("a[href$='.jpg'], a[href$='.png'], a[href$='.jpeg'], a[href$='.gif']").fancybox();
+		</script>
+	<script type='text/javascript' src='https://sakurakam.com/wp-includes/js/wp-embed.min.js'></script>
+
+
+</body>
+</html>
+
