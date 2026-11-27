@@ -1,5 +1,10 @@
 import { Page } from '../components/Page';
 import type { SiteConfig } from '../config/site';
+import {
+  PHOTO_CREDIT_CHANGE_NOTE,
+  PHOTO_CREDIT_SOURCE_NOTE,
+  PHOTO_CREDITS,
+} from '../content/photo-credits';
 
 interface PrivacyPageProps {
   readonly config: SiteConfig;
@@ -84,11 +89,47 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
           >
             Атрибуции фотографий
           </h2>
-          <p className="mt-3 text-base leading-relaxed text-ink/80">
-            Фотографии блюд и зала добавляются в демо отдельным этапом. Атрибуции — автор, источник
-            и лицензия — появятся в этом разделе вместе с фотографиями; вымышленные атрибуции не
-            добавляются.
-          </p>
+          <p className="mt-3 text-base leading-relaxed text-ink/80">{PHOTO_CREDIT_SOURCE_NOTE}</p>
+          <p className="mt-2 text-sm text-ink/70">{PHOTO_CREDIT_CHANGE_NOTE}</p>
+          <ul className="mt-6 space-y-4">
+            {PHOTO_CREDITS.map((credit) => (
+              <li
+                key={credit.slug}
+                className="rounded-2xl border border-ink/10 bg-paper-raised p-4"
+              >
+                <p className="break-words text-sm font-medium leading-snug text-ink">
+                  {credit.title}
+                </p>
+                <p className="mt-1 text-sm leading-snug text-ink/80">{credit.author}</p>
+                <p className="mt-2 flex flex-wrap gap-x-4 gap-y-1 text-sm">
+                  <span className="text-ink/80">
+                    Лицензия:{' '}
+                    <a
+                      href={credit.licenceUrl}
+                      target="_blank"
+                      rel="noreferrer"
+                      className="font-medium text-vermilion underline underline-offset-2 hover:text-ink"
+                    >
+                      {credit.licence}
+                    </a>
+                  </span>
+                  <a
+                    href={credit.sourceUrl}
+                    target="_blank"
+                    rel="noreferrer"
+                    className="font-medium text-vermilion underline underline-offset-2 hover:text-ink"
+                  >
+                    Страница на Wikimedia Commons
+                  </a>
+                </p>
+                {credit.shareAlike ? (
+                  <p className="mt-1 text-xs leading-snug text-ink/60">
+                    Производное изображение распространяется по той же лицензии.
+                  </p>
+                ) : null}
+              </li>
+            ))}
+          </ul>
         </section>
       </div>
     </Page>
