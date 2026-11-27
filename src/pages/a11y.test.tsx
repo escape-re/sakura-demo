@@ -325,6 +325,22 @@ describe('cart live announcements', () => {
     expect(status).toHaveTextContent('Корзина пуста');
     expect(screen.getByText('В корзине пока пусто.')).toBeVisible();
   });
+
+  it('announces order additions through the same polite status region', async () => {
+    const user = userEvent.setup();
+    seedCart(1);
+    renderApp({ config: full, route: '/cart' });
+
+    const status = within(screen.getByRole('banner')).getByRole('status');
+
+    await user.click(screen.getByRole('button', { name: 'Добавить «Соус сырный»' }));
+
+    expect(status).toHaveTextContent('Соус сырный × 1');
+
+    await user.click(screen.getByRole('button', { name: 'Увеличить количество «Соус сырный»' }));
+
+    expect(status).toHaveTextContent('Соус сырный × 2');
+  });
 });
 
 describe('demo admin keyboard status change', () => {

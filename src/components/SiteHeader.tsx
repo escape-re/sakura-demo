@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 
+import { ORDER_ADDITIONS } from '../additions';
 import { buildNavItems } from '../app/navigation';
 import { useCart } from '../cart/CartProvider';
 import type { SiteConfig } from '../config/site';
@@ -14,7 +15,21 @@ export function SiteHeader({ config }: SiteHeaderProps) {
   const navItems = buildNavItems(config);
   const primaryPhone = config.brand.phones.at(0);
   const showCart = config.features.orderMode === 'cart';
-  const { menuItemCount } = useCart();
+  const { cart, menuItemCount } = useCart();
+  // Additions do not change the header counter, so the polite status region
+  // names them separately; otherwise adding a sauce would be silent.
+  const additions = cart.additionLines.flatMap((line) => {
+    const addition = ORDER_ADDITIONS.find((candidate) => candidate.id === line.id);
+
+    return addition === undefined ? [] : [`${addition.name} × ${line.quantity}`];
+  });
+  const announcement = [
+    menuItemCount === 0 ? null : `В корзине ${formatPositionCount(menuItemCount)}`,
+    additions.length === 0 ? null : `Дополнения: ${additions.join(', ')}`,
+  ]
+    .filter((part): part is string => part !== null)
+    .join('. ');
+  const cartStatus = announcement === '' ? 'Корзина пуста' : announcement;
 
   return (
     <header className="border-b border-ink/10 bg-paper">
@@ -83,9 +98,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
                 aria-atomic="true"
                 className="sr-only"
               >
-                {menuItemCount === 0
-                  ? 'Корзина пуста'
-                  : `В корзине ${formatPositionCount(menuItemCount)}`}
+                {cartStatus}
               </span>
             </>
           ) : null}
