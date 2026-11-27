@@ -1,6 +1,9 @@
 # Dependencies
 node_modules/
 
+# Package manager caches (DSH sandbox makes ~/.npm read-only)
+.npm-cache/
+
 # Build
 dist/
 dist-ssr/
