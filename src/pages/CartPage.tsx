@@ -175,6 +175,12 @@ export function CartPage({ config }: CartPageProps) {
               <p className="text-sm text-ink/70">Доставка бесплатно.</p>
             )}
           </div>
+          <Link
+            to="/checkout"
+            className="mt-5 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
+          >
+            Перейти к оформлению
+          </Link>
         </section>
       </div>
     </Page>
