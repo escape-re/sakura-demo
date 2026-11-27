@@ -19,7 +19,7 @@ describe('menu categories', () => {
     expect(await screen.findByRole('heading', { level: 1, name: 'Меню' })).toBeVisible();
     expect(screen.getByText('7 позиций')).toBeVisible();
     expect(itemCards()).toHaveLength(7);
-    expect(screen.getByRole('button', { name: /Чука салат.*₽/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' })).toBeVisible();
   });
 
   it('opens the rolls category with all 97 items and the subcategory chips', () => {
@@ -49,8 +49,8 @@ describe('menu categories', () => {
 
     expect(screen.getByText('51 позиция')).toBeVisible();
     expect(itemCards()).toHaveLength(51);
-    expect(screen.getByRole('button', { name: /^Бора бора/ })).toBeVisible();
-    expect(screen.queryByRole('button', { name: /^Альбинос/ })).toBeNull();
+    expect(screen.getByRole('button', { name: 'Бора бора, 225 г, 380 ₽' })).toBeVisible();
+    expect(screen.queryByRole('button', { name: 'Альбинос, 145 г, 280 ₽' })).toBeNull();
   });
 
   it('opens the sets category without subcategory chips', () => {
@@ -59,7 +59,7 @@ describe('menu categories', () => {
     expect(screen.getByText('39 позиций')).toBeVisible();
     expect(itemCards()).toHaveLength(39);
     expect(screen.queryByRole('navigation', { name: 'Подкатегории роллов' })).toBeNull();
-    expect(screen.getByRole('button', { name: /^Сет №1/ })).toBeVisible();
+    expect(screen.getByRole('button', { name: 'Сет №1, 300 г, 18 шт., 530 ₽' })).toBeVisible();
   });
 
   it('links the category tabs and marks the current one', () => {
@@ -117,10 +117,19 @@ describe('menu categories', () => {
 });
 
 describe('menu cards', () => {
+  it('names the card by its visible text and keeps the thumbnail decorative', () => {
+    renderApp({ config: full, route: '/menu/sushi' });
+
+    const card = screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' });
+
+    expect(card).toHaveAccessibleName('Чука салат, 170 г, 250 ₽');
+    expect(card.querySelector('img')).toHaveAttribute('alt', '');
+  });
+
   it('shows the name, weight and price', () => {
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Чука салат.*₽/ });
+    const card = screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' });
     expect(within(card).getByText('Чука салат')).toBeVisible();
     expect(within(card).getByText('170 г')).toBeVisible();
     expect(within(card).getByText('250 ₽')).toBeVisible();
@@ -129,7 +138,7 @@ describe('menu cards', () => {
   it('shows the count when an item has no weight', () => {
     renderApp({ config: full, route: '/menu/rolls/zharenye' });
 
-    const card = screen.getByRole('button', { name: /^Креветки в темпуре/ });
+    const card = screen.getByRole('button', { name: 'Креветки в темпуре, 6 шт., 450 ₽' });
     expect(within(card).getByText('6 шт.')).toBeVisible();
     expect(within(card).queryByText(/^\d+ г$/)).toBeNull();
   });
@@ -137,7 +146,7 @@ describe('menu cards', () => {
   it('shows weight and count for sets', () => {
     renderApp({ config: full, route: '/menu/sets' });
 
-    const card = screen.getByRole('button', { name: /^Сет №1/ });
+    const card = screen.getByRole('button', { name: 'Сет №1, 300 г, 18 шт., 530 ₽' });
     expect(within(card).getByText(/300 г/)).toBeVisible();
     expect(within(card).getByText(/18 шт\./)).toBeVisible();
     expect(within(card).getByText('530 ₽')).toBeVisible();
@@ -146,7 +155,7 @@ describe('menu cards', () => {
   it('renders a branded placeholder instead of an empty grey box', () => {
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Спайси.*₽/ });
+    const card = screen.getByRole('button', { name: 'Спайси, 40 г, 140 ₽' });
     expect(card.querySelector('.item-visual')).not.toBeNull();
     expect(card.querySelector('img')).toBeNull();
   });
@@ -157,7 +166,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Чука салат.*₽/ });
+    const card = screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' });
     await user.click(card);
 
     const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
@@ -173,7 +182,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sets' });
 
-    await user.click(screen.getByRole('button', { name: /^Сет №1/ }));
+    await user.click(screen.getByRole('button', { name: 'Сет №1, 300 г, 18 шт., 530 ₽' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Сет №1' });
     expect(within(dialog).getByText('300 г')).toBeVisible();
@@ -185,7 +194,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Краб.*₽/ });
+    const card = screen.getByRole('button', { name: 'Краб, 40 г, 130 ₽' });
     card.focus();
 
     await user.keyboard('{Enter}');
@@ -203,7 +212,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Чука салат.*₽/ });
+    const card = screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' });
     await user.click(card);
     expect(within(screen.getByRole('dialog')).getByRole('button', { name: 'Закрыть' })).toHaveFocus();
 
@@ -217,7 +226,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Чука салат.*₽/ });
+    const card = screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' });
     await user.click(card);
 
     await user.click(within(screen.getByRole('dialog')).getByRole('button', { name: 'Закрыть' }));
@@ -230,7 +239,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    const card = screen.getByRole('button', { name: /Чука салат.*₽/ });
+    const card = screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' });
     await user.click(card);
 
     await user.click(screen.getByTestId('dialog-backdrop'));
@@ -243,7 +252,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+    await user.click(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }));
     const dialog = screen.getByRole('dialog');
     const close = within(dialog).getByRole('button', { name: 'Закрыть' });
 
@@ -266,7 +275,7 @@ describe('menu item dialog', () => {
     const user = userEvent.setup();
     renderApp({ config: presets['phone-only'], route: '/menu/rolls/klassicheskie' });
 
-    const card = screen.getByRole('button', { name: /^Альбинос/ });
+    const card = screen.getByRole('button', { name: 'Альбинос, 145 г, 280 ₽' });
     expect(card).toBeVisible();
 
     await user.click(card);
@@ -286,7 +295,7 @@ describe('menu item dialog', () => {
 
     renderApp({ config: phoneOnly, route: '/menu/sushi' });
 
-    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+    await user.click(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
     const call = within(dialog).getByRole('link', { name: /Позвонить/ });

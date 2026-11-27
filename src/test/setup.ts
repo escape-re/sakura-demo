@@ -8,9 +8,18 @@ Object.defineProperty(window, 'scrollTo', {
   value: vi.fn(),
 });
 
+// jsdom has no layout, so fragment scrolling is a no-op stub the tests can watch.
+Object.defineProperty(Element.prototype, 'scrollIntoView', {
+  configurable: true,
+  writable: true,
+  value: vi.fn(),
+});
+
 beforeEach(() => {
   window.localStorage.clear();
   window.sessionStorage.clear();
+  vi.mocked(window.scrollTo).mockClear();
+  vi.mocked(Element.prototype.scrollIntoView).mockClear();
 });
 
 afterEach(() => {

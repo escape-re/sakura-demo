@@ -18,13 +18,21 @@ const DIALOG_SIZES = '(min-width: 512px) 480px, 100vw';
  */
 export function MenuItemVisual({ item, variant = 'card' }: MenuItemVisualProps) {
   const frame = variant === 'card' ? 'aspect-[4/3] w-full' : 'aspect-[4/3] w-full rounded-xl';
+  const isCard = variant === 'card';
 
   if (item.photo !== null) {
     return (
-      <div className={`${frame} overflow-hidden bg-paper`}>
+      // A card already carries the dish name, weight and price in text, so the
+      // thumbnail is decorative and must not repeat the photo alt in the
+      // card's accessible name. The dialog keeps the descriptive alt.
+      <div
+        className={`${frame} overflow-hidden bg-paper`}
+        aria-hidden={isCard ? true : undefined}
+      >
         <PhotoImage
           photo={item.photo}
-          sizes={variant === 'card' ? CARD_SIZES : DIALOG_SIZES}
+          sizes={isCard ? CARD_SIZES : DIALOG_SIZES}
+          alt={isCard ? '' : item.photo.alt}
           loading="lazy"
           className="h-full w-full object-cover"
         />

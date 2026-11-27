@@ -155,15 +155,15 @@ export function OrderPage({ config }: OrderPageProps) {
             </h2>
             <dl className="mt-2 space-y-1 text-sm leading-relaxed text-ink/80">
               <div className="flex flex-wrap gap-x-2">
-                <dt className="text-ink/60">Имя:</dt>
+                <dt className="text-ink/70">Имя:</dt>
                 <dd>{order.contacts.name}</dd>
               </div>
               <div className="flex flex-wrap gap-x-2">
-                <dt className="text-ink/60">Телефон:</dt>
+                <dt className="text-ink/70">Телефон:</dt>
                 <dd>
                   <a
                     href={`tel:${order.contacts.phone}`}
-                    className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion"
+                    className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
                   >
                     {formatPhone(order.contacts.phone)}
                   </a>
@@ -171,7 +171,7 @@ export function OrderPage({ config }: OrderPageProps) {
               </div>
               {order.comment === '' ? null : (
                 <div className="flex flex-wrap gap-x-2">
-                  <dt className="text-ink/60">Комментарий:</dt>
+                  <dt className="text-ink/70">Комментарий:</dt>
                   <dd>{order.comment}</dd>
                 </div>
               )}

@@ -1,4 +1,4 @@
-import { useState } from 'react';
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { trackEvent } from '../analytics';
@@ -148,6 +148,19 @@ function AdminOrderDetails({
 }) {
   const pickup = order.fulfillment === 'pickup';
   const allowedTransitions = getAllowedTransitions(order.status, order.fulfillment);
+  const actionsHeadingRef = useRef<HTMLHeadingElement>(null);
+  const previousStatus = useRef(order.status);
+
+  // The pressed transition button disappears after the status change, so
+  // keyboard focus moves to the actions heading instead of falling to <body>.
+  useEffect(() => {
+    if (previousStatus.current === order.status) {
+      return;
+    }
+
+    previousStatus.current = order.status;
+    actionsHeadingRef.current?.focus();
+  }, [order.status]);
 
   return (
     <div className="mt-4 space-y-5 border-t border-ink/10 pt-4">
@@ -174,11 +187,11 @@ function AdminOrderDetails({
         </ul>
         <dl className="mt-3 space-y-1 text-sm">
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-ink/60">Подытог</dt>
+            <dt className="text-ink/70">Подытог</dt>
             <dd className="text-ink">{formatRubles(order.subtotal)}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-3">
-            <dt className="text-ink/60">Доставка</dt>
+            <dt className="text-ink/70">Доставка</dt>
             <dd className="text-ink">{formatRubles(order.deliveryCost)}</dd>
           </div>
           <div className="flex items-baseline justify-between gap-3 border-t border-ink/10 pt-1">
@@ -198,22 +211,22 @@ function AdminOrderDetails({
           </h4>
           <dl className="mt-2 space-y-1 text-sm text-ink/80">
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-ink/60">Имя:</dt>
+              <dt className="text-ink/70">Имя:</dt>
               <dd>{order.contacts.name}</dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-ink/60">Телефон:</dt>
+              <dt className="text-ink/70">Телефон:</dt>
               <dd>
                 <a
                   href={`tel:${order.contacts.phone}`}
-                  className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion"
+                  className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
                 >
                   {formatPhone(order.contacts.phone)}
                 </a>
               </dd>
             </div>
             <div className="flex flex-wrap gap-x-2">
-              <dt className="text-ink/60">Комментарий:</dt>
+              <dt className="text-ink/70">Комментарий:</dt>
               <dd>{order.comment === '' ? 'нет' : order.comment}</dd>
             </div>
           </dl>
@@ -256,7 +269,13 @@ function AdminOrderDetails({
         aria-label={`Действия с заказом ${order.number}`}
         className="rounded-xl border border-ink/10 p-3"
       >
-        <h4 className="font-display text-base font-semibold text-ink">Сменить статус</h4>
+        <h4
+          ref={actionsHeadingRef}
+          tabIndex={-1}
+          className="font-display text-base font-semibold text-ink"
+        >
+          Сменить статус
+        </h4>
         {allowedTransitions.length === 0 ? (
           <p className="mt-2 text-sm text-ink/70">
             Заказ в терминальном статусе, действий нет.
@@ -269,7 +288,7 @@ function AdminOrderDetails({
                   type="button"
                   className={
                     next === 'cancelled'
-                      ? 'inline-flex min-h-11 items-center rounded-full border border-vermilion/40 px-4 text-sm font-medium text-vermilion transition-colors hover:border-vermilion'
+                      ? 'inline-flex min-h-11 items-center rounded-full border border-vermilion/40 px-4 text-sm font-medium text-vermilion-ink transition-colors hover:border-vermilion'
                       : 'inline-flex min-h-11 items-center rounded-full bg-vermilion px-4 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink'
                   }
                   onClick={() => onChangeStatus(order.number, next)}
@@ -341,23 +360,23 @@ function AdminOrderCard({
         <div role="group" aria-label={`Сводка заказа ${order.number}`}>
           <dl className="mt-2 grid grid-cols-2 gap-x-4 gap-y-2 text-sm sm:grid-cols-3">
           <div>
-            <dt className="text-ink/60">Дата</dt>
+            <dt className="text-ink/70">Дата</dt>
             <dd className="text-ink">{formatDateTime(order.createdAt)}</dd>
           </div>
           <div>
-            <dt className="text-ink/60">Клиент</dt>
+            <dt className="text-ink/70">Клиент</dt>
             <dd className="text-ink">{order.contacts.name}</dd>
           </div>
           <div>
-            <dt className="text-ink/60">Сумма</dt>
+            <dt className="text-ink/70">Сумма</dt>
             <dd className="font-medium text-ink">{formatRubles(order.total)}</dd>
           </div>
           <div>
-            <dt className="text-ink/60">Получение</dt>
+            <dt className="text-ink/70">Получение</dt>
             <dd className="text-ink">{FULFILLMENT_LABELS[order.fulfillment]}</dd>
           </div>
           <div>
-            <dt className="text-ink/60">Статус</dt>
+            <dt className="text-ink/70">Статус</dt>
             <dd className="font-medium text-ink">{ORDER_STATUS_LABELS[order.status]}</dd>
           </div>
           </dl>
@@ -380,6 +399,7 @@ function AdminOrderCard({
 export function AdminPage({ config }: AdminPageProps) {
   const { orders, changeStatus } = useOrders();
   const [filter, setFilter] = useState<OrderStatus | null>(null);
+  const [announcement, setAnnouncement] = useState('');
   const sortedOrders = sortNewestFirst(orders);
   const visibleOrders =
     filter === null ? sortedOrders : sortedOrders.filter((order) => order.status === filter);
@@ -395,6 +415,7 @@ export function AdminPage({ config }: AdminPageProps) {
     }
 
     changeStatus(number, status);
+    setAnnouncement(`Статус заказа ${number}: ${ORDER_STATUS_LABELS[status]}`);
     trackEvent('admin_status_change', {
       orderNumber: number,
       from: order.status,
@@ -409,6 +430,9 @@ export function AdminPage({ config }: AdminPageProps) {
       lead="Список демо-заказов этого браузера и смена статусов по жизненному циклу заказа."
     >
       <div className="space-y-6">
+        <p role="status" aria-live="polite" className="sr-only">
+          {announcement}
+        </p>
         <DemoAdminNotice />
         {orders.length === 0 ? (
           <AdminEmptyState />

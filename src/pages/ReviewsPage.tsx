@@ -30,7 +30,7 @@ export function ReviewsPage({ config }: ReviewsPageProps) {
           <li key={review.id} className="min-w-0">
             <figure className="flex h-full flex-col rounded-2xl border border-ink/10 bg-paper-raised p-5">
               <blockquote className="text-sm leading-relaxed text-ink/80">{review.text}</blockquote>
-              <figcaption className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-3 text-xs leading-snug text-ink/60">
+              <figcaption className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-3 text-xs leading-snug text-ink/70">
                 <span className="font-medium text-ink">{review.author}</span>
                 <span aria-hidden="true">·</span>
                 <span>{review.date}</span>

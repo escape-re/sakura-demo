@@ -155,18 +155,18 @@ export function MenuItemDialog({ item, onClose, onAdd, callPhone }: MenuItemDial
           <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-ink/10 pt-4 text-sm">
             {item.weight !== null ? (
               <div>
-                <dt className="text-ink/60">Вес</dt>
+                <dt className="text-ink/70">Вес</dt>
                 <dd className="font-medium text-ink">{formatWeight(item.weight)}</dd>
               </div>
             ) : null}
             {item.count !== null ? (
               <div>
-                <dt className="text-ink/60">Количество</dt>
+                <dt className="text-ink/70">Количество</dt>
                 <dd className="font-medium text-ink">{formatCount(item.count)}</dd>
               </div>
             ) : null}
             <div>
-              <dt className="text-ink/60">Цена</dt>
+              <dt className="text-ink/70">Цена</dt>
               <dd className="font-semibold text-ink">{formatRubles(item.price)}</dd>
             </div>
           </dl>

@@ -1,3 +1,4 @@
+import { useEffect, useRef, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { ORDER_ADDITIONS } from '../additions';
@@ -32,6 +33,21 @@ export function CartPage({ config }: CartPageProps) {
     removeMenuItem,
     setAdditionQuantity,
   } = useCart();
+  const linesHeadingRef = useRef<HTMLHeadingElement>(null);
+  const [restoreFocus, setRestoreFocus] = useState(false);
+
+  // Removing a line unmounts the pressed button. Without this the focus falls
+  // to <body>; instead it moves to the cart list heading, or to the page
+  // heading when the cart just became empty.
+  useEffect(() => {
+    if (!restoreFocus) {
+      return;
+    }
+
+    setRestoreFocus(false);
+    const target = linesHeadingRef.current ?? document.querySelector<HTMLElement>('main h1');
+    target?.focus();
+  }, [restoreFocus, cart]);
 
   if (isCartEmpty(cart)) {
     return (
@@ -55,7 +71,12 @@ export function CartPage({ config }: CartPageProps) {
       <div className="grid gap-8 lg:grid-cols-[minmax(0,1fr)_20rem]">
         <div className="min-w-0 space-y-8">
           <section aria-labelledby="cart-lines-heading">
-            <h2 id="cart-lines-heading" className="font-display text-xl font-semibold text-ink">
+            <h2
+              ref={linesHeadingRef}
+              id="cart-lines-heading"
+              tabIndex={-1}
+              className="font-display text-xl font-semibold text-ink"
+            >
               Позиции в корзине
             </h2>
             <ul aria-label="Позиции в корзине" className="mt-3 border-t border-ink/10">
@@ -80,8 +101,11 @@ export function CartPage({ config }: CartPageProps) {
                     <button
                       type="button"
                       aria-label={`Удалить «${item.name}»`}
-                      onClick={() => removeMenuItem(item.id)}
-                      className="inline-flex min-h-11 items-center text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-vermilion"
+                      onClick={() => {
+                        setRestoreFocus(true);
+                        removeMenuItem(item.id);
+                      }}
+                      className="inline-flex min-h-11 items-center text-sm text-ink/70 underline decoration-ink/30 underline-offset-4 transition-colors hover:text-vermilion-ink"
                     >
                       Удалить
                     </button>
@@ -130,9 +154,12 @@ export function CartPage({ config }: CartPageProps) {
                           quantity={quantity}
                           min={0}
                           label={`«${addition.name}»`}
-                          onChange={(nextQuantity) =>
-                            setAdditionQuantity(addition.id, nextQuantity)
-                          }
+                          onChange={(nextQuantity) => {
+                            if (nextQuantity === 0) {
+                              setRestoreFocus(true);
+                            }
+                            setAdditionQuantity(addition.id, nextQuantity);
+                          }}
                         />
                       </>
                     )}

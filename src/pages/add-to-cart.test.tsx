@@ -36,7 +36,7 @@ describe('adding to cart from the menu', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+    await user.click(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
     const increase = within(dialog).getByRole('button', { name: 'Увеличить количество' });
@@ -55,7 +55,7 @@ describe('adding to cart from the menu', () => {
     const user = userEvent.setup();
     renderApp({ config: full, route: '/menu/sushi' });
 
-    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+    await user.click(screen.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }));
 
     const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
     expect(within(dialog).getByRole('button', { name: 'Уменьшить количество' })).toBeDisabled();

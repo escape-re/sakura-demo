@@ -68,7 +68,7 @@ export function HomePage({ config }: HomePageProps) {
         />
         <div
           aria-hidden="true"
-          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#131110_0%,rgba(19,17,16,0.92)_55%,rgba(19,17,16,0.74)_100%)]"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#131110_0%,rgba(19,17,16,0.92)_55%,rgba(19,17,16,0.82)_100%)]"
         />
         <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 py-16 sm:py-24">
           <p className="inline-flex items-center gap-3 font-display text-lg font-semibold tracking-[0.3em] text-paper/90 uppercase">
@@ -158,7 +158,7 @@ export function HomePage({ config }: HomePageProps) {
             </h2>
             <Link
               to="/menu/sets"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion hover:underline"
+              className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
             >
               Все сеты
             </Link>
@@ -219,7 +219,7 @@ export function HomePage({ config }: HomePageProps) {
               </h2>
               <Link
                 to="/reviews"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
               >
                 Все отзывы
               </Link>
@@ -238,7 +238,7 @@ export function HomePage({ config }: HomePageProps) {
                   <blockquote className="text-sm leading-relaxed text-ink/80">
                     {review.text}
                   </blockquote>
-                  <p className="mt-auto pt-3 text-xs leading-snug text-ink/60">
+                  <p className="mt-auto pt-3 text-xs leading-snug text-ink/70">
                     {review.author} · {review.date} · оценка {review.rating} из 5
                   </p>
                 </li>
@@ -265,7 +265,7 @@ export function HomePage({ config }: HomePageProps) {
         <p className="mt-4">
           <Link
             to="/about"
-            className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion hover:underline"
+            className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
           >
             Подробнее о нас
           </Link>
@@ -294,7 +294,7 @@ export function HomePage({ config }: HomePageProps) {
             <p className="mt-4">
               <Link
                 to="/contacts"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion hover:underline"
+                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
               >
                 Все контакты
               </Link>

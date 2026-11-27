@@ -113,7 +113,7 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
                       href={credit.licenceUrl}
                       target="_blank"
                       rel="noreferrer"
-                      className="font-medium text-vermilion underline underline-offset-2 hover:text-ink"
+                      className="inline-flex min-h-11 items-center font-medium text-vermilion-ink underline underline-offset-2 hover:text-ink"
                     >
                       {credit.licence}
                     </a>
@@ -122,13 +122,13 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
                     href={credit.sourceUrl}
                     target="_blank"
                     rel="noreferrer"
-                    className="font-medium text-vermilion underline underline-offset-2 hover:text-ink"
+                    className="inline-flex min-h-11 items-center font-medium text-vermilion-ink underline underline-offset-2 hover:text-ink"
                   >
                     Страница на Wikimedia Commons
                   </a>
                 </p>
                 {credit.shareAlike ? (
-                  <p className="mt-1 text-xs leading-snug text-ink/60">
+                  <p className="mt-1 text-xs leading-snug text-ink/70">
                     Производное изображение распространяется по той же лицензии.
                   </p>
                 ) : null}
