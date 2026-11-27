@@ -9,11 +9,13 @@ import {
 } from 'react';
 
 import { ORDER_ADDITIONS } from '../additions';
+import { trackEvent } from '../analytics';
 import type { SiteConfig } from '../config/site';
 import { calculateCartTotals, type CartTotals, type MoneyLine } from '../lib/money';
 import { menuItems } from '../menu';
 import {
   EMPTY_CART,
+  MAX_LINE_QUANTITY,
   addAdditionLine,
   addMenuLine,
   countMenuItems,
@@ -51,6 +53,27 @@ function toMoneyLines(
 
     return price === undefined ? [] : [{ price, quantity: line.quantity }];
   });
+}
+
+/** Mirrors the clamp in `cart.ts` so analytics reports what the cart accepts. */
+function clampQuantity(quantity: number): number {
+  if (!Number.isFinite(quantity)) {
+    return 0;
+  }
+
+  return Math.min(MAX_LINE_QUANTITY, Math.max(0, Math.trunc(quantity)));
+}
+
+function trackAdd(itemId: string, quantity: number): void {
+  if (quantity > 0) {
+    trackEvent('add_to_cart', { itemId, quantity });
+  }
+}
+
+function trackRemove(itemId: string, quantity: number): void {
+  if (quantity > 0) {
+    trackEvent('remove_from_cart', { itemId, quantity });
+  }
 }
 
 export interface CartContextValue {
@@ -94,23 +117,63 @@ export function CartProvider({ config, children }: CartProviderProps) {
   }, [cart]);
 
   const addMenuItem = useCallback((menuItemId: string, quantity = 1) => {
-    setCart((current) => addMenuLine(current, menuItemId, quantity));
+    const added = clampQuantity(quantity);
+    setCart((current) => addMenuLine(current, menuItemId, added));
+    trackAdd(menuItemId, added);
   }, []);
-  const setMenuQuantity = useCallback((menuItemId: string, quantity: number) => {
-    setCart((current) => setMenuLineQuantity(current, menuItemId, quantity));
-  }, []);
-  const removeMenuItem = useCallback((menuItemId: string) => {
-    setCart((current) => removeMenuLine(current, menuItemId));
-  }, []);
+  const setMenuQuantity = useCallback(
+    (menuItemId: string, quantity: number) => {
+      const next = clampQuantity(quantity);
+      const previous =
+        cart.menuLines.find((line) => line.id === menuItemId)?.quantity ?? 0;
+      setCart((current) => setMenuLineQuantity(current, menuItemId, next));
+
+      if (next > previous) {
+        trackAdd(menuItemId, next - previous);
+      } else if (next < previous) {
+        trackRemove(menuItemId, previous - next);
+      }
+    },
+    [cart.menuLines],
+  );
+  const removeMenuItem = useCallback(
+    (menuItemId: string) => {
+      const previous =
+        cart.menuLines.find((line) => line.id === menuItemId)?.quantity ?? 0;
+      setCart((current) => removeMenuLine(current, menuItemId));
+      trackRemove(menuItemId, previous);
+    },
+    [cart.menuLines],
+  );
   const addAddition = useCallback((additionId: string, quantity = 1) => {
-    setCart((current) => addAdditionLine(current, additionId, quantity));
+    const added = clampQuantity(quantity);
+    setCart((current) => addAdditionLine(current, additionId, added));
+    trackAdd(additionId, added);
   }, []);
-  const setAdditionQuantity = useCallback((additionId: string, quantity: number) => {
-    setCart((current) => setAdditionLineQuantity(current, additionId, quantity));
-  }, []);
-  const removeAddition = useCallback((additionId: string) => {
-    setCart((current) => removeAdditionLine(current, additionId));
-  }, []);
+  const setAdditionQuantity = useCallback(
+    (additionId: string, quantity: number) => {
+      const next = clampQuantity(quantity);
+      const previous =
+        cart.additionLines.find((line) => line.id === additionId)?.quantity ?? 0;
+      setCart((current) => setAdditionLineQuantity(current, additionId, next));
+
+      if (next > previous) {
+        trackAdd(additionId, next - previous);
+      } else if (next < previous) {
+        trackRemove(additionId, previous - next);
+      }
+    },
+    [cart.additionLines],
+  );
+  const removeAddition = useCallback(
+    (additionId: string) => {
+      const previous =
+        cart.additionLines.find((line) => line.id === additionId)?.quantity ?? 0;
+      setCart((current) => removeAdditionLine(current, additionId));
+      trackRemove(additionId, previous);
+    },
+    [cart.additionLines],
+  );
   const clearCart = useCallback(() => {
     setCart(EMPTY_CART);
   }, []);
