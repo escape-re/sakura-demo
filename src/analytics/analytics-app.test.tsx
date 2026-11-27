@@ -304,6 +304,24 @@ describe('phone and admin events', () => {
     expect(goalCall('phone_click')).toEqual({});
   });
 
+  it('tracks phone_click from the phone-only dialog call action', async () => {
+    const user = userEvent.setup();
+    const phoneOnlyWithCounter: SiteConfig = {
+      ...presets['phone-only'],
+      metrikaId: '12345678',
+    };
+    renderApp({ config: phoneOnlyWithCounter, route: '/menu/sushi' });
+
+    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
+    const call = within(dialog).getByRole('link', { name: /Позвонить/ });
+    call.addEventListener('click', (event) => event.preventDefault());
+    await user.click(call);
+
+    expect(goalCall('phone_click')).toEqual({});
+  });
+
   it('tracks admin_status_change with the order number and both statuses', async () => {
     const user = userEvent.setup();
     seedOrder();

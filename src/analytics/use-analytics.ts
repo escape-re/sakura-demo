@@ -41,10 +41,12 @@ export function useAnalytics(config: SiteConfig): void {
       }
     }
 
-    document.addEventListener('click', handleClick);
+    // Capture phase: the item dialog stops the click at its panel, so a bubble
+    // listener would miss the call action rendered in the phone-only mode.
+    document.addEventListener('click', handleClick, true);
 
     return () => {
-      document.removeEventListener('click', handleClick);
+      document.removeEventListener('click', handleClick, true);
     };
   }, []);
 }
