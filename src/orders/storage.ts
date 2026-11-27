@@ -155,6 +155,12 @@ function parseOrder(value: unknown): DemoOrder | null {
   if (value.address !== null && typeof value.address !== 'string') {
     return null;
   }
+  if (
+    value.fulfillment === 'delivery' &&
+    (typeof value.address !== 'string' || value.address.trim() === '')
+  ) {
+    return null;
+  }
   if (typeof value.comment !== 'string') {
     return null;
   }
@@ -177,7 +183,7 @@ function parseOrder(value: unknown): DemoOrder | null {
     return null;
   }
 
-  if (!Array.isArray(value.lines)) {
+  if (!Array.isArray(value.lines) || value.lines.length === 0) {
     return null;
   }
   const lines = value.lines.map(parseLine);

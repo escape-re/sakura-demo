@@ -147,12 +147,16 @@ describe('reading demo orders', () => {
     expect(state.lastNumber).toBe(1042);
   });
 
-  it('ignores an order with mangled lines', () => {
+  it.each([
+    ['mangled lines', { lines: [{ id: 'x' }] }],
+    ['empty lines', { lines: [] }],
+    ['a delivery order without an address', { fulfillment: 'delivery', address: null }],
+  ])('drops an order with %s', (_label, patch) => {
     const base = record();
     const orders = base.orders as Record<string, unknown>[];
-    const mangled = { ...orders[0], lines: [{ id: 'x' }] };
+    const broken = { ...orders[0], ...patch };
 
-    expect(parseOrdersJson(payload({ version: 1, lastNumber: 1042, orders: [mangled] })).orders).toEqual(
+    expect(parseOrdersJson(payload({ version: 1, lastNumber: 1042, orders: [broken] })).orders).toEqual(
       [],
     );
   });
