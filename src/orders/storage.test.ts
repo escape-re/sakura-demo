@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it, vi } from 'vitest';
 
 import type { StorageLike } from '../lib/storage';
@@ -133,7 +134,7 @@ describe('reading demo orders', () => {
     expect(first.orders).toHaveLength(1);
   });
 
-  it('drops invalid orders but keeps valid ones and the stored counter', () => {
+  it('clears the whole list and restarts numbering when one stored order is corrupted', () => {
     const base = record();
     const orders = base.orders as Record<string, unknown>[];
     const broken = { ...orders[0], status: 'teleported' };
@@ -142,23 +143,29 @@ describe('reading demo orders', () => {
       payload({ version: 1, lastNumber: 1042, orders: [orders[0], broken] }),
     );
 
-    expect(state.orders).toHaveLength(1);
-    expect(state.orders[0]?.number).toBe('D-1042');
-    expect(state.lastNumber).toBe(1042);
+    expect(state).toEqual({ orders: [], lastNumber: 1041 });
   });
 
   it.each([
     ['mangled lines', { lines: [{ id: 'x' }] }],
     ['empty lines', { lines: [] }],
     ['a delivery order without an address', { fulfillment: 'delivery', address: null }],
-  ])('drops an order with %s', (_label, patch) => {
+  ])('clears the list when an order has %s', (_label, patch) => {
     const base = record();
     const orders = base.orders as Record<string, unknown>[];
     const broken = { ...orders[0], ...patch };
 
-    expect(parseOrdersJson(payload({ version: 1, lastNumber: 1042, orders: [broken] })).orders).toEqual(
-      [],
-    );
+    expect(parseOrdersJson(payload({ version: 1, lastNumber: 1042, orders: [broken] }))).toEqual({
+      orders: [],
+      lastNumber: 1041,
+    });
+  });
+
+  it('clears the list when the orders field is not an array', () => {
+    expect(parseOrdersJson(payload({ version: 1, lastNumber: 1042, orders: {} }))).toEqual({
+      orders: [],
+      lastNumber: 1041,
+    });
   });
 });
 

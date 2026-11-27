@@ -8,80 +8,19 @@
  * to checkout instead of an empty payment screen.
  */
 
-import type { FulfillmentMethod } from '../lib/checkout';
 import { removeStoredItem, type StorageLike } from '../lib/storage';
-import type { OrderContacts, OrderLineSnapshot, OrderZoneSnapshot } from '../orders/types';
+import {
+  isNonNegativeInteger,
+  isRecord,
+  parseOrderContacts,
+  parseOrderLine,
+  parseOrderZone,
+} from '../orders/snapshot';
+import type { OrderLineSnapshot } from '../orders/types';
 import type { PaymentDraft } from './payment';
 
 export const PAYMENT_STORAGE_KEY = 'sakura.payment.v1';
 export const PAYMENT_STORAGE_VERSION = 1;
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isNonNegativeInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0;
-}
-
-function isPositiveInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value > 0;
-}
-
-function isFulfillment(value: unknown): value is FulfillmentMethod {
-  return value === 'delivery' || value === 'pickup';
-}
-
-function parseLine(value: unknown): OrderLineSnapshot | null {
-  if (!isRecord(value)) {
-    return null;
-  }
-
-  const { id, kind, name, price, quantity } = value;
-  if (typeof id !== 'string' || id === '' || (kind !== 'menu' && kind !== 'addition')) {
-    return null;
-  }
-  if (typeof name !== 'string' || name === '' || !isNonNegativeInteger(price)) {
-    return null;
-  }
-  if (!isPositiveInteger(quantity)) {
-    return null;
-  }
-
-  return { id, kind, name, price, quantity };
-}
-
-function parseZone(value: unknown): OrderZoneSnapshot | null | undefined {
-  if (value === null) {
-    return null;
-  }
-  if (!isRecord(value)) {
-    return undefined;
-  }
-
-  const { id, label, surcharge } = value;
-  if (typeof id !== 'string' || id === '' || typeof label !== 'string') {
-    return undefined;
-  }
-  if (!isNonNegativeInteger(surcharge)) {
-    return undefined;
-  }
-
-  return { id, label, surcharge };
-}
-
-function parseContacts(value: unknown): OrderContacts | null {
-  if (!isRecord(value)) {
-    return null;
-  }
-
-  const { name, phone } = value;
-  if (typeof name !== 'string' || name === '' || typeof phone !== 'string' || phone === '') {
-    return null;
-  }
-
-  return { name, phone };
-}
 
 function parseDraftValue(value: unknown): PaymentDraft | null {
   if (!isRecord(value) || value.version !== PAYMENT_STORAGE_VERSION) {
@@ -101,11 +40,11 @@ function parseDraftValue(value: unknown): PaymentDraft | null {
     return null;
   }
 
-  if (!isFulfillment(value.fulfillment)) {
+  if (value.fulfillment !== 'delivery' && value.fulfillment !== 'pickup') {
     return null;
   }
 
-  const zone = parseZone(value.zone);
+  const zone = parseOrderZone(value.zone);
   if (zone === undefined) {
     return null;
   }
@@ -117,7 +56,7 @@ function parseDraftValue(value: unknown): PaymentDraft | null {
     return null;
   }
 
-  const contacts = parseContacts(value.contacts);
+  const contacts = parseOrderContacts(value.contacts);
   if (contacts === null) {
     return null;
   }
@@ -132,7 +71,7 @@ function parseDraftValue(value: unknown): PaymentDraft | null {
 
   const lines: OrderLineSnapshot[] = [];
   for (const entry of value.lines) {
-    const line = parseLine(entry);
+    const line = parseOrderLine(entry);
     if (line === null) {
       return null;
     }

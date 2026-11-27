@@ -2,12 +2,14 @@
  * Versioned demo-order persistence in `localStorage`.
  *
  * The stored value holds the orders and the numbering counter in one entry.
- * Reading never throws: corrupted JSON, an unknown version and malformed orders
- * are dropped, and the counter is rebuilt from the remaining order numbers so
- * the demo keeps working. Writing ignores storage failures.
+ * Reading never throws. Corrupted storage — unparseable JSON, an unknown
+ * version, a non-array order list or a single malformed order — clears the
+ * whole list and restarts numbering at D-1042, as the spec requires; a missing
+ * counter is rebuilt from the surviving order numbers. Writing ignores storage
+ * failures.
  */
 
-import type { FulfillmentMethod, PaymentMethod } from '../lib/checkout';
+import type { PaymentMethod } from '../lib/checkout';
 import {
   INITIAL_ORDER_SEQUENCE,
   parseOrderSequence,
@@ -19,18 +21,18 @@ import {
   type PaymentStatus,
 } from '../lib/order-status';
 import type { StorageLike } from '../lib/storage';
-import type {
-  DemoOrder,
-  OrderLineSnapshot,
-  OrderStatusEntry,
-  OrderZoneSnapshot,
-  OrdersState,
-} from './types';
+import {
+  isNonNegativeInteger,
+  isRecord,
+  parseOrderContacts,
+  parseOrderLine,
+  parseOrderZone,
+} from './snapshot';
+import type { DemoOrder, OrderStatusEntry, OrdersState } from './types';
 
 export const ORDERS_STORAGE_KEY = 'sakura.orders.v1';
 export const ORDERS_STORAGE_VERSION = 1;
 
-const FULFILLMENTS: readonly FulfillmentMethod[] = ['delivery', 'pickup'];
 const PAYMENT_METHODS: readonly PaymentMethod[] = ['cash', 'online'];
 const PAYMENT_STATUSES: readonly PaymentStatus[] = ['pending', 'paid'];
 
@@ -38,18 +40,6 @@ export const EMPTY_ORDERS_STATE: OrdersState = {
   orders: [],
   lastNumber: INITIAL_ORDER_SEQUENCE,
 };
-
-function isRecord(value: unknown): value is Record<string, unknown> {
-  return typeof value === 'object' && value !== null && !Array.isArray(value);
-}
-
-function isNonNegativeInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value >= 0;
-}
-
-function isPositiveInteger(value: unknown): value is number {
-  return typeof value === 'number' && Number.isInteger(value) && value > 0;
-}
 
 function isDateString(value: unknown): value is string {
   return typeof value === 'string' && !Number.isNaN(new Date(value).getTime());
@@ -59,54 +49,12 @@ function isOrderStatus(value: unknown): value is OrderStatus {
   return typeof value === 'string' && (ORDER_STATUSES as readonly string[]).includes(value);
 }
 
-function isFulfillment(value: unknown): value is FulfillmentMethod {
-  return typeof value === 'string' && (FULFILLMENTS as readonly string[]).includes(value);
-}
-
 function isPaymentMethod(value: unknown): value is PaymentMethod {
   return typeof value === 'string' && (PAYMENT_METHODS as readonly string[]).includes(value);
 }
 
 function isPaymentStatus(value: unknown): value is PaymentStatus {
   return typeof value === 'string' && (PAYMENT_STATUSES as readonly string[]).includes(value);
-}
-
-function parseLine(value: unknown): OrderLineSnapshot | null {
-  if (!isRecord(value)) {
-    return null;
-  }
-
-  const { id, kind, name, price, quantity } = value;
-  if (typeof id !== 'string' || id === '' || (kind !== 'menu' && kind !== 'addition')) {
-    return null;
-  }
-  if (typeof name !== 'string' || name === '' || !isNonNegativeInteger(price)) {
-    return null;
-  }
-  if (!isPositiveInteger(quantity)) {
-    return null;
-  }
-
-  return { id, kind, name, price, quantity };
-}
-
-function parseZone(value: unknown): OrderZoneSnapshot | null | undefined {
-  if (value === null) {
-    return null;
-  }
-  if (!isRecord(value)) {
-    return undefined;
-  }
-
-  const { id, label, surcharge } = value;
-  if (typeof id !== 'string' || id === '' || typeof label !== 'string') {
-    return undefined;
-  }
-  if (!isNonNegativeInteger(surcharge)) {
-    return undefined;
-  }
-
-  return { id, label, surcharge };
 }
 
 function parseStatusHistory(value: unknown): OrderStatusEntry[] | null {
@@ -143,11 +91,14 @@ function parseOrder(value: unknown): DemoOrder | null {
   ) {
     return null;
   }
-  if (!isFulfillment(value.fulfillment) || !isOrderStatus(value.status)) {
+  if (
+    (value.fulfillment !== 'delivery' && value.fulfillment !== 'pickup') ||
+    !isOrderStatus(value.status)
+  ) {
     return null;
   }
 
-  const zone = parseZone(value.zone);
+  const zone = parseOrderZone(value.zone);
   if (zone === undefined) {
     return null;
   }
@@ -165,12 +116,8 @@ function parseOrder(value: unknown): DemoOrder | null {
     return null;
   }
 
-  const contacts = value.contacts;
-  if (
-    !isRecord(contacts) ||
-    typeof contacts.name !== 'string' ||
-    typeof contacts.phone !== 'string'
-  ) {
+  const contacts = parseOrderContacts(value.contacts);
+  if (contacts === null) {
     return null;
   }
 
@@ -186,8 +133,12 @@ function parseOrder(value: unknown): DemoOrder | null {
   if (!Array.isArray(value.lines) || value.lines.length === 0) {
     return null;
   }
-  const lines = value.lines.map(parseLine);
-  if (lines.some((line) => line === null)) {
+  const lines = value.lines.flatMap((entry) => {
+    const line = parseOrderLine(entry);
+
+    return line === null ? [] : [line];
+  });
+  if (lines.length !== value.lines.length) {
     return null;
   }
 
@@ -199,14 +150,14 @@ function parseOrder(value: unknown): DemoOrder | null {
   return {
     number: value.number,
     createdAt: value.createdAt,
-    lines: lines as OrderLineSnapshot[],
+    lines,
     subtotal: value.subtotal,
     deliveryCost: value.deliveryCost,
     total: value.total,
     fulfillment: value.fulfillment,
     zone,
     address: value.address,
-    contacts: { name: contacts.name, phone: contacts.phone },
+    contacts,
     comment: value.comment,
     payment: { method: payment.method, status: payment.status },
     status: value.status,
@@ -214,19 +165,28 @@ function parseOrder(value: unknown): DemoOrder | null {
   };
 }
 
-/** Accepts only the current storage version; anything else becomes empty. */
+/** Accepts only intact current-version storage; any corruption clears the list. */
 export function parseOrdersValue(value: unknown): OrdersState {
-  if (!isRecord(value) || value.version !== ORDERS_STORAGE_VERSION) {
+  if (
+    !isRecord(value) ||
+    value.version !== ORDERS_STORAGE_VERSION ||
+    !Array.isArray(value.orders)
+  ) {
     return EMPTY_ORDERS_STATE;
   }
 
-  const orders = Array.isArray(value.orders)
-    ? value.orders.flatMap<DemoOrder>((entry) => {
-        const order = parseOrder(entry);
+  const orders: DemoOrder[] = [];
+  for (const entry of value.orders) {
+    const order = parseOrder(entry);
 
-        return order === null ? [] : [order];
-      })
-    : [];
+    if (order === null) {
+      // The spec clears the whole list on corrupted data, so a single broken
+      // order does not leave a partial history or a reusable counter.
+      return EMPTY_ORDERS_STATE;
+    }
+
+    orders.push(order);
+  }
 
   const storedLastNumber =
     typeof value.lastNumber === 'number' ? value.lastNumber : null;
