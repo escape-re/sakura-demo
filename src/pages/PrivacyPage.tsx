@@ -80,6 +80,11 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
               ? `Сейчас задан ID ${config.metrikaId}: счётчик может отправлять обезличенную статистику посещений.`
               : 'Сейчас ID не задан, поэтому счётчик не загружается, запросы к Яндексу не уходят и cookie аналитики не создаются.'}
           </p>
+          <p className="mt-3 text-base leading-relaxed text-ink/80">
+            В события целей передаются только идентификаторы позиций и дополнений, количества,
+            номер демо-заказа, способ оплаты и получения и статус. Имя, телефон, адрес и
+            комментарий в аналитику не передаются.
+          </p>
         </section>
 
         <section id="photo-credits" aria-labelledby="photo-credits-heading">
