@@ -1,3 +1,4 @@
+// @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -154,6 +155,13 @@ describe('site config validation', () => {
         features: { orderMode: 'phone-only', demoAdmin: true },
       }),
       message: /демо-админка/i,
+    },
+    {
+      name: 'reviews off in phone-only mode',
+      config: patchConfig({
+        features: { orderMode: 'phone-only', reviews: false },
+      }),
+      message: /отзывы/i,
     },
     {
       name: 'a non-numeric Metrika id',

@@ -100,6 +100,11 @@ export function validateSiteConfig(config: SiteConfig): string[] {
     if (features.demoAdmin) {
       issues.push('В режиме заказа по телефону демо-админка недоступна (features.demoAdmin).');
     }
+    if (!features.reviews) {
+      issues.push(
+        'В режиме заказа по телефону отзывы должны быть включены: это часть состава пресета (features.reviews).',
+      );
+    }
   }
 
   if (config.metrikaId !== '' && !/^\d+$/.test(config.metrikaId)) {
