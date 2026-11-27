@@ -3,7 +3,7 @@ import { describe, expect, it } from 'vitest';
 import { ORDER_ADDITIONS, findOrderAddition } from '../additions';
 import { addMenuLine, type CartState } from '../cart/cart';
 import { menuItems } from '../menu';
-import { appendDemoOrder, buildOrderLines } from './order';
+import { appendDemoOrder, buildOrderLines, changeOrderStatus } from './order';
 import type { NewOrderInput, OrdersState } from './types';
 
 function menuItem(name: string): (typeof menuItems)[number] {
@@ -146,5 +146,46 @@ describe('appendDemoOrder', () => {
 
     expect(previous.orders).toEqual([]);
     expect(previous.lastNumber).toBe(1041);
+  });
+});
+
+describe('changeOrderStatus', () => {
+  it('applies an allowed transition and appends a timestamped history entry', () => {
+    const { order, state } = appendDemoOrder(EMPTY_STATE, newOrderInput());
+    const at = new Date('2026-11-27T19:20:00.000Z');
+
+    const next = changeOrderStatus(state, order.number, 'accepted', at);
+    const updated = next?.orders[0];
+
+    expect(updated?.status).toBe('accepted');
+    expect(updated?.statusHistory).toEqual([
+      { status: 'new', at: '2026-11-27T19:11:00.000Z' },
+      { status: 'accepted', at: '2026-11-27T19:20:00.000Z' },
+    ]);
+    expect(state.orders[0]?.status).toBe('new');
+  });
+
+  it('refuses a transition the lifecycle does not allow and an unknown number', () => {
+    const { state } = appendDemoOrder(EMPTY_STATE, newOrderInput());
+    const at = new Date('2026-11-27T19:20:00.000Z');
+
+    expect(changeOrderStatus(state, 'D-1042', 'cooking', at)).toBeNull();
+    expect(changeOrderStatus(state, 'D-9999', 'accepted', at)).toBeNull();
+    expect(state.orders[0]?.statusHistory).toHaveLength(1);
+  });
+
+  it('allows ready only for pickup and delivering only for delivery', () => {
+    const at = new Date('2026-11-27T19:20:00.000Z');
+    const delivery = appendDemoOrder(EMPTY_STATE, newOrderInput());
+    const pickup = appendDemoOrder(
+      EMPTY_STATE,
+      newOrderInput({ fulfillment: 'pickup', zone: null, address: null, deliveryCost: 0 }),
+    );
+
+    expect(changeOrderStatus(delivery.state, 'D-1042', 'ready', at)).toBeNull();
+    expect(changeOrderStatus(pickup.state, 'D-1042', 'delivering', at)).toBeNull();
+    expect(changeOrderStatus(pickup.state, 'D-1042', 'accepted', at)?.orders[0]?.status).toBe(
+      'accepted',
+    );
   });
 });
