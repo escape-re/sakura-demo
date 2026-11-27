@@ -7,16 +7,14 @@
  * a browser without usable `localStorage` keeps working in memory.
  */
 
+import type { StorageLike } from '../lib/storage';
 import { MAX_LINE_QUANTITY } from './cart';
 import type { CartLine, CartState } from './types';
 
+export type { StorageLike } from '../lib/storage';
+
 export const CART_STORAGE_KEY = 'sakura.cart.v1';
 export const CART_STORAGE_VERSION = 1;
-
-export interface StorageLike {
-  getItem(key: string): string | null;
-  setItem(key: string, value: string): void;
-}
 
 export interface CartCatalog {
   readonly menuItemIds: ReadonlySet<string>;
