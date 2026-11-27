@@ -1,5 +1,6 @@
 import { useEffect, useId, useRef, useState } from 'react';
 
+import type { PhoneLink } from '../../config/site';
 import type { MenuItem } from '../../menu';
 import { formatCount, formatRubles, formatWeight } from '../../lib/format';
 import { QuantityControl } from '../cart/QuantityControl';
@@ -10,6 +11,8 @@ interface MenuItemDialogProps {
   readonly onClose: () => void;
   /** Present only in cart mode; phone-only keeps the dialog without add actions. */
   readonly onAdd?: (item: MenuItem, quantity: number) => void;
+  /** First brand phone, rendered as the call action when the cart is off. */
+  readonly callPhone?: PhoneLink;
 }
 
 const FOCUSABLE_SELECTOR =
@@ -23,7 +26,7 @@ const FOCUSABLE_SELECTOR =
  * guard) and returns to the card because the dialog unmounts and restores the
  * element that was focused when it opened.
  */
-export function MenuItemDialog({ item, onClose, onAdd }: MenuItemDialogProps) {
+export function MenuItemDialog({ item, onClose, onAdd, callPhone }: MenuItemDialogProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
@@ -186,6 +189,20 @@ export function MenuItemDialog({ item, onClose, onAdd }: MenuItemDialogProps) {
               </button>
             </div>
           )}
+
+          {onAdd === undefined && callPhone !== undefined ? (
+            <div className="mt-5 border-t border-ink/10 pt-4">
+              <p className="text-sm leading-relaxed text-ink/70">
+                Заказ принимаем по телефону: позвоните, и мы соберём его для вас.
+              </p>
+              <a
+                href={`tel:${callPhone.tel}`}
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
+              >
+                Позвонить: {callPhone.label}
+              </a>
+            </div>
+          ) : null}
         </div>
       </div>
     </div>

@@ -274,4 +274,25 @@ describe('menu item dialog', () => {
     expect(screen.queryByRole('button', { name: /корзин/i })).toBeNull();
     expect(screen.queryByRole('button', { name: /добавить/i })).toBeNull();
   });
+
+  it('offers the first phone as a call action in the phone-only dialog', async () => {
+    const user = userEvent.setup();
+    const phoneOnly = presets['phone-only'];
+    const firstPhone = phoneOnly.brand.phones[0];
+
+    if (firstPhone === undefined) {
+      throw new Error('The phone-only preset must keep at least one phone.');
+    }
+
+    renderApp({ config: phoneOnly, route: '/menu/sushi' });
+
+    await user.click(screen.getByRole('button', { name: /Чука салат.*₽/ }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
+    const call = within(dialog).getByRole('link', { name: /Позвонить/ });
+
+    expect(call).toHaveAttribute('href', `tel:${firstPhone.tel}`);
+    expect(within(dialog).queryByRole('group', { name: /Количество/ })).toBeNull();
+    expect(within(dialog).queryByRole('button', { name: /Добавить/ })).toBeNull();
+  });
 });
