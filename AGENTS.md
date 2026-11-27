@@ -15,4 +15,18 @@
 - `internal/` — коммерческое предложение, контакты и research; вне git и вне публикации.
 - Репозиторий публичный: в нём только сайт и публичные документы.
 
+## Agent skills
+
+### Issue tracker
+
+Задачи и спеки — в GitHub Issues репозитория `escape-re/sakura-demo`; все операции через `gh`. See `docs/agents/issue-tracker.md`.
+
+### Triage labels
+
+Дефолтные пять ролей: `needs-triage`, `needs-info`, `ready-for-agent`, `ready-for-human`, `wontfix`. See `docs/agents/triage-labels.md`.
+
+### Domain docs
+
+Single-context: `GLOSSARY.md` и `docs/adr/` в корне. See `docs/agents/domain.md`.
+
 Общие правила (язык, формат текста, git) — в глобальном и родительском `AGENTS.md`; здесь только проектное.
