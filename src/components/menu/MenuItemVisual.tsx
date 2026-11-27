@@ -1,16 +1,20 @@
 import type { MenuCategoryId, MenuItem } from '../../menu';
+import { PhotoImage } from '../PhotoImage';
 
 interface MenuItemVisualProps {
   readonly item: MenuItem;
   readonly variant?: 'card' | 'dialog';
 }
 
+const CARD_SIZES = '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw';
+const DIALOG_SIZES = '(min-width: 512px) 480px, 100vw';
+
 /**
  * Menu image with a branded placeholder fallback.
  *
- * Real photos arrive through `MenuItem.photo` (the resolver seam in
- * `src/menu/photos.ts`); until then every item renders the gradient silhouette
- * for its category, never an empty grey box.
+ * Photos come from `MenuItem.photo` (the resolver seam in `src/menu/photos.ts`)
+ * and render lazily at a fixed 4:3 ratio. Items without a matching photo keep
+ * the gradient silhouette for their category, never an empty grey box.
  */
 export function MenuItemVisual({ item, variant = 'card' }: MenuItemVisualProps) {
   const frame = variant === 'card' ? 'aspect-[4/3] w-full' : 'aspect-[4/3] w-full rounded-xl';
@@ -18,13 +22,10 @@ export function MenuItemVisual({ item, variant = 'card' }: MenuItemVisualProps) 
   if (item.photo !== null) {
     return (
       <div className={`${frame} overflow-hidden bg-paper`}>
-        <img
-          src={item.photo.src}
-          alt={item.photo.alt}
-          width={600}
-          height={450}
-          loading={variant === 'card' ? 'lazy' : 'eager'}
-          decoding="async"
+        <PhotoImage
+          photo={item.photo}
+          sizes={variant === 'card' ? CARD_SIZES : DIALOG_SIZES}
+          loading="lazy"
           className="h-full w-full object-cover"
         />
       </div>

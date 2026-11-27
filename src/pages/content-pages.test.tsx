@@ -3,6 +3,7 @@ import { describe, expect, it } from 'vitest';
 
 import { DEMO_STRIP_TEXT } from '../app/copy';
 import { type SiteConfig, presets } from '../config/site';
+import { PHOTO_CREDIT_CHANGE_NOTE, PHOTO_CREDITS } from '../content/photo-credits';
 import { REVIEW_SOURCE, reviews } from '../reviews';
 import { renderApp } from '../test/render-app';
 
@@ -139,7 +140,7 @@ describe('privacy page', () => {
     expect(screen.getAllByText(/ID/).length).toBeGreaterThan(0);
   });
 
-  it('keeps a distinct photo credits section for ticket #9', () => {
+  it('lists all 26 photo attributions with licence and source links', () => {
     renderApp({ config: full, route: '/privacy' });
 
     const credits = document.getElementById('photo-credits');
@@ -147,6 +148,27 @@ describe('privacy page', () => {
 
     expect(credits).not.toBeNull();
     expect(credits?.contains(heading)).toBe(true);
+
+    const scope = within(credits as HTMLElement);
+    expect(scope.getAllByText(/Wikimedia Commons/).length).toBeGreaterThan(0);
+    expect(scope.getByText(PHOTO_CREDIT_CHANGE_NOTE)).toBeVisible();
+    expect(scope.getAllByText(/CC BY-SA/u).length).toBeGreaterThan(0);
+
+    for (const credit of PHOTO_CREDITS) {
+      const row = scope.getByText(credit.title).closest('li');
+      expect(row, `missing attribution row for ${credit.slug}`).not.toBeNull();
+
+      const rowScope = within(row as HTMLElement);
+      expect(rowScope.getByText(credit.author)).toBeVisible();
+      expect(rowScope.getByRole('link', { name: credit.licence })).toHaveAttribute(
+        'href',
+        credit.licenceUrl,
+      );
+      expect(rowScope.getByRole('link', { name: /Страница на Wikimedia Commons/ })).toHaveAttribute(
+        'href',
+        credit.sourceUrl,
+      );
+    }
   });
 });
 
