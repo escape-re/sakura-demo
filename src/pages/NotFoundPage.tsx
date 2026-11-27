@@ -7,12 +7,16 @@ interface NotFoundPageProps {
   readonly config: SiteConfig;
 }
 
+/**
+ * Shared 404 screen for unknown routes and disabled sections. It explains what
+ * happened and always offers a way back instead of a blank page.
+ */
 export function NotFoundPage({ config }: NotFoundPageProps) {
   return (
     <Page
       config={config}
       title="Страница не найдена"
-      lead="Такой страницы в демо нет или она отключена настройками."
+      lead="Такой страницы в демо нет или она отключена настройками. Проверьте ссылку — возможно, в ней опечатка."
     >
       <div className="flex flex-wrap gap-3">
         <Link
@@ -28,6 +32,10 @@ export function NotFoundPage({ config }: NotFoundPageProps) {
           В меню
         </Link>
       </div>
+      <p className="mt-6 max-w-xl text-sm leading-relaxed text-ink/70">
+        Если вы перешли по ссылке из закладок, обновите её: в демо адреса страниц могли измениться.
+        Меню, контакты и условия доставки доступны из шапки и подвала сайта.
+      </p>
     </Page>
   );
 }

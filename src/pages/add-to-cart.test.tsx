@@ -73,7 +73,7 @@ describe('phone-only mode', () => {
     expect(within(header).queryByRole('link', { name: /Корзина/ })).toBeNull();
     expect(within(header).getByRole('link', { name: 'Позвонить' })).toHaveAttribute(
       'href',
-      presets['phone-only'].brand.phones[0]?.tel,
+      `tel:${presets['phone-only'].brand.phones[0]?.tel}`,
     );
   });
 });

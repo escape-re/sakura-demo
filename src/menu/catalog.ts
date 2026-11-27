@@ -12,6 +12,7 @@ import { resolveMenuItemPhoto } from './photos';
 import { buildMenuItemId } from './slug';
 import type {
   MenuCategory,
+  MenuCategoryId,
   MenuItem,
   MenuSubcategory,
   RawMenuItem,
@@ -128,6 +129,11 @@ export function normalizeMenu(rawItems: readonly RawMenuItem[]): MenuItem[] {
 export const menuItems: readonly MenuItem[] = normalizeMenu(rawMenuSnapshot);
 
 export const MENU_TOTAL_COUNT = menuItems.length;
+
+/** All items of one category in snapshot order; home screens slice this list. */
+export function menuItemsByCategory(categoryId: MenuCategoryId): readonly MenuItem[] {
+  return menuItems.filter((item) => item.category === categoryId);
+}
 
 /**
  * Resolves route params to a category or subcategory view. Unknown categories,
