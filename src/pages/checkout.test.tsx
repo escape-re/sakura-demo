@@ -7,6 +7,7 @@ import { CHECKOUT_STORAGE_KEY } from '../checkout/storage';
 import { type SiteConfig, presets } from '../config/site';
 import { menuItems } from '../menu';
 import { readOrders } from '../orders/storage';
+import { readPaymentDraft } from '../payment/storage';
 import { renderApp } from '../test/render-app';
 
 const full = presets.full;
@@ -421,9 +422,24 @@ describe('online payment seam', () => {
     await submitCheckout(user);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Демо-платёж' })).toBeVisible();
+    expect(screen.getByText('ДЕМО, списаний нет')).toBeVisible();
+    const amount = screen.getByRole('region', { name: 'Сумма к оплате' });
+    expect(within(amount).getByText('550 ₽')).toBeVisible();
     expect(readOrders(window.localStorage).orders).toEqual([]);
     expect(window.sessionStorage.getItem(CHECKOUT_STORAGE_KEY)).not.toBeNull();
     expect(headerCartLink()).toHaveTextContent('2');
+
+    expect(readPaymentDraft(window.sessionStorage)).toEqual({
+      lines: [{ id: chuka.id, kind: 'menu', name: 'Чука салат', price: 250, quantity: 2 }],
+      subtotal: 500,
+      deliveryCost: 50,
+      total: 550,
+      fulfillment: 'delivery',
+      zone: { id: 'center', label: 'Центр', surcharge: 50 },
+      address: 'ул. Ленина, 1',
+      contacts: { name: 'Анна', phone: '+79064032868' },
+      comment: '',
+    });
   });
 
   it('hides the demo payment option when online payment is off', () => {

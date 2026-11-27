@@ -22,6 +22,12 @@ import { menuItems } from '../menu';
 import { buildOrderLines } from '../orders/order';
 import { useOrders } from '../orders/OrdersProvider';
 import type { OrderZoneSnapshot } from '../orders/types';
+import { createPaymentDraft } from '../payment/payment';
+import {
+  clearPaymentDraft,
+  resolvePaymentStorage,
+  writePaymentDraft,
+} from '../payment/storage';
 
 const FIELD_CLASS =
   'mt-1 w-full rounded-xl border border-ink/20 bg-paper-raised px-3 py-2 text-base text-ink outline-none focus:border-vermilion focus:ring-2 focus:ring-vermilion/30';
@@ -59,7 +65,9 @@ interface CheckoutPageProps {
  *
  * The form state lives here; every rule comes from `lib/checkout` and every
  * amount from `lib/delivery`. Cash on delivery creates a demo order and opens
- * its screen; the online option only hands the draft to `/payment` for #6.
+ * its screen; the online option snapshots the validated order into the demo
+ * payment draft and opens `/payment`, leaving the cart and the checkout draft
+ * in place until the payment succeeds.
  */
 export function CheckoutPage({ config }: CheckoutPageProps) {
   const navigate = useNavigate();
@@ -173,24 +181,38 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
       return;
     }
 
-    if (result.values.paymentMethod === 'online') {
-      // #6 owns the demo payment screen; the checkout draft is already stored.
-      navigate('/payment');
-
-      return;
-    }
-
     const selectedZoneId = result.values.zoneId;
     const zone = selectedZoneId === null ? null : (zones.find((item) => item.id === selectedZoneId) ?? null);
     const zoneSnapshot: OrderZoneSnapshot | null =
       zone === null
         ? null
         : { id: zone.id, label: zone.label, surcharge: zone.surcharge };
+    const lines = buildOrderLines(cart, menuItems, ORDER_ADDITIONS);
+    const deliveryCost = delivery.deliveryCost ?? 0;
+
+    if (result.values.paymentMethod === 'online') {
+      writePaymentDraft(
+        resolvePaymentStorage(),
+        createPaymentDraft({
+          lines,
+          subtotal: totals.subtotal,
+          deliveryCost,
+          fulfillment: result.values.fulfillment,
+          zone: zoneSnapshot,
+          address: result.values.address,
+          contacts: { name: result.values.name, phone: result.values.phone },
+          comment: result.values.comment,
+        }),
+      );
+      navigate('/payment');
+
+      return;
+    }
 
     const order = createOrder({
-      lines: buildOrderLines(cart, menuItems, ORDER_ADDITIONS),
+      lines,
       subtotal: totals.subtotal,
-      deliveryCost: delivery.deliveryCost ?? 0,
+      deliveryCost,
       total: delivery.total,
       fulfillment: result.values.fulfillment,
       zone: zoneSnapshot,
@@ -205,6 +227,9 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
     submittedRef.current = true;
     clearCart();
     clearCheckoutDraft(storage);
+    // A draft left over from an abandoned demo payment must not outlive a
+    // cash order: its deep link would otherwise offer to pay an old snapshot.
+    clearPaymentDraft(resolvePaymentStorage());
     navigate(`/order/${order.number}`);
   }
 
