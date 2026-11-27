@@ -1,0 +1,163 @@
+import {
+  createContext,
+  useCallback,
+  useContext,
+  useEffect,
+  useMemo,
+  useState,
+  type ReactNode,
+} from 'react';
+
+import { ORDER_ADDITIONS } from '../additions';
+import type { SiteConfig } from '../config/site';
+import { calculateCartTotals, type CartTotals, type MoneyLine } from '../lib/money';
+import { menuItems } from '../menu';
+import {
+  addAdditionLine,
+  addMenuLine,
+  countMenuItems,
+  removeAdditionLine,
+  removeMenuLine,
+  setAdditionLineQuantity,
+  setMenuLineQuantity,
+} from './cart';
+import {
+  readCart,
+  resolveCartStorage,
+  writeCart,
+  type CartCatalog,
+} from './storage';
+import type { CartLine, CartState } from './types';
+
+const MENU_PRICES: ReadonlyMap<string, number> = new Map(
+  menuItems.map((item) => [item.id, item.price]),
+);
+const ADDITION_PRICES: ReadonlyMap<string, number> = new Map(
+  ORDER_ADDITIONS.map((addition) => [addition.id, addition.price]),
+);
+
+const CART_CATALOG: CartCatalog = {
+  menuItemIds: new Set(MENU_PRICES.keys()),
+  additionIds: new Set(ADDITION_PRICES.keys()),
+};
+
+function toMoneyLines(
+  lines: readonly CartLine[],
+  prices: ReadonlyMap<string, number>,
+): MoneyLine[] {
+  return lines.flatMap((line) => {
+    const price = prices.get(line.id);
+
+    return price === undefined ? [] : [{ price, quantity: line.quantity }];
+  });
+}
+
+export interface CartContextValue {
+  readonly cart: CartState;
+  readonly totals: CartTotals;
+  /** Header counter: menu-item quantities only, additions excluded. */
+  readonly menuItemCount: number;
+  readonly addMenuItem: (menuItemId: string, quantity?: number) => void;
+  readonly setMenuQuantity: (menuItemId: string, quantity: number) => void;
+  readonly removeMenuItem: (menuItemId: string) => void;
+  readonly addAddition: (additionId: string, quantity?: number) => void;
+  readonly setAdditionQuantity: (additionId: string, quantity: number) => void;
+  readonly removeAddition: (additionId: string) => void;
+}
+
+const CartContext = createContext<CartContextValue | null>(null);
+
+interface CartProviderProps {
+  readonly config: SiteConfig;
+  readonly children: ReactNode;
+}
+
+/**
+ * Cart state for the whole visit.
+ *
+ * The cart is restored from the versioned `localStorage` entry once on mount and
+ * written back after every change. With unusable storage it simply lives in
+ * memory: reading and writing never throw and never show a user-facing error.
+ * Money totals come from the pure `lib/money` module and receive the config's
+ * money rules, so ticket #5 can extend them with delivery cost in one place.
+ */
+export function CartProvider({ config, children }: CartProviderProps) {
+  const [cart, setCart] = useState<CartState>(() =>
+    readCart(resolveCartStorage(), CART_CATALOG),
+  );
+
+  useEffect(() => {
+    writeCart(resolveCartStorage(), cart);
+  }, [cart]);
+
+  const addMenuItem = useCallback((menuItemId: string, quantity = 1) => {
+    setCart((current) => addMenuLine(current, menuItemId, quantity));
+  }, []);
+  const setMenuQuantity = useCallback((menuItemId: string, quantity: number) => {
+    setCart((current) => setMenuLineQuantity(current, menuItemId, quantity));
+  }, []);
+  const removeMenuItem = useCallback((menuItemId: string) => {
+    setCart((current) => removeMenuLine(current, menuItemId));
+  }, []);
+  const addAddition = useCallback((additionId: string, quantity = 1) => {
+    setCart((current) => addAdditionLine(current, additionId, quantity));
+  }, []);
+  const setAdditionQuantity = useCallback((additionId: string, quantity: number) => {
+    setCart((current) => setAdditionLineQuantity(current, additionId, quantity));
+  }, []);
+  const removeAddition = useCallback((additionId: string) => {
+    setCart((current) => removeAdditionLine(current, additionId));
+  }, []);
+
+  const { minimumOrder, freeDeliveryThreshold } = config.money;
+  const totals = useMemo(
+    () =>
+      calculateCartTotals({
+        menuLines: toMoneyLines(cart.menuLines, MENU_PRICES),
+        additionLines: toMoneyLines(cart.additionLines, ADDITION_PRICES),
+        minimumOrder,
+        freeDeliveryThreshold,
+      }),
+    [cart, minimumOrder, freeDeliveryThreshold],
+  );
+
+  const menuItemCount = useMemo(() => countMenuItems(cart), [cart]);
+
+  const value = useMemo<CartContextValue>(
+    () => ({
+      cart,
+      totals,
+      menuItemCount,
+      addMenuItem,
+      setMenuQuantity,
+      removeMenuItem,
+      addAddition,
+      setAdditionQuantity,
+      removeAddition,
+    }),
+    [
+      cart,
+      totals,
+      menuItemCount,
+      addMenuItem,
+      setMenuQuantity,
+      removeMenuItem,
+      addAddition,
+      setAdditionQuantity,
+      removeAddition,
+    ],
+  );
+
+  return <CartContext.Provider value={value}>{children}</CartContext.Provider>;
+}
+
+/** Cart state and actions; must be used inside {@link CartProvider}. */
+export function useCart(): CartContextValue {
+  const value = useContext(CartContext);
+
+  if (value === null) {
+    throw new Error('useCart must be used within CartProvider.');
+  }
+
+  return value;
+}
