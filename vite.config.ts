@@ -2,8 +2,10 @@ import tailwindcss from '@tailwindcss/vite';
 import react from '@vitejs/plugin-react';
 import { configDefaults, defineConfig } from 'vitest/config';
 
+import { BASE_PATH } from './scripts/base.mjs';
+
 export default defineConfig({
-  base: '/sakura-demo/',
+  base: BASE_PATH,
   plugins: [react(), tailwindcss()],
   test: {
     environment: 'jsdom',

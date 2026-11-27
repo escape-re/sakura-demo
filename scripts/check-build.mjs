@@ -1,8 +1,10 @@
 import { readdir, readFile, stat } from 'node:fs/promises';
 import { join, relative, resolve, sep } from 'node:path';
 
+import { BASE_PATH } from './base.mjs';
+
 const distDir = resolve(process.cwd(), 'dist');
-const basePrefix = '/sakura-demo/';
+const basePrefix = BASE_PATH;
 const failures = [];
 
 function fail(message) {
