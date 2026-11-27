@@ -13,18 +13,11 @@ import { renderApp } from '../test/render-app';
 
 const full = presets.full;
 
-/** Finds the card button by its add control, ignoring look-alike dish names. */
+/** Finds the card by its accessible name: dish, weight/count and price. */
 function menuCard(name: string): HTMLElement {
-  const addButton = screen.queryByRole('button', { name: `Добавить «${name}» в корзину` });
-  const card = addButton
-    ?.closest('div')
-    ?.querySelector<HTMLElement>('button[aria-haspopup="dialog"]');
-
-  if (card === undefined || card === null) {
-    throw new Error(`Menu card not found: ${name}`);
-  }
-
-  return card;
+  return screen.getByRole('button', {
+    name: (accessibleName) => accessibleName.startsWith(`${name}, `),
+  });
 }
 
 describe('home photos', () => {
@@ -130,8 +123,8 @@ describe('menu photos', () => {
     const card = menuCard('Спайси');
 
     expect(resolveMenuItemPhoto({ id: 'sushi-spaysi' })).toBeNull();
-    expect(card.querySelector('img')).toBeNull();
-    expect(card.querySelector('.item-visual')).not.toBeNull();
+    expect(within(card).queryByRole('img')).toBeNull();
+    expect(within(card).getByText('Спайси')).toBeVisible();
   });
 
   it('shows the photo in the item dialog', async () => {
@@ -158,7 +151,7 @@ describe('menu photos', () => {
 
     const dialog = screen.getByRole('dialog', { name: 'Спайси' });
 
-    expect(dialog.querySelector('img')).toBeNull();
-    expect(dialog.querySelector('.item-visual')).not.toBeNull();
+    expect(within(dialog).queryByRole('img')).toBeNull();
+    expect(within(dialog).getByRole('heading', { name: 'Спайси' })).toBeVisible();
   });
 });

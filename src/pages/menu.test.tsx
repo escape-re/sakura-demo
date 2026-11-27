@@ -156,8 +156,9 @@ describe('menu cards', () => {
     renderApp({ config: full, route: '/menu/sushi' });
 
     const card = screen.getByRole('button', { name: 'Спайси, 40 г, 140 ₽' });
-    expect(card.querySelector('.item-visual')).not.toBeNull();
-    expect(card.querySelector('img')).toBeNull();
+    expect(within(card).queryByRole('img')).toBeNull();
+    expect(within(card).getByText('Спайси')).toBeVisible();
+    expect(card).toHaveAccessibleName('Спайси, 40 г, 140 ₽');
   });
 });
 
