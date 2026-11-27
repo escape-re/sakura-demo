@@ -2,6 +2,7 @@
 
 @theme {
   --color-paper: #f7f3ec;
+  --color-paper-raised: #fffcf5;
   --color-ink: #1b1b1b;
   --color-vermilion: #d2451e;
   --color-hero: #131110;
@@ -70,5 +71,25 @@
 
   .skip-link:focus-visible {
     top: 0.75rem;
+  }
+
+  /* Branded menu placeholders: paper/vermilion/ink gradients, no grey boxes. */
+  .item-visual {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    background-color: var(--color-paper);
+  }
+
+  .item-visual--sushi {
+    background-image: radial-gradient(100% 100% at 18% 8%, #fdfaf4 0%, #f4e7d6 46%, #e8cdb2 100%);
+  }
+
+  .item-visual--rolls {
+    background-image: radial-gradient(120% 120% at 84% 12%, #fdf7ef 0%, #f3ddca 44%, #e4b89b 100%);
+  }
+
+  .item-visual--sets {
+    background-image: linear-gradient(145deg, #2a2320 0%, #4a2a1e 56%, #7c3621 100%);
   }
 }
