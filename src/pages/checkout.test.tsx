@@ -1,6 +1,6 @@
 import { screen, within } from '@testing-library/react';
 import userEvent, { type UserEvent } from '@testing-library/user-event';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { CART_STORAGE_KEY, serializeCart } from '../cart/storage';
 import { CHECKOUT_STORAGE_KEY } from '../checkout/storage';
@@ -449,6 +449,44 @@ describe('checkout privacy link', () => {
     expect(link).toHaveAttribute('href', '/privacy');
     expect(link).toHaveAttribute('target', '_blank');
     expect(link).toHaveAttribute('rel', 'noreferrer');
+  });
+});
+
+describe('unavailable checkout storage', () => {
+  it('still creates and shows a demo order in memory', async () => {
+    vi.spyOn(Storage.prototype, 'getItem').mockImplementation(() => {
+      throw new Error('Storage is blocked');
+    });
+    vi.spyOn(Storage.prototype, 'setItem').mockImplementation(() => {
+      throw new Error('Storage is blocked');
+    });
+
+    const user = userEvent.setup();
+    renderApp({ config: full, route: '/menu/sushi' });
+
+    await user.click(screen.getByRole('button', { name: 'Добавить «Чука салат» в корзину' }));
+    await user.click(within(screen.getByRole('banner')).getByRole('link', { name: /Корзина/ }));
+    await user.click(screen.getByRole('link', { name: 'Перейти к оформлению' }));
+    await user.type(screen.getByLabelText('Имя'), 'Анна');
+    await user.type(screen.getByLabelText('Телефон'), '+7 906 403-28-68');
+    await user.click(screen.getByRole('radio', { name: 'Самовывоз' }));
+    await user.click(screen.getByRole('checkbox', { name: /политик/i }));
+    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Демо-заказ D-1042' })).toBeVisible();
+    expect(screen.getByText('Чука салат')).toBeVisible();
+  });
+});
+
+describe('checkout entry point', () => {
+  it('opens the checkout from the cart', async () => {
+    const user = userEvent.setup();
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/cart' });
+
+    await user.click(screen.getByRole('link', { name: 'Перейти к оформлению' }));
+
+    expect(await screen.findByRole('heading', { level: 1, name: 'Оформление' })).toBeVisible();
   });
 });
 
