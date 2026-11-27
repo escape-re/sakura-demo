@@ -4,9 +4,16 @@ import { usePageTitle } from '../app/use-page-title';
 import { BrandMark } from '../components/BrandMark';
 import { ContactFacts } from '../components/ContactFacts';
 import { DeliveryTerms } from '../components/DeliveryTerms';
+import { PhotoImage } from '../components/PhotoImage';
 import type { SiteConfig } from '../config/site';
 import { formatCount, formatPositionCount, formatRubles, formatWeight } from '../lib/format';
-import { MENU_CATEGORIES, MENU_TOTAL_COUNT, menuItemsByCategory } from '../menu';
+import {
+  CATEGORY_PHOTOS,
+  HERO_PHOTO,
+  MENU_CATEGORIES,
+  MENU_TOTAL_COUNT,
+  menuItemsByCategory,
+} from '../menu';
 import {
   formatReviewAverage,
   formatReviewsTotal,
@@ -42,13 +49,28 @@ export function HomePage({ config }: HomePageProps) {
   const categories = MENU_CATEGORIES.map((category) => ({
     category,
     count: menuItemsByCategory(category.id).length,
+    photo: CATEGORY_PHOTOS[category.id],
   }));
   const setPreview = menuItemsByCategory('sets').slice(0, SETS_PREVIEW_COUNT);
 
   return (
     <>
-      <section aria-labelledby="home-hero-heading" className="bg-hero text-paper">
-        <div className="mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 py-16 sm:py-24">
+      <section
+        aria-labelledby="home-hero-heading"
+        className="relative isolate overflow-hidden bg-hero text-paper"
+      >
+        <PhotoImage
+          photo={HERO_PHOTO}
+          sizes="100vw"
+          loading="eager"
+          fetchPriority="high"
+          className="absolute inset-0 -z-10 h-full w-full object-cover"
+        />
+        <div
+          aria-hidden="true"
+          className="absolute inset-0 -z-10 bg-[linear-gradient(90deg,#131110_0%,rgba(19,17,16,0.92)_55%,rgba(19,17,16,0.74)_100%)]"
+        />
+        <div className="relative mx-auto flex w-full max-w-6xl flex-col items-start gap-5 px-4 py-16 sm:py-24">
           <p className="inline-flex items-center gap-3 font-display text-lg font-semibold tracking-[0.3em] text-paper/90 uppercase">
             <BrandMark className="h-8 w-8 shrink-0 text-vermilion" />
             {config.brand.name}
@@ -99,14 +121,25 @@ export function HomePage({ config }: HomePageProps) {
         </p>
         <nav aria-label="Категории меню" className="mt-6">
           <ul className="grid gap-3 sm:grid-cols-3">
-            {categories.map(({ category, count }) => (
+            {categories.map(({ category, count, photo }) => (
               <li key={category.id} className="min-w-0">
                 <Link
                   to={`/menu/${category.id}`}
-                  className="flex h-full min-h-11 flex-col rounded-2xl border border-ink/10 bg-paper-raised p-5 transition-colors hover:border-vermilion/50"
+                  className="group flex h-full min-h-11 min-w-0 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper-raised transition-colors hover:border-vermilion/50"
                 >
-                  <span className="font-display text-xl font-semibold text-ink">{category.label}</span>
-                  <span className="mt-1 text-sm text-ink/70">{formatPositionCount(count)}</span>
+                  <span className="block aspect-[4/3] w-full overflow-hidden bg-paper">
+                    <PhotoImage
+                      photo={photo}
+                      sizes="(min-width: 640px) 33vw, 100vw"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </span>
+                  <span className="flex flex-1 flex-col p-4">
+                    <span className="font-display text-xl font-semibold text-ink">
+                      {category.label}
+                    </span>
+                    <span className="mt-1 text-sm text-ink/70">{formatPositionCount(count)}</span>
+                  </span>
                 </Link>
               </li>
             ))}

@@ -5,10 +5,12 @@ import { usePageTitle } from '../app/use-page-title';
 import { useCart } from '../cart/CartProvider';
 import { MenuCard } from '../components/menu/MenuCard';
 import { MenuItemDialog } from '../components/menu/MenuItemDialog';
+import { PhotoImage } from '../components/PhotoImage';
 import type { SiteConfig } from '../config/site';
 import { formatPositionCount } from '../lib/format';
 import {
   MENU_CATEGORIES,
+  SUBCATEGORY_PHOTOS,
   resolveMenuRoute,
   type MenuItem,
   type ResolvedMenuRoute,
@@ -122,6 +124,32 @@ function MenuView({ config, resolved }: MenuViewProps) {
                 </li>
               );
             })}
+          </ul>
+        </nav>
+      ) : null}
+
+      {resolved.category.id === 'rolls' && resolved.subcategory === null ? (
+        <nav aria-label="Плитки подкатегорий роллов" className="mt-6">
+          <ul className="grid grid-cols-2 gap-3 sm:grid-cols-4">
+            {resolved.category.subcategories.map((subcategory) => (
+              <li key={subcategory.id} className="min-w-0">
+                <Link
+                  to={`/menu/rolls/${subcategory.id}`}
+                  className="group flex h-full min-w-0 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper-raised transition-colors hover:border-vermilion/50"
+                >
+                  <span className="block aspect-[4/3] w-full overflow-hidden bg-paper">
+                    <PhotoImage
+                      photo={SUBCATEGORY_PHOTOS[subcategory.id]}
+                      sizes="(min-width: 640px) 25vw, 50vw"
+                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
+                    />
+                  </span>
+                  <span className="p-3 text-sm font-medium leading-snug text-ink">
+                    {subcategory.label}
+                  </span>
+                </Link>
+              </li>
+            ))}
           </ul>
         </nav>
       ) : null}
