@@ -38,7 +38,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
         <div className="ml-auto flex items-center gap-2" data-slot="header-actions">
           {primaryPhone ? (
             <a
-              href={primaryPhone.tel}
+              href={`tel:${primaryPhone.tel}`}
               className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-4 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
             >
               Позвонить

@@ -60,7 +60,10 @@ describe('app shell', () => {
     expect(within(header).getByRole('link', { name: 'Отзывы' })).toHaveAttribute('href', '/reviews');
     expect(within(header).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/about');
     expect(within(header).getByRole('link', { name: 'Контакты' })).toHaveAttribute('href', '/contacts');
-    expect(within(header).getByRole('link', { name: 'Позвонить' })).toHaveAttribute('href', firstPhone.tel);
+    expect(within(header).getByRole('link', { name: 'Позвонить' })).toHaveAttribute(
+      'href',
+      `tel:${firstPhone.tel}`,
+    );
     expect(within(header).queryByRole('link', { name: /корзин/i })).toBeNull();
     expect(within(header).queryByRole('link', { name: /демо-админ/i })).toBeNull();
   });
@@ -76,7 +79,10 @@ describe('app shell', () => {
     expect(within(footer).getByText(/27\.11\.2026/)).toBeVisible();
 
     for (const phone of brand.phones) {
-      expect(within(footer).getByRole('link', { name: phone.label })).toHaveAttribute('href', phone.tel);
+      expect(within(footer).getByRole('link', { name: phone.label })).toHaveAttribute(
+        'href',
+        `tel:${phone.tel}`,
+      );
     }
   });
 

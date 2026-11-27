@@ -9,6 +9,13 @@ interface SiteFooterProps {
   readonly config: SiteConfig;
 }
 
+const LINK_CLASS_NAME = 'inline-flex min-h-11 items-center text-ink/80 hover:underline';
+
+/**
+ * Site footer: brand, phones, address, hours, navigation that respects feature
+ * flags, privacy and photo-credits links, menu snapshot date and a repeated
+ * demo notice. The demo admin link appears only while its flag is on.
+ */
 export function SiteFooter({ config }: SiteFooterProps) {
   const navItems = buildNavItems(config);
 
@@ -16,7 +23,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
     <footer className="border-t border-ink/10 bg-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-4">
         <div>
-          <Link to="/" className="inline-flex items-center gap-2 text-ink">
+          <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-ink">
             <BrandMark className="h-7 w-7 text-vermilion" />
             <span className="font-display text-xl font-semibold tracking-wide">{config.brand.name}</span>
           </Link>
@@ -29,20 +36,19 @@ export function SiteFooter({ config }: SiteFooterProps) {
           <ul className="mt-2 text-sm">
             {navItems.map((item) => (
               <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
-                >
+                <Link to={item.to} className={LINK_CLASS_NAME}>
                   {item.label}
                 </Link>
               </li>
             ))}
             <li>
-              <Link
-                to="/privacy"
-                className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
-              >
-                Политика и атрибуции
+              <Link to="/privacy" className={LINK_CLASS_NAME}>
+                Политика конфиденциальности
+              </Link>
+            </li>
+            <li>
+              <Link to="/privacy#photo-credits" className={LINK_CLASS_NAME}>
+                Атрибуции фотографий
               </Link>
             </li>
           </ul>
@@ -56,7 +62,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
             <ul className="space-y-1">
               {config.brand.phones.map((phone) => (
                 <li key={phone.tel}>
-                  <a href={phone.tel} className="inline-flex min-h-11 items-center hover:underline">
+                  <a href={`tel:${phone.tel}`} className={LINK_CLASS_NAME}>
                     {phone.label}
                   </a>
                 </li>
@@ -73,17 +79,14 @@ export function SiteFooter({ config }: SiteFooterProps) {
                 href={config.brand.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
+                className={LINK_CLASS_NAME}
               >
                 Адрес на карте
               </a>
             </li>
             {config.features.demoAdmin ? (
               <li>
-                <Link
-                  to="/admin"
-                  className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
-                >
+                <Link to="/admin" className={LINK_CLASS_NAME}>
                   Демо-админка
                 </Link>
               </li>
