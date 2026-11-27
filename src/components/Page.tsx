@@ -12,7 +12,7 @@ interface PageProps {
 
 /**
  * Standard page frame: one focusable `h1`, a lead paragraph and content.
- * Placeholder pages use it so later tickets can replace a page in one file.
+ * Every page uses it so the heading, title and focus target stay consistent.
  */
 export function Page({ config, title, lead, children }: PageProps) {
   usePageTitle(config, title);

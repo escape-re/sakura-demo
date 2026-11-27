@@ -21,9 +21,9 @@ interface CartPageProps {
  * Cart page: menu lines with quantities, the six order additions, subtotal and
  * progress toward the minimum order and free delivery.
  *
- * Delivery-zone cost and checkout stay out of this ticket; the summary already
- * receives money rules from the config and the progress text keeps the
- * «для доставки» qualifier.
+ * The summary receives the money rules from the config; the exact delivery
+ * cost appears at checkout once fulfillment and the zone are known, so the
+ * progress texts keep the «для доставки» qualifier.
  */
 export function CartPage({ config }: CartPageProps) {
   const {

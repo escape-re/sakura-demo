@@ -9,7 +9,7 @@
 /** How the visitor receives the order. Delivery is the default. */
 export type FulfillmentMethod = 'delivery' | 'pickup';
 
-/** Cash on delivery is the only implemented path; online is the #6 seam. */
+/** Cash on delivery or the demo online payment handled by the payment screen. */
 export type PaymentMethod = 'cash' | 'online';
 
 export interface CheckoutFormValues {

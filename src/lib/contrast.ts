@@ -1,9 +1,9 @@
 /**
  * WCAG 2.1 relative-luminance and contrast-ratio helpers.
  *
- * The accessibility ticket documents the site's token pairs as ratios, so the
- * numbers are computed from the same colours the build uses instead of being
- * copied into prose. Colours are handled as 8-bit sRGB triples; alpha is
+ * The contrast test documents the site's token pairs as ratios, so the numbers
+ * are computed from the same colours the build uses instead of being copied
+ * into prose. Colours are handled as 8-bit sRGB triples; alpha is
  * composited first because the UI uses `text-ink/70`-style opacity utilities.
  */
 
