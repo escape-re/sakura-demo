@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 
+import { trackEvent } from '../analytics';
 import { Page } from '../components/Page';
 import type { SiteConfig } from '../config/site';
 import { formatDateTime } from '../lib/datetime';
@@ -383,6 +384,24 @@ export function AdminPage({ config }: AdminPageProps) {
   const visibleOrders =
     filter === null ? sortedOrders : sortedOrders.filter((order) => order.status === filter);
 
+  function handleStatusChange(number: string, status: OrderStatus): void {
+    const order = orders.find((candidate) => candidate.number === number);
+
+    if (
+      order === undefined ||
+      !getAllowedTransitions(order.status, order.fulfillment).includes(status)
+    ) {
+      return;
+    }
+
+    changeStatus(number, status);
+    trackEvent('admin_status_change', {
+      orderNumber: number,
+      from: order.status,
+      to: status,
+    });
+  }
+
   return (
     <Page
       config={config}
@@ -429,7 +448,7 @@ export function AdminPage({ config }: AdminPageProps) {
                       key={order.number}
                       config={config}
                       order={order}
-                      onChangeStatus={changeStatus}
+                      onChangeStatus={handleStatusChange}
                     />
                   ))}
                 </ul>

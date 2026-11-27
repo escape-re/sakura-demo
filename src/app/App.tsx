@@ -1,5 +1,6 @@
 import { BrowserRouter } from 'react-router-dom';
 
+import { useAnalytics } from '../analytics/use-analytics';
 import { CartProvider } from '../cart/CartProvider';
 import type { SiteConfig } from '../config/site';
 import { OrdersProvider } from '../orders/OrdersProvider';
@@ -15,6 +16,8 @@ interface AppProps {
 
 /** Router-free root: the test helper mounts it inside a memory router. */
 export function AppContent({ config }: AppProps) {
+  useAnalytics(config);
+
   return (
     <CartProvider config={config}>
       <OrdersProvider>
