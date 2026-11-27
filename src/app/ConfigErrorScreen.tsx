@@ -32,7 +32,7 @@ export function ConfigErrorScreen({ issues }: ConfigErrorScreenProps) {
         <button
           type="button"
           onClick={() => window.location.reload()}
-          className="mt-6 inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-paper transition-colors hover:bg-ink"
+          className="mt-6 inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
         >
           Перезагрузить страницу
         </button>

@@ -26,7 +26,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-vermilion"
+                  className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -39,7 +39,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
           {primaryPhone ? (
             <a
               href={primaryPhone.tel}
-              className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-4 text-sm font-medium text-paper transition-colors hover:bg-ink"
+              className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-4 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
             >
               Позвонить
             </a>

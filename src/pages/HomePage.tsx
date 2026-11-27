@@ -28,7 +28,7 @@ export function HomePage({ config }: HomePageProps) {
         <div className="flex flex-wrap gap-3">
           <Link
             to="/menu"
-            className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-paper transition-colors hover:bg-paper hover:text-ink"
+            className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-paper hover:text-ink"
           >
             Перейти в меню
           </Link>

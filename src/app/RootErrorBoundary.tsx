@@ -38,7 +38,7 @@ export class RootErrorBoundary extends Component<RootErrorBoundaryProps, RootErr
         <button
           type="button"
           onClick={this.handleReload}
-          className="mt-6 inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-paper transition-colors hover:bg-ink"
+          className="mt-6 inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
         >
           Перезагрузить страницу
         </button>

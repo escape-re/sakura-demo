@@ -31,7 +31,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
               <li key={item.to}>
                 <Link
                   to={item.to}
-                  className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-vermilion"
+                  className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
                 >
                   {item.label}
                 </Link>
@@ -40,7 +40,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
             <li>
               <Link
                 to="/privacy"
-                className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-vermilion"
+                className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
               >
                 Политика и атрибуции
               </Link>
@@ -56,7 +56,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
             <ul className="space-y-1">
               {config.brand.phones.map((phone) => (
                 <li key={phone.tel}>
-                  <a href={phone.tel} className="inline-flex min-h-11 items-center hover:text-vermilion">
+                  <a href={phone.tel} className="inline-flex min-h-11 items-center hover:underline">
                     {phone.label}
                   </a>
                 </li>
@@ -73,7 +73,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
                 href={config.brand.mapUrl}
                 target="_blank"
                 rel="noreferrer"
-                className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-vermilion"
+                className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
               >
                 Адрес на карте
               </a>
@@ -82,7 +82,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
               <li>
                 <Link
                   to="/admin"
-                  className="inline-flex min-h-11 items-center text-ink/80 transition-colors hover:text-vermilion"
+                  className="inline-flex min-h-11 items-center text-ink/80 hover:underline"
                 >
                   Демо-админка
                 </Link>

@@ -17,7 +17,7 @@ export function NotFoundPage({ config }: NotFoundPageProps) {
       <div className="flex flex-wrap gap-3">
         <Link
           to="/"
-          className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-paper transition-colors hover:bg-ink"
+          className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
         >
           На главную
         </Link>
