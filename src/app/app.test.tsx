@@ -61,7 +61,7 @@ describe('app shell', () => {
     expect(within(header).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/about');
     expect(within(header).getByRole('link', { name: 'Контакты' })).toHaveAttribute('href', '/contacts');
     expect(within(header).getByRole('link', { name: 'Позвонить' })).toHaveAttribute('href', firstPhone.tel);
-    expect(within(header).queryByRole('link', { name: /корзин/i })).toBeNull();
+    expect(within(header).getByRole('link', { name: /Корзина/ })).toHaveAttribute('href', '/cart');
     expect(within(header).queryByRole('link', { name: /демо-админ/i })).toBeNull();
   });
 

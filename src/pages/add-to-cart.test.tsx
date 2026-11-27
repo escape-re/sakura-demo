@@ -1,0 +1,79 @@
+import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it } from 'vitest';
+
+import { presets } from '../config/site';
+import { renderApp } from '../test/render-app';
+
+const full = presets.full;
+
+function headerCartLink(): HTMLElement {
+  return within(screen.getByRole('banner')).getByRole('link', { name: /Корзина/ });
+}
+
+function cardAddButton(name: string): HTMLElement {
+  return screen.getByRole('button', { name: `Добавить «${name}» в корзину` });
+}
+
+describe('adding to cart from the menu', () => {
+  it('adds an item from a card and increments the header counter on repeat', async () => {
+    const user = userEvent.setup();
+    renderApp({ config: full, route: '/menu/sushi' });
+
+    await user.click(cardAddButton('Чука салат'));
+
+    expect(headerCartLink()).toHaveAttribute('href', '/cart');
+    expect(headerCartLink()).toHaveTextContent('1');
+    expect(screen.getByText('В корзине 1 позиция')).toBeInTheDocument();
+
+    await user.click(cardAddButton('Чука салат'));
+
+    expect(headerCartLink()).toHaveTextContent('2');
+    expect(screen.getByText('В корзине 2 позиции')).toBeInTheDocument();
+  });
+
+  it('adds the chosen quantity from the item dialog', async () => {
+    const user = userEvent.setup();
+    renderApp({ config: full, route: '/menu/sushi' });
+
+    await user.click(screen.getByRole('button', { name: /^Чука салат/ }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
+    const increase = within(dialog).getByRole('button', { name: 'Увеличить количество' });
+
+    await user.click(increase);
+
+    expect(within(dialog).getByText('Итого: 500 ₽')).toBeVisible();
+
+    await user.click(within(dialog).getByRole('button', { name: 'Добавить в корзину' }));
+
+    expect(screen.queryByRole('dialog')).toBeNull();
+    expect(headerCartLink()).toHaveTextContent('2');
+  });
+
+  it('does not let the dialog quantity drop below one', async () => {
+    const user = userEvent.setup();
+    renderApp({ config: full, route: '/menu/sushi' });
+
+    await user.click(screen.getByRole('button', { name: /^Чука салат/ }));
+
+    const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
+    expect(within(dialog).getByRole('button', { name: 'Уменьшить количество' })).toBeDisabled();
+    expect(within(dialog).getByText('250 ₽')).toBeVisible();
+  });
+});
+
+describe('phone-only mode', () => {
+  it('hides add controls and the cart counter but keeps the call action', () => {
+    renderApp({ config: presets['phone-only'], route: '/menu/sushi' });
+
+    expect(screen.queryByRole('button', { name: /^Добавить/u })).toBeNull();
+
+    const header = screen.getByRole('banner');
+    expect(within(header).queryByRole('link', { name: /Корзина/ })).toBeNull();
+    expect(within(header).getByRole('link', { name: 'Позвонить' })).toHaveAttribute(
+      'href',
+      presets['phone-only'].brand.phones[0]?.tel,
+    );
+  });
+});

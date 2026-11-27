@@ -1,12 +1,15 @@
-import { useEffect, useId, useRef } from 'react';
+import { useEffect, useId, useRef, useState } from 'react';
 
 import type { MenuItem } from '../../menu';
 import { formatCount, formatRubles, formatWeight } from '../../lib/format';
+import { QuantityControl } from '../cart/QuantityControl';
 import { MenuItemVisual } from './MenuItemVisual';
 
 interface MenuItemDialogProps {
   readonly item: MenuItem;
   readonly onClose: () => void;
+  /** Present only in cart mode; phone-only keeps the dialog without add actions. */
+  readonly onAdd?: (item: MenuItem, quantity: number) => void;
 }
 
 const FOCUSABLE_SELECTOR =
@@ -20,10 +23,11 @@ const FOCUSABLE_SELECTOR =
  * guard) and returns to the card because the dialog unmounts and restores the
  * element that was focused when it opened.
  */
-export function MenuItemDialog({ item, onClose }: MenuItemDialogProps) {
+export function MenuItemDialog({ item, onClose, onAdd }: MenuItemDialogProps) {
   const titleId = useId();
   const panelRef = useRef<HTMLDivElement>(null);
   const closeButtonRef = useRef<HTMLButtonElement>(null);
+  const [quantity, setQuantity] = useState(1);
 
   useEffect(() => {
     const previouslyFocused =
@@ -163,6 +167,25 @@ export function MenuItemDialog({ item, onClose }: MenuItemDialogProps) {
               <dd className="font-semibold text-ink">{formatRubles(item.price)}</dd>
             </div>
           </dl>
+
+          {onAdd === undefined ? null : (
+            <div className="mt-5 border-t border-ink/10 pt-4">
+              <div className="flex flex-wrap items-center justify-between gap-3">
+                <QuantityControl quantity={quantity} onChange={setQuantity} />
+                <p className="text-sm text-ink/70">{`Итого: ${formatRubles(item.price * quantity)}`}</p>
+              </div>
+              <button
+                type="button"
+                onClick={() => {
+                  onAdd(item, quantity);
+                  onClose();
+                }}
+                className="mt-3 inline-flex min-h-11 w-full items-center justify-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
+              >
+                Добавить в корзину
+              </button>
+            </div>
+          )}
         </div>
       </div>
     </div>
