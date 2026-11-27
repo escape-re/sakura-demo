@@ -1,6 +1,7 @@
 import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
+import { PAYMENT_DECLINE_MESSAGE, PAYMENT_DEMO_BANNER } from '../app/copy';
 import { useCart } from '../cart/CartProvider';
 import { clearCheckoutDraft, resolveCheckoutStorage } from '../checkout/storage';
 import { Page } from '../components/Page';
@@ -85,7 +86,7 @@ export function PaymentPage({ config }: PaymentPageProps) {
             role="note"
             className="rounded-2xl border border-vermilion/40 bg-vermilion/10 px-4 py-3 font-display text-lg font-semibold text-ink"
           >
-            ДЕМО, списаний нет
+            {PAYMENT_DEMO_BANNER}
           </p>
 
           <p className="max-w-2xl text-sm leading-relaxed text-ink/80">
@@ -150,7 +151,7 @@ export function PaymentPage({ config }: PaymentPageProps) {
               role="alert"
               className="rounded-2xl border border-vermilion/40 bg-vermilion/10 px-4 py-3 text-sm font-medium leading-relaxed text-ink"
             >
-              Банк отклонил демо-платёж. Деньги не списаны
+              {PAYMENT_DECLINE_MESSAGE}
             </p>
           ) : null}
 
