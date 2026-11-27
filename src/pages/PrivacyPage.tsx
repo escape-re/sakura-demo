@@ -13,8 +13,7 @@ interface PrivacyPageProps {
 /**
  * Privacy policy for the static demo. It states what actually happens: browser
  * storage only, no server and no order transmission, no card fields, Metrika
- * only behind a configured counter id, and a photo-credits section that ticket
- * #9 fills with real attributions.
+ * only behind a configured counter id, and the real photo attributions.
  */
 export function PrivacyPage({ config }: PrivacyPageProps) {
   const hasMetrikaId = config.metrikaId !== '';
@@ -34,9 +33,10 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
             Какие данные остаются в браузере
           </h2>
           <p className="mt-3 text-base leading-relaxed text-ink/80">
-            Корзина, черновик оформления и демо-заказы сохраняются в localStorage вашего браузера,
-            чтобы демонстрация переживала перезагрузку страницы. Эти данные не покидают устройство и
-            удаляются вместе с данными сайта в настройках браузера.
+            Корзина и демо-заказы сохраняются в localStorage вашего браузера, а черновики
+            оформления и демо-платежа — в sessionStorage: так демонстрация переживает перезагрузку
+            страницы и возврат с экрана оплаты. Эти данные не покидают устройство и удаляются вместе
+            с данными сайта в настройках браузера.
           </p>
         </section>
 

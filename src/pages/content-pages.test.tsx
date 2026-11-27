@@ -140,7 +140,20 @@ describe('privacy page', () => {
     expect(screen.getAllByText(/ID/).length).toBeGreaterThan(0);
   });
 
-  it('lists all 26 photo attributions with licence and source links', () => {
+  it('names localStorage for the cart and orders and sessionStorage for the drafts', () => {
+    renderApp({ config: full, route: '/privacy' });
+
+    const main = screen.getByRole('main');
+    const local = within(main).getByText(/localStorage/);
+    const session = within(main).getByText(/sessionStorage/);
+
+    expect(local).toHaveTextContent(/корзин/i);
+    expect(local).toHaveTextContent(/демо-заказ/i);
+    expect(session).toHaveTextContent(/черновик/i);
+    expect(session).toHaveTextContent(/демо-платеж/i);
+  });
+
+  it('lists all 21 photo attributions with licence and source links', () => {
     renderApp({ config: full, route: '/privacy' });
 
     const credits = document.getElementById('photo-credits');
