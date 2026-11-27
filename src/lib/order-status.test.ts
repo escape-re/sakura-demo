@@ -1,6 +1,7 @@
 import { describe, expect, it } from 'vitest';
 
 import {
+  FULFILLMENT_LABELS,
   ORDER_STATUSES,
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -20,6 +21,10 @@ describe('order status labels', () => {
       'Завершён',
       'Отменён',
     ]);
+  });
+
+  it('labels both fulfillment methods', () => {
+    expect(FULFILLMENT_LABELS).toEqual({ delivery: 'Доставка', pickup: 'Самовывоз' });
   });
 
   it('labels cash payment as pending and online as paid-ready', () => {

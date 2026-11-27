@@ -1,7 +1,8 @@
 /**
  * Demo order statuses, payment labels and allowed transitions.
  *
- * Pure and shared by the order screen and the future demo admin (ticket #7).
+ * Pure and shared by the order screen and the demo admin: both read the same
+ * transition table, so the demo never offers a status the lifecycle forbids.
  * `ready` belongs to pickup and `delivering` to delivery, so transitions depend
  * on the fulfillment method.
  */
@@ -31,6 +32,11 @@ export const ORDER_STATUS_LABELS: Record<OrderStatus, string> = {
 };
 
 export type PaymentStatus = 'pending' | 'paid';
+
+export const FULFILLMENT_LABELS: Record<FulfillmentMethod, string> = {
+  delivery: 'Доставка',
+  pickup: 'Самовывоз',
+};
 
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
   cash: 'Оплата при получении',
