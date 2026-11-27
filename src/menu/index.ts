@@ -4,6 +4,7 @@ export {
   MENU_CATEGORIES,
   MENU_TOTAL_COUNT,
   menuItems,
+  menuItemsByCategory,
   normalizeMenu,
   rawMenuSnapshot,
   resolveMenuRoute,
