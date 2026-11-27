@@ -8,7 +8,8 @@ import {
   type ReactNode,
 } from 'react';
 
-import { appendDemoOrder } from './order';
+import type { OrderStatus } from '../lib/order-status';
+import { appendDemoOrder, changeOrderStatus } from './order';
 import { readOrders, resolveOrdersStorage, writeOrders } from './storage';
 import type { DemoOrder, NewOrderInput, OrdersState } from './types';
 
@@ -16,6 +17,8 @@ export interface OrdersContextValue {
   readonly orders: readonly DemoOrder[];
   /** Numbers and persists the next demo order, returning it for navigation. */
   readonly createOrder: (input: NewOrderInput) => DemoOrder;
+  /** Applies an allowed lifecycle transition and persists it immediately. */
+  readonly changeStatus: (number: string, status: OrderStatus) => void;
 }
 
 const OrdersContext = createContext<OrdersContextValue | null>(null);
@@ -46,9 +49,13 @@ export function OrdersProvider({ children }: OrdersProviderProps) {
     [state],
   );
 
+  const changeStatus = useCallback((number: string, status: OrderStatus): void => {
+    setState((current) => changeOrderStatus(current, number, status, new Date()) ?? current);
+  }, []);
+
   const value = useMemo<OrdersContextValue>(
-    () => ({ orders: state.orders, createOrder }),
-    [state.orders, createOrder],
+    () => ({ orders: state.orders, createOrder, changeStatus }),
+    [state.orders, createOrder, changeStatus],
   );
 
   return <OrdersContext.Provider value={value}>{children}</OrdersContext.Provider>;

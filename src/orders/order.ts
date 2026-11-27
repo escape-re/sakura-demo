@@ -1,11 +1,13 @@
 /**
- * Pure demo order creation: turns the cart into an immutable line snapshot and
- * assigns the next sequential number. Storage is a separate module.
+ * Pure demo order creation and lifecycle changes: turns the cart into an
+ * immutable line snapshot, assigns the next sequential number and applies
+ * status transitions. Storage is a separate module.
  */
 
 import type { OrderAddition } from '../additions';
 import type { CartState } from '../cart/cart';
 import { formatOrderNumber, nextOrderSequence } from '../lib/order-number';
+import { canTransition, type OrderStatus } from '../lib/order-status';
 import type { MenuItem } from '../menu/types';
 import type { DemoOrder, NewOrderInput, OrderLineSnapshot, OrdersState } from './types';
 
@@ -86,5 +88,35 @@ export function appendDemoOrder(
   return {
     order,
     state: { orders: [...state.orders, order], lastNumber: sequence },
+  };
+}
+
+/**
+ * Applies a lifecycle transition to one demo order and appends the history
+ * entry with the supplied time. Returns `null` when the order is unknown or
+ * the transition is not allowed for its fulfillment method, so callers never
+ * need to duplicate the transition table.
+ */
+export function changeOrderStatus(
+  state: OrdersState,
+  number: string,
+  next: OrderStatus,
+  at: Date,
+): OrdersState | null {
+  const order = state.orders.find((candidate) => candidate.number === number);
+
+  if (order === undefined || !canTransition(order.status, next, order.fulfillment)) {
+    return null;
+  }
+
+  const updated: DemoOrder = {
+    ...order,
+    status: next,
+    statusHistory: [...order.statusHistory, { status: next, at: at.toISOString() }],
+  };
+
+  return {
+    ...state,
+    orders: state.orders.map((candidate) => (candidate.number === number ? updated : candidate)),
   };
 }
