@@ -10,6 +10,7 @@
 
 import type { OrderMode } from '../config/site';
 import type { FulfillmentMethod } from '../lib/checkout';
+import { orderLineRows, type OrderLineRow } from '../orders/order';
 import type { OrderContacts, OrderLineSnapshot, OrderZoneSnapshot } from '../orders/types';
 
 /** Payment draft handed from checkout to the demo payment screen. */
@@ -26,18 +27,6 @@ export interface PaymentDraft {
   readonly comment: string;
 }
 
-/** Everything checkout knows before the total is derived. */
-export interface PaymentDraftInput {
-  readonly lines: readonly OrderLineSnapshot[];
-  readonly subtotal: number;
-  readonly deliveryCost: number;
-  readonly fulfillment: FulfillmentMethod;
-  readonly zone: OrderZoneSnapshot | null;
-  readonly address: string | null;
-  readonly contacts: OrderContacts;
-  readonly comment: string;
-}
-
 /** Where a visitor may go from the `/payment` route. */
 export type PaymentAccess = 'payment' | 'checkout' | 'home';
 
@@ -47,16 +36,11 @@ export interface PaymentAccessInput {
   readonly hasDraft: boolean;
 }
 
-/** A priced composition row: the order line plus its amount. */
-export interface PaymentCompositionLine extends OrderLineSnapshot {
-  readonly amount: number;
-}
-
 /**
  * Builds the payment draft from a validated checkout and derives the total.
  * Lines and snapshots are copied so later cart edits cannot rewrite the draft.
  */
-export function createPaymentDraft(input: PaymentDraftInput): PaymentDraft {
+export function createPaymentDraft(input: Omit<PaymentDraft, 'total'>): PaymentDraft {
   return {
     lines: input.lines.map((line) => ({ ...line })),
     subtotal: input.subtotal,
@@ -71,11 +55,8 @@ export function createPaymentDraft(input: PaymentDraftInput): PaymentDraft {
 }
 
 /** Composition rows with `price × quantity` amounts for the payment screen. */
-export function paymentComposition(draft: PaymentDraft): PaymentCompositionLine[] {
-  return draft.lines.map((line) => ({
-    ...line,
-    amount: line.price * line.quantity,
-  }));
+export function paymentComposition(draft: PaymentDraft): OrderLineRow[] {
+  return orderLineRows(draft.lines);
 }
 
 /**

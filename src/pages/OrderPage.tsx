@@ -1,16 +1,18 @@
 import { Link, useParams } from 'react-router-dom';
 
+import { OrderLineList } from '../components/order/OrderLineList';
+import { OrderTotals } from '../components/order/OrderTotals';
 import { Page } from '../components/Page';
 import type { SiteConfig } from '../config/site';
 import { formatDateTime } from '../lib/datetime';
-import { formatPhone, formatRubles } from '../lib/format';
+import { formatPhone } from '../lib/format';
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
   PAYMENT_STATUS_LABELS,
 } from '../lib/order-status';
+import { orderLineRows } from '../orders/order';
 import { useOrders } from '../orders/OrdersProvider';
-import type { DemoOrder } from '../orders/types';
 
 interface OrderPageProps {
   readonly config: SiteConfig;
@@ -41,54 +43,6 @@ function OrderNotFound({ config, number }: OrderPageProps & { readonly number: s
   );
 }
 
-function OrderLines({ order }: { readonly order: DemoOrder }) {
-  return (
-    <section aria-labelledby="order-lines-heading">
-      <h2 id="order-lines-heading" className="font-display text-xl font-semibold text-ink">
-        Состав заказа
-      </h2>
-      <ul aria-label="Состав заказа" className="mt-3 border-t border-ink/10">
-        {order.lines.map((line) => (
-          <li
-            key={`${line.kind}-${line.id}`}
-            className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-ink/10 py-3"
-          >
-            <span className="min-w-0 flex-1 break-words font-medium text-ink">{line.name}</span>
-            <span className="text-sm text-ink/70">{`${line.quantity} × ${formatRubles(line.price)}`}</span>
-            <span className="min-w-20 text-right font-semibold text-ink">
-              {formatRubles(line.price * line.quantity)}
-            </span>
-          </li>
-        ))}
-      </ul>
-    </section>
-  );
-}
-
-function OrderTotals({ order }: { readonly order: DemoOrder }) {
-  return (
-    <section
-      aria-label="Итог заказа"
-      className="h-fit rounded-2xl border border-ink/10 bg-paper-raised p-4"
-    >
-      <dl className="space-y-2">
-        <div className="flex items-baseline justify-between gap-3">
-          <dt className="text-sm text-ink/70">Подытог</dt>
-          <dd className="text-base font-medium text-ink">{formatRubles(order.subtotal)}</dd>
-        </div>
-        <div className="flex items-baseline justify-between gap-3">
-          <dt className="text-sm text-ink/70">Доставка</dt>
-          <dd className="text-base font-medium text-ink">{formatRubles(order.deliveryCost)}</dd>
-        </div>
-        <div className="flex items-baseline justify-between gap-3 border-t border-ink/10 pt-2">
-          <dt className="text-base font-medium text-ink">Итого</dt>
-          <dd className="text-lg font-semibold text-ink">{formatRubles(order.total)}</dd>
-        </div>
-      </dl>
-    </section>
-  );
-}
-
 /**
  * Demo order screen: number, date, status, composition, totals, fulfillment,
  * contacts and the honest demo note. Unknown numbers get a human state with
@@ -114,7 +68,12 @@ export function OrderPage({ config }: OrderPageProps) {
             <p>{`Статус: ${ORDER_STATUS_LABELS[order.status]}`}</p>
           </div>
 
-          <OrderLines order={order} />
+          <section aria-labelledby="order-lines-heading">
+            <h2 id="order-lines-heading" className="font-display text-xl font-semibold text-ink">
+              Состав заказа
+            </h2>
+            <OrderLineList lines={orderLineRows(order.lines)} />
+          </section>
 
           <section aria-labelledby="order-demo-heading">
             <h2 id="order-demo-heading" className="font-display text-xl font-semibold text-ink">
@@ -128,7 +87,16 @@ export function OrderPage({ config }: OrderPageProps) {
         </div>
 
         <div className="min-w-0 space-y-6">
-          <OrderTotals order={order} />
+          <section
+            aria-label="Итог заказа"
+            className="h-fit rounded-2xl border border-ink/10 bg-paper-raised p-4"
+          >
+            <OrderTotals
+              subtotal={order.subtotal}
+              deliveryCost={order.deliveryCost}
+              total={order.total}
+            />
+          </section>
 
           <section aria-labelledby="order-fulfillment-heading">
             <h2
@@ -163,7 +131,7 @@ export function OrderPage({ config }: OrderPageProps) {
                 <dd>
                   <a
                     href={`tel:${order.contacts.phone}`}
-                    className="underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
+                    className="inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
                   >
                     {formatPhone(order.contacts.phone)}
                   </a>

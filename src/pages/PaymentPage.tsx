@@ -5,9 +5,10 @@ import { PAYMENT_DECLINE_MESSAGE, PAYMENT_DEMO_BANNER } from '../app/copy';
 import { trackEvent } from '../analytics';
 import { useCart } from '../cart/CartProvider';
 import { clearCheckoutDraft, resolveCheckoutStorage } from '../checkout/storage';
+import { OrderLineList } from '../components/order/OrderLineList';
+import { OrderTotals } from '../components/order/OrderTotals';
 import { Page } from '../components/Page';
 import type { SiteConfig } from '../config/site';
-import { formatRubles } from '../lib/format';
 import { useOrders } from '../orders/OrdersProvider';
 import { paymentComposition, resolvePaymentAccess } from '../payment/payment';
 import {
@@ -112,24 +113,7 @@ export function PaymentPage({ config }: PaymentPageProps) {
             >
               Состав заказа
             </h2>
-            <ul aria-label="Состав заказа" className="mt-3 border-t border-ink/10">
-              {composition.map((line) => (
-                <li
-                  key={`${line.kind}-${line.id}`}
-                  className="flex flex-wrap items-baseline justify-between gap-x-4 gap-y-1 border-b border-ink/10 py-3"
-                >
-                  <span className="min-w-0 flex-1 break-words font-medium text-ink">
-                    {line.name}
-                  </span>
-                  <span className="text-sm text-ink/70">
-                    {`${line.quantity} × ${formatRubles(line.price)}`}
-                  </span>
-                  <span className="min-w-20 text-right font-semibold text-ink">
-                    {formatRubles(line.amount)}
-                  </span>
-                </li>
-              ))}
-            </ul>
+            <OrderLineList lines={composition} />
           </section>
         </div>
 
@@ -138,22 +122,11 @@ export function PaymentPage({ config }: PaymentPageProps) {
             aria-label="Сумма к оплате"
             className="h-fit rounded-2xl border border-ink/10 bg-paper-raised p-4"
           >
-            <dl className="space-y-2">
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-sm text-ink/70">Подытог</dt>
-                <dd className="text-base font-medium text-ink">{formatRubles(draft.subtotal)}</dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3">
-                <dt className="text-sm text-ink/70">Доставка</dt>
-                <dd className="text-base font-medium text-ink">
-                  {formatRubles(draft.deliveryCost)}
-                </dd>
-              </div>
-              <div className="flex items-baseline justify-between gap-3 border-t border-ink/10 pt-2">
-                <dt className="text-base font-medium text-ink">Итого</dt>
-                <dd className="text-lg font-semibold text-ink">{formatRubles(draft.total)}</dd>
-              </div>
-            </dl>
+            <OrderTotals
+              subtotal={draft.subtotal}
+              deliveryCost={draft.deliveryCost}
+              total={draft.total}
+            />
           </section>
 
           {declined ? (

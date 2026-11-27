@@ -22,7 +22,6 @@ export type {
   MenuCategory,
   MenuCategoryId,
   MenuItem,
-  MenuItemPhoto,
   MenuSubcategory,
   MenuSubcategoryId,
   Photo,

@@ -11,6 +11,11 @@ import { canTransition, type OrderStatus } from '../lib/order-status';
 import type { MenuItem } from '../menu/types';
 import type { DemoOrder, NewOrderInput, OrderLineSnapshot, OrdersState } from './types';
 
+/** A line snapshot plus the amount shown next to it. */
+export interface OrderLineRow extends OrderLineSnapshot {
+  readonly amount: number;
+}
+
 /**
  * Snapshots current cart lines with the names and prices that are valid now.
  * Unknown ids are skipped: a stale cart never blocks order creation.
@@ -56,6 +61,11 @@ export function buildOrderLines(
   });
 
   return [...menuLines, ...additionLines];
+}
+
+/** The only place that multiplies a line price by its quantity for display. */
+export function orderLineRows(lines: readonly OrderLineSnapshot[]): OrderLineRow[] {
+  return lines.map((line) => ({ ...line, amount: line.price * line.quantity }));
 }
 
 /**

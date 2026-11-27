@@ -8,7 +8,7 @@ import { CHECKOUT_STORAGE_KEY } from '../checkout/storage';
 import { type SiteConfig, presets } from '../config/site';
 import { menuItems } from '../menu';
 import { readOrders } from '../orders/storage';
-import { createPaymentDraft, type PaymentDraft, type PaymentDraftInput } from '../payment/payment';
+import { createPaymentDraft, type PaymentDraft } from '../payment/payment';
 import { PAYMENT_STORAGE_KEY, readPaymentDraft, writePaymentDraft } from '../payment/storage';
 import { renderApp } from '../test/render-app';
 
@@ -36,7 +36,7 @@ function seedCart(...lines: readonly [string, number][]): void {
   );
 }
 
-function seedPaymentDraft(overrides: Partial<PaymentDraftInput> = {}): PaymentDraft {
+function seedPaymentDraft(overrides: Partial<Omit<PaymentDraft, 'total'>> = {}): PaymentDraft {
   const draft = createPaymentDraft({
     lines: [{ id: chuka.id, kind: 'menu', name: chuka.name, price: chuka.price, quantity: 2 }],
     subtotal: 500,
