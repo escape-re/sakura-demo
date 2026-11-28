@@ -12,7 +12,7 @@
 
 ## Инструменты
 
-- Headless-браузер: `node scripts/find-browser.mjs` печатает путь к рабочему бинарю. Chromium из кеша Playwright с именем `chrome` падает с ошибкой crashpad; запускай найденный `chrome-headless-shell` с флагами `--no-sandbox --virtual-time-budget=5000 --screenshot=.tmp/shot.png`.
+- Headless-браузер: `node scripts/find-browser.mjs` печатает путь к рабочему бинарю. Chromium из кеша Playwright с именем `chrome` падает с ошибкой crashpad; запускай найденный `chrome-headless-shell` с флагами `--no-sandbox --virtual-time-budget=5000 --screenshot="${DSH_SCRATCH:-.tmp}/shot.png"`.
 - `npx tsc` ставит из реестра пакет-заглушку `tsc@2.0.4` и не проверяет типы; TypeScript — только `npm run typecheck`.
 - Разовые инструменты ставить `npm install --no-save` в корне дерева: вложенная установка перезаписывает корневые `package.json` и `package-lock.json`.
 - Реестр npm доступен; флаги `--offline` и `--prefer-offline` на пустом кеше дают `ENOTCACHED`.
