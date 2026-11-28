@@ -14,7 +14,13 @@
     "test:run": "vitest run",
     "test:watch": "vitest",
     "typecheck": "tsc --noEmit",
-    "check:build": "node scripts/check-build.mjs"
+    "check:build": "node scripts/check-build.mjs",
+    "check:repo": "node scripts/check-repo.mjs",
+    "check:copy": "node scripts/check-copy.mjs",
+    "verify": "npm run typecheck && npm test && npm run build && npm run check:build",
+    "check": "npm run verify && npm run check:repo && npm run check:copy",
+    "accept": "node scripts/accept-browser.mjs",
+    "prepare": "git config core.hooksPath .githooks"
   },
   "dependencies": {
     "@fontsource/inter": "^5.3.0",
@@ -33,6 +39,7 @@
     "@types/react-dom": "^19.3.0",
     "@vitejs/plugin-react": "^6.3.0",
     "jsdom": "^29.1.1",
+    "playwright-core": "^1.65.1",
     "tailwindcss": "^4.3.5",
     "typescript": "^7.0.2",
     "vite": "^8.4.0",

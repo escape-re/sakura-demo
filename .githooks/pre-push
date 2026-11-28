@@ -1,0 +1,10 @@
+#!/bin/sh
+# The full gate before any push: mirrors what CI runs, but locally and before the code lands.
+set -e
+
+if [ ! -d node_modules ]; then
+  echo "pre-push: dependencies are missing; run npm ci first" >&2
+  exit 1
+fi
+
+npm run check

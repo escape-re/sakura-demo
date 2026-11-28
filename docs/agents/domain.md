@@ -17,11 +17,13 @@
 ```
 /
 ├── GLOSSARY.md
-├── docs/adr/
-│   ├── 0001-static-demo-without-backend.md
-│   ├── 0002-single-config-with-feature-flags.md
-│   └── 0003-github-pages-hosting.md
-└── src/            ← появится на шаге реализации
+├── docs/
+│   ├── adr/
+│   │   ├── 0001-static-demo-without-backend.md
+│   │   ├── 0002-single-config-with-feature-flags.md
+│   │   └── 0003-github-pages-hosting.md
+│   └── agents/     ← процессные документы для агентов
+└── src/            ← код демо: app, pages, components, config, content, lib, …
 ```
 
 Multi-context (признак — `GLOSSARY-MAP.md` в корне):

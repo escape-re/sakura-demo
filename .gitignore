@@ -34,3 +34,8 @@ internal/
 *.log
 npm-debug.log*
 pnpm-debug.log*
+
+# Agent scratch and parallel worktrees; the sandbox writes only inside the repository
+.agent-notes/
+.worktrees/
+.tmp*/
