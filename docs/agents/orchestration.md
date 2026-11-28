@@ -5,7 +5,7 @@
 ## Подготовка
 
 - Каждый тикет — в своей рабочей копии `.worktrees/<n>-<slug>` с веткой `ticket/<n>-<slug>` от `integration/sakura-demo`. Ветка живёт локально, из origin её не тянуть.
-- Артефакты прогона — `.agent-notes/` (разовый скретч — `.tmp/`, см. [environment.md](environment.md)): `spec.md` (тело спеки из issue, см. [issue-tracker.md](issue-tracker.md)), `context.md` (факты о меню, контактах, отзывах, конфиге), `protocol.md` (правила для субагентов), `findings.md` (дефекты вне своего тикета).
+- Артефакты прогона — `.agent-notes/` (разовый скретч — `$DSH_SCRATCH`, при его отсутствии `.tmp/`; см. [environment.md](environment.md)): `spec.md` (тело спеки из issue, см. [issue-tracker.md](issue-tracker.md)), `context.md` (факты о меню, контактах, отзывах, конфиге), `protocol.md` (правила для субагентов), `findings.md` (дефекты вне своего тикета).
 - Спека выкладывается в `spec.md` один раз; в промпте субагенту — путь к файлу и нужные секции, а не пересказ.
 - Промпт субагента — 5–10 строк: тикет, рабочая копия, ветка, что сделать, что прочитать, чем отчитаться. Общий boilerplate — в `protocol.md`, а не в каждом промпте.
 
