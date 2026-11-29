@@ -12,12 +12,10 @@ interface PrivacyPageProps {
 
 /**
  * Privacy policy for the static demo. It states what actually happens: browser
- * storage only, no server and no order transmission, no card fields, Metrika
- * only behind a configured counter id, and the real photo attributions.
+ * storage only, no server and no order transmission, no card fields, and the
+ * real photo attributions.
  */
 export function PrivacyPage({ config }: PrivacyPageProps) {
-  const hasMetrikaId = config.metrikaId !== '';
-
   return (
     <Page
       config={config}
@@ -64,26 +62,6 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
           <p className="mt-3 text-base leading-relaxed text-ink/80">
             Демо не запрашивает и не хранит данные карты: полей номера карты, срока действия и CVV
             нет, деньги не списываются.
-          </p>
-        </section>
-
-        <section aria-labelledby="privacy-metrika-heading">
-          <h2
-            id="privacy-metrika-heading"
-            className="font-display text-2xl font-semibold leading-tight text-ink"
-          >
-            Яндекс.Метрика
-          </h2>
-          <p className="mt-3 text-base leading-relaxed text-ink/80">
-            Счётчик Метрики подключается, только если в конфигурации демо задан ID счётчика.{' '}
-            {hasMetrikaId
-              ? `Сейчас задан ID ${config.metrikaId}: счётчик может отправлять обезличенную статистику посещений.`
-              : 'Сейчас ID не задан, поэтому счётчик не загружается, запросы к Яндексу не уходят и cookie аналитики не создаются.'}
-          </p>
-          <p className="mt-3 text-base leading-relaxed text-ink/80">
-            В события целей передаются только идентификаторы позиций и дополнений, количества,
-            номер демо-заказа, способ оплаты и получения и статус. Имя, телефон, адрес и
-            комментарий в аналитику не передаются.
           </p>
         </section>
 

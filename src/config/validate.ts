@@ -88,9 +88,6 @@ export function validateSiteConfig(config: SiteConfig): string[] {
     }
   }
 
-  if (config.metrikaId !== '' && !/^\d+$/.test(config.metrikaId)) {
-    issues.push('ID Яндекс.Метрики должен быть пустым или числом (metrikaId).');
-  }
   if (!isFilled(config.menuSnapshotDate)) {
     issues.push('Не указана дата снимка меню (menuSnapshotDate).');
   }

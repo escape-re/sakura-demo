@@ -129,15 +129,23 @@ describe('reviews page', () => {
 });
 
 describe('privacy page', () => {
-  it('explains the demo, localStorage, no server, no card data and the Metrika condition', () => {
+  it('explains the demo, localStorage, no server and no card data, with no analytics section', () => {
     renderApp({ config: full, route: '/privacy' });
 
     expect(screen.getByRole('heading', { level: 1, name: /Политик/ })).toBeVisible();
     expect(screen.getAllByText(/localStorage/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/сервер/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/карт/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Метрик/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/ID/).length).toBeGreaterThan(0);
+    expect(
+      within(screen.getByRole('main'))
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      'Какие данные остаются в браузере',
+      'Нет сервера и передачи заказов',
+      'Данные банковской карты',
+      'Атрибуции фотографий',
+    ]);
   });
 
   it('names localStorage for the cart and orders and sessionStorage for the drafts', () => {

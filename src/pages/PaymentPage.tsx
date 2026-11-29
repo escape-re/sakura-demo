@@ -2,7 +2,6 @@ import { useState } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
 import { PAYMENT_DECLINE_MESSAGE, PAYMENT_DEMO_BANNER } from '../app/copy';
-import { trackEvent } from '../analytics';
 import { useCart } from '../cart/CartProvider';
 import { clearCheckoutDraft, resolveCheckoutStorage } from '../checkout/storage';
 import { OrderLineList } from '../components/order/OrderLineList';
@@ -68,15 +67,6 @@ export function PaymentPage({ config }: PaymentPageProps) {
     clearPaymentDraft(resolvePaymentStorage());
     clearCheckoutDraft(resolveCheckoutStorage());
     clearCart();
-    trackEvent('demo_payment_success', {
-      orderNumber: order.number,
-      paymentMethod: 'online',
-    });
-    trackEvent('order_created', {
-      orderNumber: order.number,
-      paymentMethod: 'online',
-      fulfillment: order.fulfillment,
-    });
     // `replace` keeps the payment screen out of history, so Back cannot
     // reopen it and pay the same draft twice.
     navigate(`/order/${order.number}`, { replace: true });
@@ -146,10 +136,7 @@ export function PaymentPage({ config }: PaymentPageProps) {
           </button>
           <button
             type="button"
-            onClick={() => {
-              setDeclined(true);
-              trackEvent('demo_payment_fail', {});
-            }}
+            onClick={() => setDeclined(true)}
             className="inline-flex min-h-11 w-full items-center justify-center rounded-full border border-ink/20 bg-paper-raised px-5 text-sm font-medium text-ink transition-colors hover:border-ink"
           >
             Смоделировать отказ банка
