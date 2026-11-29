@@ -176,9 +176,8 @@ describe('menu snapshot integrity', () => {
     expect(menuItems.find((item) => item.name === 'Сет MIX')?.description).toBeNull();
   });
 
-  it('attaches photos to the documented items and keeps the rest on placeholders', () => {
-    expect(menuItems.filter((item) => item.photo !== null)).toHaveLength(13);
-    expect(menuItems.filter((item) => item.photo === null)).toHaveLength(130);
+  it('keeps every item on the branded placeholder', () => {
+    expect(menuItems.every((item) => item.photo === null)).toBe(true);
   });
 });
 

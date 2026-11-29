@@ -119,3 +119,62 @@ export function useRouteEffects(): void {
     focusPageHeading();
   }, [pathname, hash]);
 }
+
+/**
+ * A repeated click on the anchor that is already in the address bar does not
+ * change the location, so the router effect above never runs. Scroll to the
+ * same-page target ourselves, without touching the history.
+ */
+export function useRepeatedHashScroll(): void {
+  useEffect(() => {
+    function handleClick(event: MouseEvent): void {
+      if (
+        event.defaultPrevented ||
+        event.button !== 0 ||
+        event.metaKey ||
+        event.ctrlKey ||
+        event.shiftKey ||
+        event.altKey
+      ) {
+        return;
+      }
+
+      const clicked = event.target;
+
+      if (!(clicked instanceof Element)) {
+        return;
+      }
+
+      const anchor = clicked.closest('a[href]');
+
+      if (!(anchor instanceof HTMLAnchorElement)) {
+        return;
+      }
+
+      const url = new URL(anchor.href, window.location.href);
+
+      if (
+        url.origin !== window.location.origin ||
+        url.pathname !== window.location.pathname ||
+        url.search !== window.location.search ||
+        url.hash === '' ||
+        url.hash !== window.location.hash
+      ) {
+        return;
+      }
+
+      const target = document.getElementById(decodeURIComponent(url.hash.slice(1)));
+
+      if (target === null) {
+        return;
+      }
+
+      event.preventDefault();
+      target.scrollIntoView({ block: 'start' });
+    }
+
+    document.addEventListener('click', handleClick, true);
+
+    return () => document.removeEventListener('click', handleClick, true);
+  }, []);
+}

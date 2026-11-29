@@ -22,8 +22,8 @@ interface CartPageProps {
  * progress toward the minimum order and free delivery.
  *
  * The summary receives the money rules from the config; the exact delivery
- * cost appears at checkout once fulfillment and the zone are known, so the
- * progress texts keep the «для доставки» qualifier.
+ * cost appears at checkout once fulfillment is known, so the progress texts
+ * keep the «для доставки» qualifier.
  */
 export function CartPage({ config }: CartPageProps) {
   const {
@@ -176,7 +176,7 @@ export function CartPage({ config }: CartPageProps) {
         >
           <dl>
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-sm text-ink/70">Подытог</dt>
+              <dt className="text-sm text-ink/70">Сумма заказа</dt>
               <dd className="text-lg font-semibold text-ink">{formatRubles(totals.subtotal)}</dd>
             </div>
           </dl>
@@ -189,18 +189,14 @@ export function CartPage({ config }: CartPageProps) {
                 `Для доставки не хватает ${remaining} до минимального заказа.`
               }
             />
-            {config.features.deliveryZones ? (
-              <ThresholdProgress
-                title="Бесплатная доставка"
-                progress={totals.freeDelivery}
-                reachedText="Для доставки бесплатно."
-                remainingText={(remaining) =>
-                  `Для доставки не хватает ${remaining} до бесплатной доставки.`
-                }
-              />
-            ) : (
-              <p className="text-sm text-ink/70">Доставка бесплатно.</p>
-            )}
+            <ThresholdProgress
+              title="Бесплатная доставка"
+              progress={totals.freeDelivery}
+              reachedText="Для доставки бесплатно."
+              remainingText={(remaining) =>
+                `Для доставки не хватает ${remaining} до бесплатной доставки.`
+              }
+            />
           </div>
           <Link
             to="/checkout"
@@ -222,7 +218,7 @@ function CartEmptyState() {
         Выберите блюда в меню — они появятся здесь.
       </p>
       <Link
-        to="/menu"
+        to="/#menu"
         className="mt-4 inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
       >
         Перейти в меню

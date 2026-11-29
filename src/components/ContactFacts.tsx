@@ -1,11 +1,10 @@
 import type { SiteConfig } from '../config/site';
-import { MapLink } from './MapLink';
 
 interface ContactFactsProps {
   readonly config: SiteConfig;
 }
 
-/** Public contact facts shared by the home page, about and contacts screens. */
+/** Public contact facts shared by the about and contacts screen. */
 export function ContactFacts({ config }: ContactFactsProps) {
   return (
     <div className="space-y-4">
@@ -25,9 +24,6 @@ export function ContactFacts({ config }: ContactFactsProps) {
           ))}
         </ul>
       </address>
-      <p>
-        <MapLink config={config} />
-      </p>
     </div>
   );
 }

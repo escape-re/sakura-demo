@@ -2,7 +2,7 @@ import { formatRubles } from '../../lib/format';
 
 interface OrderTotalsProps {
   readonly subtotal: number;
-  /** `null` while the delivery cost is not known yet (below the minimum or no zone). */
+  /** `null` while the delivery cost is not known yet (below the minimum order). */
   readonly deliveryCost: number | null;
   readonly total: number;
   /** `compact` matches the dense demo-admin details block. */
@@ -21,7 +21,7 @@ export function OrderTotals({ subtotal, deliveryCost, total, size = 'base' }: Or
   return (
     <dl className={compact ? 'space-y-1 text-sm' : 'space-y-2'}>
       <div className="flex items-baseline justify-between gap-3">
-        <dt className={termClass}>Подытог</dt>
+        <dt className={termClass}>Сумма заказа</dt>
         <dd className={valueClass}>{formatRubles(subtotal)}</dd>
       </div>
       <div className="flex items-baseline justify-between gap-3">

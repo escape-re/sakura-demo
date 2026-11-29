@@ -10,11 +10,13 @@ const CARD_SIZES = '(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw';
 const DIALOG_SIZES = '(min-width: 512px) 480px, 100vw';
 
 /**
- * Menu image with a branded placeholder fallback.
+ * Menu item visual with a branded placeholder fallback.
  *
- * Photos come from `MenuItem.photo` (the resolver seam in `src/menu/photos.ts`)
- * and render lazily at a fixed 4:3 ratio. Items without a matching photo keep
- * the gradient silhouette for their category, never an empty grey box.
+ * Since the menu moved to the home page no dish photo is attached to an item,
+ * so every card renders the category silhouette and the «Здесь ваше фото»
+ * caption (13 px on phones, 14 px from the `sm` breakpoint). The photo branch
+ * stays for a caller that passes `photo`, and renders lazily at a fixed 4:3
+ * ratio; a missing photo never turns into an empty grey box.
  */
 export function MenuItemVisual({ item, variant = 'card' }: MenuItemVisualProps) {
   const frame = variant === 'card' ? 'aspect-[4/3] w-full' : 'aspect-[4/3] w-full rounded-xl';
@@ -40,16 +42,24 @@ export function MenuItemVisual({ item, variant = 'card' }: MenuItemVisualProps) 
     );
   }
 
+  const captionTone = item.category === 'sets' ? 'text-paper/70' : 'text-ink/70';
+
   return (
-    <div className={`item-visual item-visual--${item.category} ${frame}`} aria-hidden="true">
+    <div
+      className={`item-visual item-visual--${item.category} ${frame} flex-col gap-1`}
+      aria-hidden="true"
+    >
       <Silhouette category={item.category} />
+      <span className={`pb-2 text-[13px] leading-none sm:text-sm ${captionTone}`}>
+        Здесь ваше фото
+      </span>
     </div>
   );
 }
 
 function Silhouette({ category }: { readonly category: MenuCategoryId }) {
   const tone = category === 'sets' ? 'text-paper' : 'text-vermilion';
-  const className = `${tone} h-full w-full p-6`;
+  const className = `${tone} min-h-0 w-full flex-1 p-6`;
 
   if (category === 'sushi') {
     return (

@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import type { SiteConfig } from '../../config/site';
 import { formatDateTime } from '../../lib/datetime';
-import { formatPhone } from '../../lib/format';
+import { formatPhoneForDisplay } from '../../lib/format';
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -75,14 +75,14 @@ export function AdminOrderDetails({ config, order, onChangeStatus }: AdminOrderD
               <dt className="text-ink/70">Имя:</dt>
               <dd>{order.contacts.name}</dd>
             </div>
-            <div className="flex flex-wrap gap-x-2">
+            <div className="flex flex-nowrap items-baseline gap-x-2 whitespace-nowrap">
               <dt className="text-ink/70">Телефон:</dt>
               <dd>
                 <a
                   href={`tel:${order.contacts.phone}`}
                   className="inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
                 >
-                  {formatPhone(order.contacts.phone)}
+                  {formatPhoneForDisplay(order.contacts.phone)}
                 </a>
               </dd>
             </div>
@@ -104,10 +104,7 @@ export function AdminOrderDetails({ config, order, onChangeStatus }: AdminOrderD
             {pickup ? (
               <p>{`Самовывоз по адресу: ${config.brand.address}.`}</p>
             ) : (
-              <>
-                <p>{`Доставка по адресу: ${order.address ?? ''}.`}</p>
-                {order.zone === null ? null : <p>{`Зона доставки: ${order.zone.label}.`}</p>}
-              </>
+              <p>{`Доставка по адресу: ${order.address ?? ''}.`}</p>
             )}
           </div>
         </section>

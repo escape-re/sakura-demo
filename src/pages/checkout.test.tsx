@@ -3,7 +3,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { CART_STORAGE_KEY, serializeCart } from '../cart/storage';
-import { CHECKOUT_STORAGE_KEY } from '../checkout/storage';
+import { CHECKOUT_STORAGE_KEY, serializeCheckoutDraft } from '../checkout/storage';
 import { type SiteConfig, presets } from '../config/site';
 import { menuItems } from '../menu';
 import { readOrders } from '../orders/storage';
@@ -66,10 +66,6 @@ async function fillContacts(
   await user.type(screen.getByLabelText('Телефон'), phone);
 }
 
-async function selectZone(user: UserEvent, zoneId = 'center'): Promise<void> {
-  await user.selectOptions(screen.getByLabelText('Зона доставки'), zoneId);
-}
-
 async function fillAddress(user: UserEvent, address = 'ул. Ленина, 1'): Promise<void> {
   await user.type(screen.getByLabelText('Адрес доставки'), address);
 }
@@ -84,7 +80,6 @@ async function submitCheckout(user: UserEvent): Promise<void> {
 
 async function fillDeliveryForm(user: UserEvent): Promise<void> {
   await fillContacts(user);
-  await selectZone(user);
   await fillAddress(user);
   await giveConsent(user);
 }
@@ -103,8 +98,7 @@ describe('checkout validation', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Оформление' })).toBeVisible();
     expect(screen.getByText('Укажите имя: минимум 2 символа.')).toBeVisible();
     expect(screen.getByText('Укажите российский телефон: 10 или 11 цифр.')).toBeVisible();
-    expect(screen.getByText('Выберите зону доставки.')).toBeVisible();
-    expect(screen.getByText('Укажите адрес доставки: минимум 5 символов.')).toBeVisible();
+    expect(screen.getByText('Укажите адрес доставки.')).toBeVisible();
     expect(
       screen.getByText('Подтвердите согласие с политикой конфиденциальности.'),
     ).toBeVisible();
@@ -134,35 +128,59 @@ describe('checkout validation', () => {
     expect(screen.getByLabelText('Телефон')).toHaveFocus();
   });
 
-  it('validates the address length and accepts a five-character address', async () => {
+  it('rejects a blank address and accepts any non-empty address', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
     await fillContacts(user);
-    await selectZone(user);
     await giveConsent(user);
-    await user.type(screen.getByLabelText('Адрес доставки'), 'дом1');
+    await user.type(screen.getByLabelText('Адрес доставки'), '   ');
     await submitCheckout(user);
 
-    expect(screen.getByText('Укажите адрес доставки: минимум 5 символов.')).toBeVisible();
+    expect(screen.getByText('Укажите адрес доставки.')).toBeVisible();
     expect(screen.getByLabelText('Адрес доставки')).toHaveFocus();
 
-    await user.type(screen.getByLabelText('Адрес доставки'), '2');
+    await user.clear(screen.getByLabelText('Адрес доставки'));
+    await user.type(screen.getByLabelText('Адрес доставки'), '1');
     await submitCheckout(user);
 
     expect(await screen.findByRole('heading', { level: 1, name: /Демо-заказ D-/ })).toBeVisible();
+    expect(screen.getByText(/Доставка по адресу: 1\./)).toBeVisible();
   });
 });
 
 describe('checkout phone', () => {
+  it('masks typed digits as +7 (906) 403-28-68 while the field is edited', async () => {
+    const user = userEvent.setup();
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/checkout' });
+
+    const phone = screen.getByLabelText('Телефон');
+    await user.type(phone, '89064032868');
+
+    expect(phone).toHaveValue('+7 (906) 403-28-68');
+  });
+
+  it('cleans a pasted phone to the mask and drops non-digits', async () => {
+    const user = userEvent.setup();
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/checkout' });
+
+    const phone = screen.getByLabelText('Телефон');
+    await user.click(phone);
+    await user.paste('8 (906) 403-28-68 доб. 12');
+
+    expect(phone).toHaveValue('+7 (906) 403-28-68');
+  });
+
   it('normalizes the phone to +7 in the created order and shows it formatted', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
     await fillContacts(user, { phone: '8 (906) 403-28-68' });
-    await selectZone(user);
+    expect(screen.getByLabelText('Телефон')).toHaveValue('+7 (906) 403-28-68');
     await fillAddress(user);
     await giveConsent(user);
     await submitCheckout(user);
@@ -176,7 +194,7 @@ describe('checkout phone', () => {
 });
 
 describe('checkout pickup', () => {
-  it('hides zone and address, ignores the minimum order and creates a pickup order', async () => {
+  it('hides the address, ignores the minimum order and creates a pickup order', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 1]);
     renderApp({ config: full, route: '/checkout' });
@@ -184,11 +202,9 @@ describe('checkout pickup', () => {
     expect(within(summary()).getByText('До минимального заказа не хватает 50 ₽.')).toBeVisible();
 
     await fillContacts(user);
-    await selectZone(user);
     await fillAddress(user);
     await user.click(screen.getByRole('radio', { name: 'Самовывоз' }));
 
-    expect(screen.queryByLabelText('Зона доставки')).toBeNull();
     expect(screen.queryByLabelText('Адрес доставки')).toBeNull();
     expectSummaryValue('Итого', '250 ₽');
     expect(within(summary()).queryByText(/не хватает/)).toBeNull();
@@ -200,7 +216,7 @@ describe('checkout pickup', () => {
     const order = readOrders(window.localStorage).orders[0];
 
     expect(order?.fulfillment).toBe('pickup');
-    expect(order?.zone).toBeNull();
+    expect(order).not.toHaveProperty('zone');
     expect(order?.address).toBeNull();
     expect(order?.subtotal).toBe(250);
     expect(order?.deliveryCost).toBe(0);
@@ -211,18 +227,16 @@ describe('checkout pickup', () => {
     );
   });
 
-  it('keeps the entered zone and address when switching back to delivery', async () => {
+  it('keeps the entered address when switching back to delivery', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
-    await selectZone(user, 'remote');
     await fillAddress(user, 'ул. Ленина, 1');
 
     await user.click(screen.getByRole('radio', { name: 'Самовывоз' }));
     await user.click(screen.getByRole('radio', { name: 'Доставка' }));
 
-    expect(screen.getByLabelText('Зона доставки')).toHaveValue('remote');
     expect(screen.getByLabelText('Адрес доставки')).toHaveValue('ул. Ленина, 1');
   });
 });
@@ -245,26 +259,20 @@ describe('checkout minimum order', () => {
 });
 
 describe('checkout delivery cost', () => {
-  it('shows the selected zone surcharge and the updated total', async () => {
+  it('shows the fixed 50 ₽ city fee and the updated total without a zone picker', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
-    expect(
-      within(summary()).getByText('Выберите зону доставки, чтобы увидеть стоимость.'),
-    ).toBeVisible();
-
-    await selectZone(user, 'mkr5');
-    expectSummaryValue('Доставка', '0 ₽');
-    expectSummaryValue('Итого', '500 ₽');
-
-    await selectZone(user, 'center');
+    expect(screen.queryByLabelText(/зон/iu)).toBeNull();
+    expect(screen.queryByRole('combobox')).toBeNull();
     expectSummaryValue('Доставка', '50 ₽');
     expectSummaryValue('Итого', '550 ₽');
 
-    await selectZone(user, 'remote');
-    expectSummaryValue('Доставка', '100 ₽');
-    expectSummaryValue('Итого', '600 ₽');
+    await user.click(screen.getByRole('radio', { name: 'Самовывоз' }));
+
+    expectSummaryValue('Доставка', '0 ₽');
+    expectSummaryValue('Итого', '500 ₽');
   });
 
   it('counts order additions in the subtotal, the minimum order and the snapshot', async () => {
@@ -279,59 +287,32 @@ describe('checkout delivery cost', () => {
     renderApp({ config: full, route: '/checkout' });
 
     expect(within(summary()).queryByText(/не хватает/)).toBeNull();
-    expectSummaryValue('Подытог', '300 ₽');
+    expectSummaryValue('Сумма заказа', '300 ₽');
+    expect(within(summary()).queryByText('Подытог')).toBeNull();
+    expectSummaryValue('Доставка', '50 ₽');
+    expectSummaryValue('Итого', '350 ₽');
 
-    await fillContacts(user);
-    await selectZone(user, 'mkr5');
-    await fillAddress(user);
-    await giveConsent(user);
+    await fillDeliveryForm(user);
     await submitCheckout(user);
 
     expect(await screen.findByRole('heading', { level: 1, name: 'Демо-заказ D-1042' })).toBeVisible();
     const order = readOrders(window.localStorage).orders[0];
 
     expect(order?.subtotal).toBe(300);
-    expect(order?.deliveryCost).toBe(0);
-    expect(order?.total).toBe(300);
+    expect(order?.deliveryCost).toBe(50);
+    expect(order?.total).toBe(350);
     expect(order?.lines).toEqual([
       { id: chuka.id, kind: 'menu', name: 'Чука салат', price: 250, quantity: 1 },
       { id: 'sauce-cheese', kind: 'addition', name: 'Соус сырный', price: 50, quantity: 1 },
     ]);
   });
 
-  it('makes delivery free from 900 ₽ and waives the zone surcharge', async () => {
-    const user = userEvent.setup();
+  it('makes delivery free from 900 ₽', () => {
     seedMenuLines([set1.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
-    await selectZone(user, 'remote');
-
     expectSummaryValue('Доставка', '0 ₽');
     expectSummaryValue('Итого', '1 060 ₽');
-  });
-
-  it('hides the zone picker and makes delivery free when the zones flag is off', async () => {
-    const user = userEvent.setup();
-    const config: SiteConfig = {
-      ...full,
-      features: { ...full.features, deliveryZones: false },
-    };
-    seedMenuLines([chuka.id, 2]);
-    renderApp({ config, route: '/checkout' });
-
-    expect(screen.queryByLabelText('Зона доставки')).toBeNull();
-    expectSummaryValue('Доставка', '0 ₽');
-
-    await fillContacts(user);
-    await fillAddress(user);
-    await giveConsent(user);
-    await submitCheckout(user);
-
-    expect(await screen.findByRole('heading', { level: 1, name: 'Демо-заказ D-1042' })).toBeVisible();
-    const order = readOrders(window.localStorage).orders[0];
-    expect(order?.deliveryCost).toBe(0);
-    expect(order?.zone).toBeNull();
-    expect(order?.total).toBe(500);
   });
 });
 
@@ -342,7 +323,6 @@ describe('checkout draft', () => {
     const first = renderApp({ config: full, route: '/checkout' });
 
     await fillContacts(user, { name: 'Анна', phone: '8 906 403-28-68' });
-    await selectZone(user, 'remote');
     await fillAddress(user, 'ул. Ленина, 1');
     await user.type(screen.getByLabelText('Комментарий'), 'Без лука');
     await giveConsent(user);
@@ -351,11 +331,28 @@ describe('checkout draft', () => {
     renderApp({ config: full, route: '/checkout' });
 
     expect(screen.getByLabelText('Имя')).toHaveValue('Анна');
-    expect(screen.getByLabelText('Телефон')).toHaveValue('8 906 403-28-68');
-    expect(screen.getByLabelText('Зона доставки')).toHaveValue('remote');
+    expect(screen.getByLabelText('Телефон')).toHaveValue('+7 (906) 403-28-68');
     expect(screen.getByLabelText('Адрес доставки')).toHaveValue('ул. Ленина, 1');
     expect(screen.getByLabelText('Комментарий')).toHaveValue('Без лука');
     expect(screen.getByRole('checkbox', { name: /политик/i })).not.toBeChecked();
+  });
+
+  it('shows a raw phone from an older draft through the mask', () => {
+    window.sessionStorage.setItem(
+      CHECKOUT_STORAGE_KEY,
+      serializeCheckoutDraft({
+        name: 'Анна',
+        phone: '8 906 403-28-68',
+        fulfillment: 'delivery',
+        address: 'ул. Ленина, 1',
+        comment: '',
+        paymentMethod: 'cash',
+      }),
+    );
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/checkout' });
+
+    expect(screen.getByLabelText('Телефон')).toHaveValue('+7 (906) 403-28-68');
   });
 
   it('falls back to an empty form when the stored draft is corrupted', () => {
@@ -386,6 +383,7 @@ describe('checkout success', () => {
 
     const orders = readOrders(window.localStorage).orders;
     expect(orders).toHaveLength(1);
+    expect(orders[0]).not.toHaveProperty('zone');
     expect(orders[0]).toMatchObject({
       number: 'D-1042',
       status: 'new',
@@ -402,7 +400,7 @@ describe('checkout success', () => {
     ]);
 
     const main = screen.getByRole('main');
-    expect(within(main).getByText('Оплата при получении')).toBeVisible();
+    expect(within(main).getByText('Оплата наличными')).toBeVisible();
     expect(within(main).getByText('ожидает оплаты')).toBeVisible();
     expect(within(main).getByText(/не отправлен на кухню/)).toBeVisible();
     expect(within(main).getByText(/Telegram или CRM/)).toBeVisible();
@@ -435,7 +433,6 @@ describe('online payment seam', () => {
       deliveryCost: 50,
       total: 550,
       fulfillment: 'delivery',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       address: 'ул. Ленина, 1',
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: '',
@@ -451,7 +448,7 @@ describe('online payment seam', () => {
     renderApp({ config, route: '/checkout' });
 
     expect(screen.queryByRole('radio', { name: 'Демо-платёж онлайн' })).toBeNull();
-    expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Оплата наличными' })).toBeChecked();
   });
 });
 

@@ -28,9 +28,10 @@ describe('order status labels', () => {
     expect(FULFILLMENT_LABELS).toEqual({ delivery: 'Доставка', pickup: 'Самовывоз' });
   });
 
-  it('labels cash payment as pending and online as paid-ready', () => {
-    expect(PAYMENT_METHOD_LABELS.cash).toBe('Оплата при получении');
+  it('labels cash payment as cash on delivery and online as the demo payment', () => {
+    expect(PAYMENT_METHOD_LABELS.cash).toBe('Оплата наличными');
     expect(PAYMENT_STATUS_LABELS.pending).toBe('ожидает оплаты');
+    expect(PAYMENT_METHOD_LABELS.online).toBe('Демо-платёж онлайн');
     expect(PAYMENT_STATUS_LABELS.paid).toBe('оплачен');
   });
 });

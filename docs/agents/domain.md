@@ -21,7 +21,9 @@
 │   ├── adr/
 │   │   ├── 0001-static-demo-without-backend.md
 │   │   ├── 0002-single-config-with-feature-flags.md
-│   │   └── 0003-github-pages-hosting.md
+│   │   ├── 0003-github-pages-hosting.md
+│   │   ├── 0004-openfreemap-for-the-demo-map.md
+│   │   └── 0005-fixed-city-delivery-without-zones.md
 │   └── agents/     ← процессные документы для агентов
 └── src/            ← код демо: app, pages, components, config, content, lib, …
 ```

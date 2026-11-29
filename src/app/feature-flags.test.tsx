@@ -75,7 +75,6 @@ function seedPaymentDraft(): void {
       subtotal: 500,
       deliveryCost: 50,
       fulfillment: 'delivery',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       address: 'ул. Ленина, 1',
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: '',
@@ -136,13 +135,14 @@ describe('full preset', () => {
     expect(within(dialog).getByRole('button', { name: 'Добавить в корзину' })).toBeVisible();
   });
 
-  it('offers delivery zones and online payment at checkout', () => {
+  it('offers the fixed city delivery fee and online payment at checkout', () => {
     seedCart(2);
     renderApp({ config: full, route: '/checkout' });
 
-    expect(screen.getByLabelText('Зона доставки')).toBeVisible();
+    expect(screen.queryByLabelText(/зон/iu)).toBeNull();
+    expectSummaryValue('Доставка', '50 ₽');
     expect(screen.getByRole('radio', { name: 'Демо-платёж онлайн' })).toBeVisible();
-    expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeVisible();
+    expect(screen.getByRole('radio', { name: 'Оплата наличными' })).toBeVisible();
   });
 
   it('opens the demo payment, reviews and demo admin screens', () => {
@@ -180,7 +180,7 @@ describe('phone-only preset', () => {
     expect(screen.queryByRole('button', { name: /^Добавить/u })).toBeNull();
     expect(screen.queryByRole('group', { name: /Количество/u })).toBeNull();
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Меню' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Доставка роллов' })).toBeVisible();
     expect(screen.getByText('7 позиций')).toBeVisible();
   });
 
@@ -213,17 +213,15 @@ describe('phone-only preset', () => {
 
   it('keeps menu and content pages browsable', () => {
     const menu = renderApp({ config: phoneOnly, route: '/menu/rolls/klassicheskie' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Меню' })).toBeVisible();
-    expect(screen.getByText('14 позиций')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Доставка роллов' })).toBeVisible();
+    const subcategory = document.getElementById('menu-rolls-klassicheskie');
+    expect(subcategory).not.toBeNull();
+    expect(within(subcategory as HTMLElement).getByText('14 позиций')).toBeVisible();
     menu.unmount();
 
-    const about = renderApp({ config: phoneOnly, route: '/about' });
-    expect(screen.getByRole('heading', { level: 1, name: 'О нас' })).toBeVisible();
-    about.unmount();
-
-    const contacts = renderApp({ config: phoneOnly, route: '/contacts' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Контакты' })).toBeVisible();
-    contacts.unmount();
+    const info = renderApp({ config: phoneOnly, route: '/info' });
+    expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
+    info.unmount();
 
     renderApp({ config: phoneOnly, route: '/privacy' });
     expect(screen.getByRole('heading', { level: 1, name: /Политик/u })).toBeVisible();
@@ -240,7 +238,7 @@ describe('phone-only preset', () => {
 
   it('has no links to the screens the preset disables', () => {
     const guarded = /^\/(?:cart|checkout|payment|order|admin)(?:\/|$)/u;
-    const routes = ['/', '/menu/sushi', '/about', '/contacts', '/reviews', '/privacy'];
+    const routes = ['/', '/menu/sushi', '/info', '/reviews', '/privacy'];
 
     for (const route of routes) {
       const view = renderApp({ config: phoneOnly, route });
@@ -258,7 +256,10 @@ describe('phone-only preset', () => {
 
   it('has no inert controls: every visible button opens the item dialog', async () => {
     const user = userEvent.setup();
-    const routes = ['/', '/menu/sushi', '/about', '/contacts', '/reviews', '/privacy'];
+    // `/menu/sushi` redirects to `/` and renders the same 143 home cards, so
+    // sweeping it again only doubles the run time. The redirect itself is
+    // covered by the route tests above.
+    const routes = ['/', '/info', '/reviews', '/privacy'];
 
     for (const route of routes) {
       const view = renderApp({ config: phoneOnly, route });
@@ -269,7 +270,15 @@ describe('phone-only preset', () => {
       expect(screen.queryAllByRole('checkbox'), `checkboxes on ${route}`).toHaveLength(0);
       expect(screen.queryAllByRole('spinbutton'), `number inputs on ${route}`).toHaveLength(0);
 
-      const buttons = screen.queryAllByRole('button');
+      const pagerButtons = screen.queryAllByRole('button', { name: /страниц/iu });
+      if (route === '/reviews') {
+        expect(pagerButtons).toHaveLength(2);
+        expect(screen.getByRole('button', { name: 'Следующая страница' })).toBeEnabled();
+      }
+
+      const buttons = screen
+        .queryAllByRole('button')
+        .filter((button) => !pagerButtons.includes(button));
 
       for (const button of buttons) {
         expect(button, `button "${button.textContent ?? ''}" on ${route}`).toHaveAttribute(
@@ -298,19 +307,19 @@ describe('phone-only preset', () => {
 
       view.unmount();
     }
-  });
+  }, 60_000);
 });
 
 describe('onlinePayment flag', () => {
-  it('offers only cash on delivery and leaves the other features intact', () => {
+  it('offers only cash payment and leaves the other features intact', () => {
     seedCart(2);
     renderApp({ config: configWith({ onlinePayment: false }), route: '/checkout' });
 
     expect(screen.queryByRole('radio', { name: 'Демо-платёж онлайн' })).toBeNull();
-    expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Оплата наличными' })).toBeChecked();
     expect(within(main()).queryByText(/онлайн|демо-платёж|списаний/iu)).toBeNull();
 
-    expect(screen.getByLabelText('Зона доставки')).toBeVisible();
+    expect(screen.getByLabelText('Адрес доставки')).toBeVisible();
     expect(headerLink(/Корзина/)).toBeVisible();
     expect(headerLink('Отзывы')).toBeVisible();
     expect(footerLink('Демо-админка')).toBeVisible();
@@ -332,7 +341,6 @@ describe('onlinePayment flag', () => {
     renderApp({ config: configWith({ onlinePayment: false }), route: '/checkout' });
 
     await fillDeliveryForm(user);
-    await user.selectOptions(screen.getByLabelText('Зона доставки'), 'center');
     await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
 
     expect(
@@ -342,62 +350,6 @@ describe('onlinePayment flag', () => {
       method: 'cash',
       status: 'pending',
     });
-  });
-});
-
-describe('deliveryZones flag', () => {
-  it('hides the zone picker, makes delivery free and keeps the other features', () => {
-    seedCart(2);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/checkout' });
-
-    expect(screen.queryByLabelText('Зона доставки')).toBeNull();
-    expectSummaryValue('Доставка', '0 ₽');
-
-    expect(screen.getByRole('radio', { name: 'Демо-платёж онлайн' })).toBeVisible();
-    expect(headerLink('Отзывы')).toBeVisible();
-    expect(footerLink('Демо-админка')).toBeVisible();
-  });
-
-  it('still blocks a delivery order below the minimum', async () => {
-    const user = userEvent.setup();
-    seedCart(1);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/checkout' });
-
-    await fillDeliveryForm(user);
-    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Оформление' })).toBeVisible();
-    expect(within(checkoutSummary()).getByText('До минимального заказа не хватает 50 ₽.')).toBeVisible();
-    expect(readOrders(window.localStorage).orders).toEqual([]);
-  });
-
-  it('creates an order without a zone snapshot and with free delivery', async () => {
-    const user = userEvent.setup();
-    seedCart(2);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/checkout' });
-
-    await fillDeliveryForm(user);
-    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
-
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Демо-заказ D-1042' }),
-    ).toBeVisible();
-
-    const order = readOrders(window.localStorage).orders[0];
-
-    expect(order?.zone).toBeNull();
-    expect(order?.deliveryCost).toBe(0);
-    expect(order?.total).toBe(500);
-  });
-
-  it('hides the free-delivery progress in the cart', () => {
-    seedCart(1);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/cart' });
-
-    expect(screen.getByRole('progressbar', { name: 'Минимальный заказ' })).toBeVisible();
-    expect(screen.queryByRole('progressbar', { name: 'Бесплатная доставка' })).toBeNull();
-    expect(screen.queryByText(/до бесплатной доставки/iu)).toBeNull();
-    expect(screen.getByText('Доставка бесплатно.')).toBeVisible();
   });
 });
 
@@ -414,12 +366,11 @@ describe('reviews flag', () => {
     expect(footerLink('Демо-админка')).toBeVisible();
   });
 
-  it('removes the about quote and its link', () => {
+  it('keeps the legacy about route on the info page without reviews', () => {
     renderApp({ config: configWith({ reviews: false }), route: '/about' });
 
+    expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
     expect(screen.queryByText(firstReviewText)).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Отзывы гостей' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Все отзывы' })).toBeNull();
   });
 
   it('returns 404 for the reviews route', () => {
@@ -474,9 +425,9 @@ describe('feature-flag dead links', () => {
       forbidden: /^\/reviews(?:\/|$)/u,
     },
     {
-      name: 'reviews-off about',
+      name: 'reviews-off info',
       config: configWith({ reviews: false }),
-      route: '/about',
+      route: '/info',
       forbidden: /^\/reviews(?:\/|$)/u,
     },
     {

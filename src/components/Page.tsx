@@ -7,6 +7,8 @@ interface PageProps {
   readonly config: SiteConfig;
   readonly title: string;
   readonly lead?: string;
+  /** Optional wider or tighter lead frame; the default keeps the shared 2xl measure. */
+  readonly leadClassName?: string;
   readonly children?: ReactNode;
 }
 
@@ -14,7 +16,7 @@ interface PageProps {
  * Standard page frame: one focusable `h1`, a lead paragraph and content.
  * Every page uses it so the heading, title and focus target stay consistent.
  */
-export function Page({ config, title, lead, children }: PageProps) {
+export function Page({ config, title, lead, leadClassName, children }: PageProps) {
   usePageTitle(config, title);
 
   return (
@@ -25,7 +27,15 @@ export function Page({ config, title, lead, children }: PageProps) {
       >
         {title}
       </h1>
-      {lead ? <p className="mt-4 max-w-2xl text-base leading-relaxed text-ink/70">{lead}</p> : null}
+      {lead ? (
+        <p
+          className={
+            leadClassName ?? 'mt-4 max-w-2xl text-base leading-relaxed text-ink/70'
+          }
+        >
+          {lead}
+        </p>
+      ) : null}
       {children ? <div className="mt-8">{children}</div> : null}
     </section>
   );

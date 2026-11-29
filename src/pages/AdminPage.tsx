@@ -1,6 +1,5 @@
 import { useState } from 'react';
 
-import { trackEvent } from '../analytics';
 import { AdminEmptyState, AdminFilterEmptyState } from '../components/admin/AdminEmptyState';
 import { AdminFilters } from '../components/admin/AdminFilters';
 import { AdminNotice } from '../components/admin/AdminNotice';
@@ -42,19 +41,8 @@ export function AdminPage({ config }: AdminPageProps) {
     filter === null ? sortedOrders : sortedOrders.filter((order) => order.status === filter);
 
   function handleStatusChange(number: string, status: OrderStatus): void {
-    const order = orders.find((candidate) => candidate.number === number);
-
-    if (order === undefined) {
-      return;
-    }
-
     changeStatus(number, status);
     setAnnouncement(`Статус заказа ${number}: ${ORDER_STATUS_LABELS[status]}`);
-    trackEvent('admin_status_change', {
-      orderNumber: number,
-      from: order.status,
-      to: status,
-    });
   }
 
   return (

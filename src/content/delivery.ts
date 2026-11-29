@@ -6,7 +6,7 @@
  */
 
 import type { SiteConfig } from '../config/site';
-import { formatRubles, formatZoneSurcharge } from '../lib/format';
+import { formatRubles } from '../lib/format';
 
 export interface DeliveryTerms {
   /** `40–70 минут` from `brand.expectedTime`. */
@@ -23,32 +23,20 @@ export function formatExpectedTime(config: SiteConfig): string {
 }
 
 /**
- * Delivery and pickup terms for content screens. Zone surcharges disappear with
- * the zones flag, matching the checkout rule that delivery is then free.
+ * Delivery and pickup terms for content screens. City delivery has one fixed
+ * fee below the free-delivery threshold; no zone list is shown anywhere.
  */
 export function describeDeliveryTerms(config: SiteConfig): DeliveryTerms {
-  const { brand, money, features } = config;
+  const { brand, money } = config;
   const expectedTime = formatExpectedTime(config);
-  const delivery: string[] = [
-    `Доставка по городу ${brand.city}.`,
-    `Минимальный заказ — ${formatRubles(money.minimumOrder)}.`,
-    `Доставка бесплатна при заказе от ${formatRubles(money.freeDeliveryThreshold)}.`,
-  ];
-
-  if (features.deliveryZones) {
-    const zones = money.deliveryZones
-      .map((zone) => `${zone.label} — ${formatZoneSurcharge(zone.surcharge)}`)
-      .join(', ');
-    delivery.push(`Надбавки по зонам доставки: ${zones}.`);
-  } else {
-    delivery.push('Доставка по городу бесплатная, зоны доставки не выбираются.');
-  }
-
-  delivery.push(`Ожидаемое время — ${expectedTime}.`);
 
   return {
     expectedTime,
-    delivery,
+    delivery: [
+      `Доставка по городу — ${formatRubles(money.cityDeliveryFee)}, бесплатно от ${formatRubles(money.freeDeliveryThreshold)}.`,
+      `Минимальный заказ — ${formatRubles(money.minimumOrder)}.`,
+      `Ожидаемое время — ${expectedTime}.`,
+    ],
     pickup: [
       `Самовывоз по адресу: ${brand.address}.`,
       'Самовывоз без минимального заказа и без надбавки.',

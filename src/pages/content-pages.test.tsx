@@ -1,11 +1,26 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import userEvent from '@testing-library/user-event';
+import { describe, expect, it, vi } from 'vitest';
 
-import { DEMO_STRIP_TEXT } from '../app/copy';
+import { DEMO_STRIP_TEXT, FOOTER_DEMO_NOTE } from '../app/copy';
 import { type SiteConfig, presets } from '../config/site';
 import { PHOTO_CREDIT_CHANGE_NOTE, PHOTO_CREDITS } from '../content/photo-credits';
-import { REVIEW_SOURCE, reviews } from '../reviews';
+import { reviews } from '../reviews';
 import { renderApp } from '../test/render-app';
+
+vi.mock('maplibre-gl', async () => {
+  const { maplibreMockModule } = await import('../test/maplibre-mock');
+
+  return {
+    ...maplibreMockModule(),
+    // jsdom has no WebGL, so the real map cannot start and MapCard must fall back.
+    Map: class {
+      constructor() {
+        throw new Error('WebGL is not available in jsdom');
+      }
+    },
+  };
+});
 
 const full = presets.full;
 const { brand } = full;
@@ -33,91 +48,100 @@ function expectTelLinks(scope: HTMLElement): void {
   }
 }
 
-describe('about page', () => {
-  it('states only public facts about the business', () => {
-    renderApp({ config: full, route: '/about' });
+describe('info page', () => {
+  it('combines public facts, delivery terms and the map block', () => {
+    renderApp({ config: full, route: '/info' });
 
-    expect(screen.getByRole('heading', { level: 1, name: 'О нас' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
     const main = screen.getByRole('main');
-    expect(within(main).getByText(brand.address)).toBeVisible();
-    expect(within(main).getByText(new RegExp(brand.hours))).toBeVisible();
+    expect(within(main).getAllByText(brand.address).length).toBeGreaterThan(0);
+    expect(within(main).getAllByText(new RegExp(brand.hours)).length).toBeGreaterThan(0);
     expectTelLinks(main);
 
-    const categories = screen.getByRole('navigation', { name: 'Категории меню' });
-    expect(within(categories).getByRole('link', { name: 'Суши' })).toHaveAttribute('href', '/menu/sushi');
-    expect(within(categories).getByRole('link', { name: 'Роллы' })).toHaveAttribute('href', '/menu/rolls');
-    expect(within(categories).getByRole('link', { name: 'Сеты' })).toHaveAttribute('href', '/menu/sets');
-
+    expect(screen.getAllByText(/40–70 минут/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
-    expect(screen.getByText(/Доставка бесплатна при заказе от 900 ₽/)).toBeVisible();
+    expect(screen.getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/)).toBeVisible();
     expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
   });
 
-  it('quotes a published review with its source and drops it when reviews are off', () => {
-    const { unmount } = renderApp({ config: full, route: '/about' });
+  it('falls back to the address block when the map cannot start, with no empty map box', async () => {
+    renderApp({ config: full, route: '/info' });
 
-    expect(screen.getByText(reviews[0]?.text ?? '')).toBeVisible();
-    expect(screen.getAllByText(new RegExp(REVIEW_SOURCE)).length).toBeGreaterThan(0);
+    const map = screen.getByRole('region', { name: 'Карта' });
+    const fallback = await within(map).findByTestId('map-fallback');
 
-    unmount();
+    expect(within(fallback).getByText('Карта не загрузилась')).toBeVisible();
+    expect(within(fallback).getByText(brand.address)).toBeVisible();
+    expect(within(fallback).getByText(new RegExp(brand.hours))).toBeVisible();
 
-    renderApp({ config: reviewsOff(), route: '/about' });
-    expect(screen.queryByText(reviews[0]?.text ?? '')).toBeNull();
-  });
-});
+    const route = within(fallback).getByRole('link', { name: 'Построить маршрут' });
+    expect(route).toHaveAttribute('href', brand.mapUrl);
+    expect(route).toHaveAttribute('target', '_blank');
+    expect(route).toHaveAttribute('rel', 'noreferrer');
 
-describe('contacts page', () => {
-  it('shows both phones as tel links, address, hours, expected time and delivery terms', () => {
-    renderApp({ config: full, route: '/contacts' });
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Контакты' })).toBeVisible();
-    const main = screen.getByRole('main');
-    expect(within(main).getByText(brand.address)).toBeVisible();
-    expect(within(main).getByText(new RegExp(brand.hours))).toBeVisible();
-    expectTelLinks(main);
-
-    expect(screen.getByText(/40–70 минут/)).toBeVisible();
-    expect(screen.getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
-    expect(screen.getByText(/Доставка бесплатна при заказе от 900 ₽/)).toBeVisible();
-    expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
-  });
-
-  it('opens the address in Yandex Maps in a new tab without embedding a map', () => {
-    renderApp({ config: full, route: '/contacts' });
-
-    const mapLink = screen.getByRole('link', { name: /Яндекс\.Картах/ });
-    expect(mapLink).toHaveAttribute('href', brand.mapUrl);
-    expect(mapLink).toHaveAttribute('target', '_blank');
-    expect(mapLink).toHaveAttribute('rel', 'noreferrer');
-
+    expect(within(map).getByRole('link', { name: /© OpenStreetMap contributors/ })).toHaveAttribute(
+      'href',
+      'https://www.openstreetmap.org/copyright',
+    );
+    expect(screen.queryByTestId('map')).toBeNull();
     expect(document.querySelector('iframe')).toBeNull();
   });
 });
 
 describe('reviews page', () => {
-  it('lists the six published reviews verbatim with author, date, rating and source', () => {
+  it('pages through all 51 published reviews verbatim, ten per page', async () => {
+    const user = userEvent.setup();
     renderApp({ config: full, route: '/reviews' });
 
     expect(screen.getByRole('heading', { level: 1, name: 'Отзывы' })).toBeVisible();
+    expect(reviews).toHaveLength(51);
 
-    for (const review of reviews) {
-      expect(screen.getByText(review.text)).toBeVisible();
-      expect(screen.getByText(review.author)).toBeVisible();
-      expect(screen.getAllByText(review.date).length).toBeGreaterThan(0);
+    const list = screen.getByRole('list', { name: 'Список отзывов' });
+    const previous = screen.getByRole('button', { name: 'Предыдущая страница' });
+    const next = screen.getByRole('button', { name: 'Следующая страница' });
+
+    expect(previous).toBeDisabled();
+    expect(screen.getByText('Страница 1 из 6')).toBeVisible();
+
+    for (let page = 0; page < 6; page += 1) {
+      const expected = reviews.slice(page * 10, page * 10 + 10);
+
+      expect(within(list).getAllByRole('listitem')).toHaveLength(expected.length);
+      expect(screen.getByText(`Страница ${page + 1} из 6`)).toBeVisible();
+
+      for (const review of expected) {
+        const item = within(list).getByText(review.text).closest('li');
+        expect(item, `missing card for review ${review.id}`).not.toBeNull();
+
+        const card = within(item as HTMLElement);
+        expect(card.getByText(review.author)).toBeVisible();
+        expect(card.getByText(review.date)).toBeVisible();
+        expect(card.getByRole('img', { name: `Оценка ${review.rating} из 5` })).toBeVisible();
+      }
+
+      if (page < 5) {
+        await user.click(next);
+      }
     }
 
-    expect(screen.getAllByText('Отзыв с sakurakam.com')).toHaveLength(reviews.length);
-    expect(screen.getAllByText(/Оценка: 5 из 5/)).toHaveLength(reviews.length);
+    expect(next).toBeDisabled();
+    expect(previous).toBeEnabled();
+
+    await user.click(previous);
+    expect(screen.getByText('Страница 5 из 6')).toBeVisible();
+    expect(within(list).getAllByRole('listitem')).toHaveLength(10);
   });
 
-  it('shows the aggregate with its source and the reviews snapshot date', () => {
+  it('shows the 4,3 of 5 aggregate by 51 reviews without a source or a snapshot date', () => {
     renderApp({ config: full, route: '/reviews' });
 
-    const aggregate = screen.getByText(/4,3 из 5/);
+    const aggregate = screen.getByTestId('reviews-aggregate');
 
-    expect(aggregate).toHaveTextContent(/51 отзыв/);
-    expect(aggregate).toHaveTextContent(/sakurakam\.com/);
-    expect(aggregate).toHaveTextContent(/27\.11\.2026/);
+    expect(aggregate).toHaveTextContent(/4,3 из 5\s*·\s*51 отзыв/u);
+    expect(within(aggregate).getByRole('img', { name: 'Оценка 4,3 из 5' })).toBeVisible();
+    expect(screen.queryByText(/sakurakam/iu)).toBeNull();
+    expect(screen.queryByText(/снимок/iu)).toBeNull();
+    expect(screen.queryByText(/27\.11\.2026/u)).toBeNull();
   });
 
   it('returns 404 when the reviews flag is off', () => {
@@ -129,15 +153,37 @@ describe('reviews page', () => {
 });
 
 describe('privacy page', () => {
-  it('explains the demo, localStorage, no server, no card data and the Metrika condition', () => {
+  it('explains the demo, localStorage, no server and no card data, with no analytics section', () => {
     renderApp({ config: full, route: '/privacy' });
 
     expect(screen.getByRole('heading', { level: 1, name: /Политик/ })).toBeVisible();
     expect(screen.getAllByText(/localStorage/).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/сервер/i).length).toBeGreaterThan(0);
     expect(screen.getAllByText(/карт/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/Метрик/i).length).toBeGreaterThan(0);
-    expect(screen.getAllByText(/ID/).length).toBeGreaterThan(0);
+    expect(
+      within(screen.getByRole('main'))
+        .getAllByRole('heading', { level: 2 })
+        .map((heading) => heading.textContent),
+    ).toEqual([
+      'Какие данные остаются в браузере',
+      'Нет сервера и передачи заказов',
+      'Данные банковской карты',
+      'Карта и тайлы OpenStreetMap',
+      'Атрибуции фотографий',
+    ]);
+  });
+
+  it('explains map tiles, the tile host and the visitor IP address', () => {
+    renderApp({ config: full, route: '/privacy' });
+
+    const section = screen
+      .getByRole('heading', { name: 'Карта и тайлы OpenStreetMap' })
+      .closest('section');
+
+    expect(section).not.toBeNull();
+    expect(section).toHaveTextContent(/OpenStreetMap/);
+    expect(section).toHaveTextContent(/tiles\.openfreemap\.org/);
+    expect(section).toHaveTextContent(/IP-адрес/);
   });
 
   it('names localStorage for the cart and orders and sessionStorage for the drafts', () => {
@@ -153,7 +199,7 @@ describe('privacy page', () => {
     expect(session).toHaveTextContent(/демо-платеж/i);
   });
 
-  it('lists all 21 photo attributions with licence and source links', () => {
+  it('lists all four photo attributions with licence and source links', () => {
     renderApp({ config: full, route: '/privacy' });
 
     const credits = document.getElementById('photo-credits');
@@ -198,28 +244,62 @@ describe('not found page', () => {
 });
 
 describe('footer', () => {
-  it('shows brand, contacts with tel links, navigation, policy, photo credits and snapshot date', () => {
+  it('shows three columns, the demo note and contacts without the menu snapshot date', () => {
     renderApp({ config: full, route: '/' });
 
     const footer = screen.getByRole('contentinfo');
 
     expect(within(footer).getByText(brand.name)).toBeVisible();
+    expect(within(footer).getByText(FOOTER_DEMO_NOTE)).toBeVisible();
     expect(within(footer).getByText(brand.address)).toBeVisible();
     expect(within(footer).getByText(brand.hours)).toBeVisible();
-    expect(within(footer).getByText(/27\.11\.2026/)).toBeVisible();
-
     expectTelLinks(footer);
 
+    expect(within(footer).getByRole('heading', { name: 'Разделы' })).toBeVisible();
+    expect(within(footer).getByRole('heading', { name: 'Контакты' })).toBeVisible();
+    expect(within(footer).queryByRole('heading', { name: 'Демо' })).toBeNull();
+
+    const sections = within(footer).getByRole('navigation', { name: 'Навигация в подвале' });
+    expect(within(sections).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Меню',
+      'Отзывы',
+      'О нас',
+    ]);
+    expect(within(footer).getByRole('link', { name: 'Меню' })).toHaveAttribute('href', '/#menu');
     expect(within(footer).getByRole('link', { name: 'Отзывы' })).toHaveAttribute('href', '/reviews');
-    expect(within(footer).getByRole('link', { name: 'Политика конфиденциальности' })).toHaveAttribute(
+    expect(within(footer).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/info');
+    expect(within(footer).queryByRole('link', { name: 'Контакты' })).toBeNull();
+
+    const documents = within(footer).getByRole('navigation', { name: 'Документы сайта' });
+    expect(within(documents).getAllByRole('link')).toHaveLength(2);
+    expect(within(documents).getByRole('link', { name: 'Политика конфиденциальности' })).toHaveAttribute(
       'href',
       '/privacy',
     );
-    expect(within(footer).getByRole('link', { name: 'Атрибуции фотографий' })).toHaveAttribute(
+    expect(within(documents).getByRole('link', { name: 'Атрибуции фотографий' })).toHaveAttribute(
       'href',
       '/privacy#photo-credits',
     );
-    expect(within(footer).getByRole('link', { name: 'Демо-админка' })).toHaveAttribute('href', '/admin');
+    expect(within(sections).queryByRole('link', { name: 'Политика конфиденциальности' })).toBeNull();
+    expect(within(sections).queryByRole('link', { name: 'Атрибуции фотографий' })).toBeNull();
+
+    expect(within(footer).queryByText(/Дата снимка меню/)).toBeNull();
+    expect(within(footer).queryByText(/27\.11\.2026/)).toBeNull();
+    expect(within(footer).queryByRole('link', { name: 'Адрес на карте' })).toBeNull();
+  });
+
+  it('places the demo admin link right under the demo note', () => {
+    renderApp({ config: full, route: '/' });
+
+    const footer = screen.getByRole('contentinfo');
+    const note = within(footer).getByText(FOOTER_DEMO_NOTE);
+    const admin = within(footer).getByRole('link', { name: 'Демо-админка' });
+    const documents = within(footer).getByRole('navigation', { name: 'Документы сайта' });
+
+    expect(note.parentElement).toContainElement(admin);
+    expect(note.compareDocumentPosition(admin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(admin.compareDocumentPosition(documents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(documents.parentElement).toBe(note.parentElement);
   });
 
   it('hides the reviews navigation and the demo admin link when the flags are off', () => {
@@ -229,5 +309,6 @@ describe('footer', () => {
 
     expect(within(footer).queryByRole('link', { name: 'Отзывы' })).toBeNull();
     expect(within(footer).queryByRole('link', { name: 'Демо-админка' })).toBeNull();
+    expect(within(footer).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/info');
   });
 });

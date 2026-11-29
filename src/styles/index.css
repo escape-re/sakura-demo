@@ -19,12 +19,69 @@
 
   --font-display: "Playfair Display", "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  /*
+   * The cart counter pops in on every add. The `motion-reduce:animate-none`
+   * utility and the global reduced-motion rule both turn it off when the
+   * visitor asks for less motion.
+   */
+  --animate-cart-pop: cart-pop 200ms ease-out;
+
+  @keyframes cart-pop {
+    0% {
+      transform: scale(0.55);
+      opacity: 0;
+    }
+
+    65% {
+      transform: scale(1.12);
+      opacity: 1;
+    }
+
+    100% {
+      transform: scale(1);
+    }
+  }
 }
 
 @layer base {
+  :root {
+    /*
+     * Height of the sticky demo strip plus header. The header keeps one row from
+     * 768 px and two rows below, so the value changes with the breakpoint; menu
+     * anchors use it with scroll-margin-top.
+     */
+    --sticky-header-height: 8.875rem;
+    /*
+     * The sticky menu chips row sits directly under the header: py-2 (16 px),
+     * a 44 px chip and two 1 px borders. Menu anchors must clear both, or the
+     * focused heading lands underneath the chips.
+     */
+    --sticky-menu-chips-height: 3.875rem;
+  }
+
+  @media (min-width: 48rem) {
+    :root {
+      --sticky-header-height: 6.625rem;
+    }
+  }
+
   html {
     -webkit-text-size-adjust: 100%;
     scroll-behavior: smooth;
+  }
+
+  /*
+   * Menu anchors stop below the sticky header. Category and subcategory
+   * anchors also clear the sticky chips row; the block itself starts above
+   * the chips, so it only needs the header offset.
+   */
+  [id^="menu"] {
+    scroll-margin-top: var(--sticky-header-height);
+  }
+
+  [id^="menu-"] {
+    scroll-margin-top: calc(var(--sticky-header-height) + var(--sticky-menu-chips-height));
   }
 
   body {
@@ -68,7 +125,7 @@
     position: absolute;
     top: -4rem;
     left: 0.75rem;
-    z-index: 50;
+    z-index: 60;
     display: inline-flex;
     min-height: 2.75rem;
     align-items: center;

@@ -10,8 +10,6 @@ import {
 } from './checkout';
 
 const fullRules: CheckoutRules = {
-  zonesEnabled: true,
-  zoneIds: ['mkr5', 'center', 'remote'],
   onlinePaymentEnabled: true,
 };
 
@@ -21,12 +19,17 @@ function values(patch: Partial<CheckoutFormValues> = {}): CheckoutFormValues {
     name: 'Анна',
     phone: '+7 906 403-28-68',
     fulfillment: 'delivery',
-    zoneId: 'center',
     address: 'ул. Ленина, 1',
     consent: true,
     ...patch,
   };
 }
+
+describe('checkout form shape', () => {
+  it('has no delivery-zone field', () => {
+    expect(EMPTY_CHECKOUT_FORM).not.toHaveProperty('zoneId');
+  });
+});
 
 describe('normalizeRussianPhone', () => {
   it.each([
@@ -62,12 +65,14 @@ describe('validateCheckout with delivery', () => {
     expect(result.valid).toBe(true);
     expect(result.firstInvalidField).toBeNull();
     expect(result.errors).toEqual({});
-    expect(result.values.name).toBe('Анна');
-    expect(result.values.phone).toBe('+79064032868');
-    expect(result.values.address).toBe('ул. Ленина, 1');
-    expect(result.values.comment).toBe('без лука');
-    expect(result.values.zoneId).toBe('center');
-    expect(result.values.paymentMethod).toBe('cash');
+    expect(result.values).toEqual({
+      name: 'Анна',
+      phone: '+79064032868',
+      fulfillment: 'delivery',
+      address: 'ул. Ленина, 1',
+      comment: 'без лука',
+      paymentMethod: 'cash',
+    });
   });
 
   it('requires a name of at least two characters', () => {
@@ -88,37 +93,20 @@ describe('validateCheckout with delivery', () => {
     expect(result.firstInvalidField).toBe('phone');
   });
 
-  it('requires a zone for delivery while the zones flag is on', () => {
-    const result = validateCheckout({ values: values({ zoneId: '' }), rules: fullRules });
-
-    expect(result.valid).toBe(false);
-    expect(result.errors.zone).toMatch(/зону доставки/i);
-  });
-
-  it('rejects a zone that is not in the config', () => {
-    const result = validateCheckout({ values: values({ zoneId: 'atlantis' }), rules: fullRules });
-
-    expect(result.errors.zone).toMatch(/зону доставки/i);
-  });
-
-  it('requires an address of at least five characters', () => {
+  it('requires a non-empty address and accepts any non-empty text', () => {
     expect(
-      validateCheckout({ values: values({ address: 'дом1' }), rules: fullRules }).errors.address,
+      validateCheckout({ values: values({ address: '' }), rules: fullRules }).errors.address,
     ).toMatch(/адрес/i);
     expect(
-      validateCheckout({ values: values({ address: 'дом12' }), rules: fullRules }).errors.address,
+      validateCheckout({ values: values({ address: '   ' }), rules: fullRules }).errors.address,
+    ).toMatch(/адрес/i);
+    expect(
+      validateCheckout({ values: values({ address: '1' }), rules: fullRules }).errors.address,
     ).toBeUndefined();
-  });
-
-  it('does not ask for a zone when the zones flag is off', () => {
-    const result = validateCheckout({
-      values: values({ zoneId: '' }),
-      rules: { ...fullRules, zonesEnabled: false },
-    });
-
-    expect(result.valid).toBe(true);
-    expect(result.errors.zone).toBeUndefined();
-    expect(result.values.zoneId).toBeNull();
+    expect(
+      validateCheckout({ values: values({ address: 'ул. Ленина, 1' }), rules: fullRules }).errors
+        .address,
+    ).toBeUndefined();
   });
 
   it('requires privacy consent', () => {
@@ -130,12 +118,12 @@ describe('validateCheckout with delivery', () => {
 
   it('returns the first invalid field in form order', () => {
     const result = validateCheckout({
-      values: values({ name: '', phone: 'x', zoneId: '', address: '', consent: false }),
+      values: values({ name: '', phone: 'x', address: '', consent: false }),
       rules: fullRules,
     });
 
     expect(result.firstInvalidField).toBe('name');
-    expect(Object.keys(result.errors).sort()).toEqual(['address', 'consent', 'name', 'phone', 'zone']);
+    expect(Object.keys(result.errors).sort()).toEqual(['address', 'consent', 'name', 'phone']);
   });
 
   it('keeps the chosen online payment method only when it is enabled', () => {
@@ -154,17 +142,15 @@ describe('validateCheckout with delivery', () => {
 });
 
 describe('validateCheckout with pickup', () => {
-  it('ignores zone and address and clears both from the result', () => {
+  it('ignores address and clears it from the result', () => {
     const result = validateCheckout({
-      values: values({ fulfillment: 'pickup', zoneId: '', address: '' }),
+      values: values({ fulfillment: 'pickup', address: '' }),
       rules: fullRules,
     });
 
     expect(result.valid).toBe(true);
-    expect(result.errors.zone).toBeUndefined();
     expect(result.errors.address).toBeUndefined();
     expect(result.values.fulfillment).toBe('pickup');
-    expect(result.values.zoneId).toBeNull();
     expect(result.values.address).toBeNull();
   });
 

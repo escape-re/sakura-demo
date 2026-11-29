@@ -32,7 +32,6 @@ function newOrderInput(patch: Partial<NewOrderInput> = {}): NewOrderInput {
     deliveryCost: 50,
     total: 550,
     fulfillment: 'delivery',
-    zone: { id: 'center', label: 'Центр', surcharge: 50 },
     address: 'ул. Ленина, 1',
     contacts: { name: 'Анна', phone: '+79064032868' },
     comment: 'Позвонить заранее',
@@ -127,7 +126,6 @@ describe('demo admin', () => {
         patch: {
           createdAt: new Date('2026-11-27T10:00:00.000Z'),
           fulfillment: 'pickup',
-          zone: null,
           address: null,
           deliveryCost: 0,
           total: 500,
@@ -215,7 +213,7 @@ const allowedActionMatrix: readonly {
 ];
 
 function pickupPatch(): Partial<NewOrderInput> {
-  return { fulfillment: 'pickup', zone: null, address: null, deliveryCost: 0, total: 500 };
+  return { fulfillment: 'pickup', address: null, deliveryCost: 0, total: 500 };
 }
 
 async function openDetails(
@@ -247,6 +245,9 @@ describe('demo admin order details', () => {
     expect(within(lines).getByText('Чука салат')).toBeVisible();
     expect(within(lines).getByText('2 × 250 ₽')).toBeVisible();
     expect(within(lines).getByText('500 ₽')).toBeVisible();
+    expect(within(details).getByText('Сумма заказа')).toBeVisible();
+    expect(within(details).queryByText('Подытог')).toBeNull();
+    expect(within(details).getByText('Итого')).toBeVisible();
 
     expect(within(details).getByText('Анна')).toBeVisible();
     expect(within(details).getByRole('link', { name: '+7 906 403-28-68' })).toHaveAttribute(
@@ -254,6 +255,7 @@ describe('demo admin order details', () => {
       'tel:+79064032868',
     );
     expect(within(details).getByText(/Доставка по адресу: ул\. Ленина, 1/)).toBeVisible();
+    expect(within(details).queryByText(/Зона доставки/)).toBeNull();
     expect(within(details).getByText('Позвонить заранее')).toBeVisible();
     expect(within(details).getByText('Демо-платёж онлайн')).toBeVisible();
     expect(within(details).getByText('оплачен')).toBeVisible();
@@ -262,6 +264,17 @@ describe('demo admin order details', () => {
     expect(within(history).getAllByRole('listitem')).toHaveLength(1);
     expect(within(history).getByText('Новый')).toBeVisible();
     expect(within(history).getByText('27.11.2026, 22:11')).toBeVisible();
+  });
+
+  it('labels cash payment in the order details', async () => {
+    const user = userEvent.setup();
+    seedOrders([{}]);
+    renderApp({ config: full, route: '/admin' });
+
+    const details = await openDetails(user, 'D-1042');
+
+    expect(within(details).getByText('Оплата наличными')).toBeVisible();
+    expect(within(details).queryByText('Демо-платёж онлайн')).toBeNull();
   });
 
   it('shows the pickup point instead of a delivery address for a pickup order', async () => {

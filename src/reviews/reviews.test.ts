@@ -3,58 +3,82 @@ import { describe, expect, it } from 'vitest';
 
 import { reviews, reviewsAggregate } from './index';
 
-const published = [
-  {
-    author: 'Юлия',
-    date: '12.09.2026',
-    text: 'Сегодня заказала роллы впервые, все очень вкусно, ничего не разваливается и доставка была раньше намного что очень радует',
-  },
-  {
-    author: 'Стас',
-    date: '12.09.2026',
-    text: 'Спасибо большое! Ролы былы очень вкусные',
-  },
-  {
-    author: 'Элеонора',
-    date: '12.09.2026',
-    text: 'Роллы бомбические! Повара знают своë дело и делают его на совесть. Сделали всë быстро и качественно. Спасибо!',
-  },
-  {
-    author: 'Наталия',
-    date: '12.09.2026',
-    text: 'Очень вкусные роллы!девчонки приготовили за 30 мин,спасибо все замечательно!',
-  },
-  {
-    author: 'Анастасия',
-    date: '25.10.2023',
-    text: 'Всегда заказываю только у них, оооочень вкусные сеты, всем советую, доставка попой долгая. Но оно того стоит',
-  },
-  {
-    author: 'Марина',
-    date: '25.10.2023',
-    text: 'Самые вкусные роллы на моей памяти, доставка быстрая. Жирный лайк',
-  },
-] as const;
+const TOTAL = 51;
+const SUM = 219;
+
+const RATING_COUNTS = {
+  1: 4,
+  2: 2,
+  3: 3,
+  4: 8,
+  5: 34,
+} as const;
+
+const FIRST_REVIEW = {
+  id: '2311',
+  author: 'Юлия',
+  date: '12.09.2026',
+  rating: 5,
+  text: 'Сегодня заказала роллы впервые, все очень вкусно, ничего не разваливается и доставка была раньше намного что очень радует',
+} as const;
+
+const LAST_REVIEW = {
+  id: '190',
+  author: 'Евгений',
+  date: '07.12.2016',
+  rating: 5,
+  text: 'Все очень вкусно и быстро. Спасибо.',
+} as const;
+
+function reviewById(id: string): (typeof reviews)[number] | undefined {
+  return reviews.find((review) => review.id === id);
+}
 
 describe('published reviews', () => {
-  it('contains exactly the six reviews in the published order', () => {
-    expect(reviews.map((review) => review.author)).toEqual(published.map((review) => review.author));
+  it('contains all 51 reviews with unique ids', () => {
+    expect(reviews).toHaveLength(TOTAL);
+    expect(new Set(reviews.map((review) => review.id)).size).toBe(TOTAL);
   });
 
-  it.each(published.map((review, index) => ({ ...review, index })))(
-    'keeps the $author review verbatim with date, rating and source',
-    ({ index, author, date, text }) => {
-      const review = reviews[index];
+  it('keeps the source order from the newest review to the oldest', () => {
+    const timestamps = reviews.map((review) => {
+      const [day, month, year] = review.date.split('.');
+      return Number(`${year}${month}${day}`);
+    });
 
-      expect(review).toMatchObject({ author, date, text, rating: 5 });
-      expect(review?.source).toBe('Отзыв с sakurakam.com');
-    },
-  );
+    expect(timestamps).toEqual([...timestamps].sort((left, right) => right - left));
+  });
 
-  it('carries the 4,3 of 5 aggregate by 51 reviews with source and snapshot date', () => {
-    expect(reviewsAggregate.average).toBe(4.3);
-    expect(reviewsAggregate.total).toBe(51);
-    expect(reviewsAggregate.source).toBe('sakurakam.com');
-    expect(reviewsAggregate.snapshotDate).toBe('27.11.2026');
+  it('starts with the newest review and ends with the oldest', () => {
+    expect(reviews[0]).toEqual(FIRST_REVIEW);
+    expect(reviews.at(-1)).toEqual(LAST_REVIEW);
+  });
+
+  it('keeps every review field verbatim and drops the provenance fields', () => {
+    for (const review of reviews) {
+      expect(Object.keys(review).sort()).toEqual(['author', 'date', 'id', 'rating', 'text']);
+    }
+
+    expect(reviewById('2470')?.text).toBe('Спасибо большое! Ролы былы очень вкусные');
+    expect(reviewById('2624')?.text).toBe(
+      'Очень вкусные роллы!девчонки приготовили за 30 мин,спасибо все замечательно!',
+    );
+    expect(reviewById('1346')?.text).toContain('мясную пицу');
+    expect(reviewById('2311')?.text).not.toContain('пицц');
+  });
+
+  it('carries the published rating distribution, total and sum', () => {
+    const distribution = reviews.reduce<Record<number, number>>((counts, review) => {
+      counts[review.rating] = (counts[review.rating] ?? 0) + 1;
+      return counts;
+    }, {});
+
+    expect(distribution).toEqual(RATING_COUNTS);
+    expect(reviews.reduce((sum, review) => sum + review.rating, 0)).toBe(SUM);
+  });
+
+  it('publishes the 4,3 of 5 average by 51 reviews without source or snapshot date', () => {
+    expect(reviewsAggregate).toEqual({ average: 4.3, total: TOTAL });
+    expect(reviewsAggregate.average).toBe(Number((SUM / TOTAL).toFixed(1)));
   });
 });

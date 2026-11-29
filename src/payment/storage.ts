@@ -14,7 +14,6 @@ import {
   isRecord,
   parseOrderContacts,
   parseOrderLine,
-  parseOrderZone,
 } from '../orders/snapshot';
 import type { OrderLineSnapshot } from '../orders/types';
 import type { PaymentDraft } from './payment';
@@ -41,11 +40,6 @@ function parseDraftValue(value: unknown): PaymentDraft | null {
   }
 
   if (value.fulfillment !== 'delivery' && value.fulfillment !== 'pickup') {
-    return null;
-  }
-
-  const zone = parseOrderZone(value.zone);
-  if (zone === undefined) {
     return null;
   }
 
@@ -84,7 +78,6 @@ function parseDraftValue(value: unknown): PaymentDraft | null {
     deliveryCost: value.deliveryCost,
     total: value.total,
     fulfillment: value.fulfillment,
-    zone,
     address: value.address,
     contacts,
     comment: value.comment,
@@ -112,7 +105,6 @@ export function serializePaymentDraft(draft: PaymentDraft): string {
     deliveryCost: draft.deliveryCost,
     total: draft.total,
     fulfillment: draft.fulfillment,
-    zone: draft.zone,
     address: draft.address,
     contacts: draft.contacts,
     comment: draft.comment,

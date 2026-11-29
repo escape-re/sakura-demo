@@ -32,21 +32,21 @@ export function SiteHeader({ config }: SiteHeaderProps) {
   const cartStatus = announcement === '' ? 'Корзина пуста' : announcement;
 
   return (
-    <header className="border-b border-ink/10 bg-paper">
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-6 gap-y-2 px-4 py-3">
+    <header>
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 md:flex-nowrap md:gap-x-6 md:py-3">
         <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-ink">
-          <BrandMark className="h-8 w-8 text-vermilion" />
+          <BrandMark className="hidden h-8 w-8 shrink-0 text-vermilion sm:block" />
           <span className="font-display text-2xl font-semibold tracking-wide">{config.brand.name}</span>
         </Link>
 
-        <nav aria-label="Основная навигация" className="order-3 w-full sm:order-none sm:w-auto">
+        <nav
+          aria-label="Основная навигация"
+          className="order-3 flex w-full items-center md:order-none md:w-auto md:translate-y-[5px]"
+        >
           <ul className="flex flex-wrap items-center gap-x-5 text-sm">
             {navItems.map((item) => (
               <li key={item.to}>
-                <Link
-                  to={item.to}
-                  className="inline-flex min-h-11 min-w-11 items-center text-ink/80 hover:underline"
-                >
+                <Link to={item.to} className="inline-block py-3 text-ink/80 hover:underline">
                   {item.label}
                 </Link>
               </li>
@@ -54,11 +54,14 @@ export function SiteHeader({ config }: SiteHeaderProps) {
           </ul>
         </nav>
 
-        <div className="ml-auto flex items-center gap-2" data-slot="header-actions">
+        <div
+          className="ml-auto flex items-center gap-1.5 md:self-center md:gap-2"
+          data-slot="header-actions"
+        >
           {primaryPhone ? (
             <a
               href={`tel:${primaryPhone.tel}`}
-              className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-4 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
+              className="inline-flex min-h-11 items-center rounded-full bg-vermilion px-3 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink md:px-4"
             >
               Позвонить
             </a>
@@ -67,11 +70,11 @@ export function SiteHeader({ config }: SiteHeaderProps) {
             <>
               <Link
                 to="/cart"
-                className="inline-flex min-h-11 items-center gap-2 rounded-full border border-ink/20 bg-paper-raised px-3 text-sm font-medium text-ink transition-colors hover:border-ink"
+                className="inline-flex min-h-11 items-center gap-1.5 rounded-full border border-ink/20 bg-paper-raised px-2.5 text-sm font-medium text-ink transition-colors hover:border-ink md:gap-2 md:px-3"
               >
                 <svg
                   viewBox="0 0 24 24"
-                  className="h-5 w-5"
+                  className="h-4 w-4 md:h-5 md:w-5"
                   fill="none"
                   stroke="currentColor"
                   strokeWidth="1.8"
@@ -87,7 +90,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
                 <span>Корзина</span>
                 <span
                   aria-hidden="true"
-                  className="inline-flex min-w-6 items-center justify-center rounded-full bg-vermilion px-1.5 text-xs font-semibold tabular-nums text-on-vermilion"
+                  className="inline-flex min-w-5 items-center justify-center rounded-full bg-vermilion px-1 text-xs font-semibold tabular-nums text-on-vermilion md:min-w-6 md:px-1.5"
                 >
                   {menuItemCount}
                 </span>
