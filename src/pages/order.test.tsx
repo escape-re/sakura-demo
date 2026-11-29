@@ -78,6 +78,9 @@ describe('demo order screen', () => {
     expect(within(lines).getByText('2 × 250 ₽')).toBeVisible();
 
     const totals = screen.getByRole('region', { name: 'Итог заказа' });
+    expect(within(totals).getByText('Сумма заказа')).toBeVisible();
+    expect(within(totals).queryByText('Подытог')).toBeNull();
+    expect(within(totals).getByText('Итого')).toBeVisible();
     expect(within(totals).getByText('500 ₽')).toBeVisible();
     expect(within(totals).getByText('50 ₽')).toBeVisible();
     expect(within(totals).getByText('550 ₽')).toBeVisible();

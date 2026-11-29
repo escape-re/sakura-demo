@@ -90,6 +90,16 @@ describe('cart lines', () => {
   });
 });
 
+describe('cart summary', () => {
+  it('labels the subtotal row "Сумма заказа" and never "Подытог"', () => {
+    seedMenuLines([chuka.id, 1]);
+    renderApp({ config: full, route: '/cart' });
+
+    expect(within(summary()).getByText('Сумма заказа')).toBeVisible();
+    expect(within(summary()).queryByText('Подытог')).toBeNull();
+  });
+});
+
 describe('order additions', () => {
   it('lists all six additions with their prices', () => {
     seedMenuLines([chuka.id, 1]);
