@@ -74,3 +74,39 @@ export function formatPhone(phone: string): string {
 
   return `+7 ${digits.slice(1, 4)} ${digits.slice(4, 7)}-${digits.slice(7, 9)}-${digits.slice(9, 11)}`;
 }
+
+/**
+ * Masks phone input as `+7 (906) 403-28-68` while the visitor types or pastes.
+ *
+ * Only digits survive; a leading `8` becomes the country code and a number
+ * without one gains `+7`. The mask grows with the entered digits and never
+ * exceeds eleven of them. Orders store the normalized `+79064032868`; this
+ * formatter is for the field only.
+ */
+export function formatPhoneInput(value: string): string {
+  const digits = value.replace(/\D/gu, '');
+
+  if (digits === '') {
+    return '';
+  }
+
+  const withCountryCode = digits.startsWith('8') ? `7${digits.slice(1)}` : digits;
+  const normalized = withCountryCode.startsWith('7') ? withCountryCode : `7${withCountryCode}`;
+  const subscriber = normalized.slice(1, 11);
+
+  let masked = '+7';
+  if (subscriber.length > 0) {
+    masked += ` (${subscriber.slice(0, 3)}`;
+  }
+  if (subscriber.length > 3) {
+    masked += `) ${subscriber.slice(3, 6)}`;
+  }
+  if (subscriber.length > 6) {
+    masked += `-${subscriber.slice(6, 8)}`;
+  }
+  if (subscriber.length > 8) {
+    masked += `-${subscriber.slice(8, 10)}`;
+  }
+
+  return masked;
+}

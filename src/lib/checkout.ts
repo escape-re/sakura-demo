@@ -45,7 +45,7 @@ export const CHECKOUT_FIELD_ORDER: readonly CheckoutField[] = [
 export const CHECKOUT_ERROR_MESSAGES = {
   name: 'Укажите имя: минимум 2 символа.',
   phone: 'Укажите российский телефон: 10 или 11 цифр.',
-  address: 'Укажите адрес доставки: минимум 5 символов.',
+  address: 'Укажите адрес доставки.',
   consent: 'Подтвердите согласие с политикой конфиденциальности.',
 } as const satisfies Record<CheckoutField, string>;
 
@@ -119,7 +119,7 @@ export function validateCheckout(input: {
 
   const delivery = values.fulfillment === 'delivery';
   const address = delivery ? values.address.trim() : null;
-  if (address !== null && address.length < 5) {
+  if (address !== null && address === '') {
     errors.address = CHECKOUT_ERROR_MESSAGES.address;
   }
 

@@ -266,6 +266,17 @@ describe('demo admin order details', () => {
     expect(within(history).getByText('27.11.2026, 22:11')).toBeVisible();
   });
 
+  it('labels cash payment in the order details', async () => {
+    const user = userEvent.setup();
+    seedOrders([{}]);
+    renderApp({ config: full, route: '/admin' });
+
+    const details = await openDetails(user, 'D-1042');
+
+    expect(within(details).getByText('Оплата наличными')).toBeVisible();
+    expect(within(details).queryByText('Демо-платёж онлайн')).toBeNull();
+  });
+
   it('shows the pickup point instead of a delivery address for a pickup order', async () => {
     const user = userEvent.setup();
     seedOrders([{ patch: pickupPatch() }]);

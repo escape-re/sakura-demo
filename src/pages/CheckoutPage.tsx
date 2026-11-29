@@ -17,6 +17,7 @@ import {
   validateCheckout,
 } from '../lib/checkout';
 import { calculateDeliveryCost } from '../lib/delivery';
+import { formatPhoneInput } from '../lib/format';
 import { menuItems } from '../menu';
 import { buildOrderLines } from '../orders/order';
 import { useOrders } from '../orders/OrdersProvider';
@@ -68,10 +69,16 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
   const { createOrder } = useOrders();
   const storage = resolveCheckoutStorage();
 
-  const [values, setValues] = useState<CheckoutFormValues>(() => ({
-    ...EMPTY_CHECKOUT_FORM,
-    ...readCheckoutDraft(storage),
-  }));
+  const [values, setValues] = useState<CheckoutFormValues>(() => {
+    const draft = readCheckoutDraft(storage);
+
+    return {
+      ...EMPTY_CHECKOUT_FORM,
+      ...draft,
+      // Old drafts may hold raw input; the field always shows the mask.
+      phone: formatPhoneInput(draft.phone),
+    };
+  });
   const [errors, setErrors] = useState<Readonly<Partial<Record<CheckoutField, string>>>>({});
 
   // The empty-cart guard must not hijack the order screen right after a
@@ -284,7 +291,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
                   id="checkout-phone"
                   ref={phoneRef}
                   value={values.phone}
-                  onChange={(event) => updateField('phone', event.target.value)}
+                  onChange={(event) => updateField('phone', formatPhoneInput(event.target.value))}
                   aria-invalid={phoneError !== undefined}
                   aria-describedby={phoneError === undefined ? undefined : 'checkout-phone-error'}
                   autoComplete="tel"
@@ -364,7 +371,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
                   onChange={() => updateField('paymentMethod', 'cash')}
                   className="h-4 w-4 accent-vermilion"
                 />
-                Оплата при получении
+                Оплата наличными
               </label>
               {onlinePaymentEnabled ? (
                 <label className="inline-flex min-h-11 items-center gap-2 text-sm text-ink">

@@ -93,12 +93,19 @@ describe('validateCheckout with delivery', () => {
     expect(result.firstInvalidField).toBe('phone');
   });
 
-  it('requires an address of at least five characters', () => {
+  it('requires a non-empty address and accepts any non-empty text', () => {
     expect(
-      validateCheckout({ values: values({ address: 'дом1' }), rules: fullRules }).errors.address,
+      validateCheckout({ values: values({ address: '' }), rules: fullRules }).errors.address,
     ).toMatch(/адрес/i);
     expect(
-      validateCheckout({ values: values({ address: 'дом12' }), rules: fullRules }).errors.address,
+      validateCheckout({ values: values({ address: '   ' }), rules: fullRules }).errors.address,
+    ).toMatch(/адрес/i);
+    expect(
+      validateCheckout({ values: values({ address: '1' }), rules: fullRules }).errors.address,
+    ).toBeUndefined();
+    expect(
+      validateCheckout({ values: values({ address: 'ул. Ленина, 1' }), rules: fullRules }).errors
+        .address,
     ).toBeUndefined();
   });
 

@@ -3,7 +3,7 @@ import userEvent, { type UserEvent } from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { CART_STORAGE_KEY, serializeCart } from '../cart/storage';
-import { CHECKOUT_STORAGE_KEY } from '../checkout/storage';
+import { CHECKOUT_STORAGE_KEY, serializeCheckoutDraft } from '../checkout/storage';
 import { type SiteConfig, presets } from '../config/site';
 import { menuItems } from '../menu';
 import { readOrders } from '../orders/storage';
@@ -98,7 +98,7 @@ describe('checkout validation', () => {
     expect(screen.getByRole('heading', { level: 1, name: 'Оформление' })).toBeVisible();
     expect(screen.getByText('Укажите имя: минимум 2 символа.')).toBeVisible();
     expect(screen.getByText('Укажите российский телефон: 10 или 11 цифр.')).toBeVisible();
-    expect(screen.getByText('Укажите адрес доставки: минимум 5 символов.')).toBeVisible();
+    expect(screen.getByText('Укажите адрес доставки.')).toBeVisible();
     expect(
       screen.getByText('Подтвердите согласие с политикой конфиденциальности.'),
     ).toBeVisible();
@@ -128,33 +128,59 @@ describe('checkout validation', () => {
     expect(screen.getByLabelText('Телефон')).toHaveFocus();
   });
 
-  it('validates the address length and accepts a five-character address', async () => {
+  it('rejects a blank address and accepts any non-empty address', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
     await fillContacts(user);
     await giveConsent(user);
-    await user.type(screen.getByLabelText('Адрес доставки'), 'дом1');
+    await user.type(screen.getByLabelText('Адрес доставки'), '   ');
     await submitCheckout(user);
 
-    expect(screen.getByText('Укажите адрес доставки: минимум 5 символов.')).toBeVisible();
+    expect(screen.getByText('Укажите адрес доставки.')).toBeVisible();
     expect(screen.getByLabelText('Адрес доставки')).toHaveFocus();
 
-    await user.type(screen.getByLabelText('Адрес доставки'), '2');
+    await user.clear(screen.getByLabelText('Адрес доставки'));
+    await user.type(screen.getByLabelText('Адрес доставки'), '1');
     await submitCheckout(user);
 
     expect(await screen.findByRole('heading', { level: 1, name: /Демо-заказ D-/ })).toBeVisible();
+    expect(screen.getByText(/Доставка по адресу: 1\./)).toBeVisible();
   });
 });
 
 describe('checkout phone', () => {
+  it('masks typed digits as +7 (906) 403-28-68 while the field is edited', async () => {
+    const user = userEvent.setup();
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/checkout' });
+
+    const phone = screen.getByLabelText('Телефон');
+    await user.type(phone, '89064032868');
+
+    expect(phone).toHaveValue('+7 (906) 403-28-68');
+  });
+
+  it('cleans a pasted phone to the mask and drops non-digits', async () => {
+    const user = userEvent.setup();
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/checkout' });
+
+    const phone = screen.getByLabelText('Телефон');
+    await user.click(phone);
+    await user.paste('8 (906) 403-28-68 доб. 12');
+
+    expect(phone).toHaveValue('+7 (906) 403-28-68');
+  });
+
   it('normalizes the phone to +7 in the created order and shows it formatted', async () => {
     const user = userEvent.setup();
     seedMenuLines([chuka.id, 2]);
     renderApp({ config: full, route: '/checkout' });
 
     await fillContacts(user, { phone: '8 (906) 403-28-68' });
+    expect(screen.getByLabelText('Телефон')).toHaveValue('+7 (906) 403-28-68');
     await fillAddress(user);
     await giveConsent(user);
     await submitCheckout(user);
@@ -305,10 +331,28 @@ describe('checkout draft', () => {
     renderApp({ config: full, route: '/checkout' });
 
     expect(screen.getByLabelText('Имя')).toHaveValue('Анна');
-    expect(screen.getByLabelText('Телефон')).toHaveValue('8 906 403-28-68');
+    expect(screen.getByLabelText('Телефон')).toHaveValue('+7 (906) 403-28-68');
     expect(screen.getByLabelText('Адрес доставки')).toHaveValue('ул. Ленина, 1');
     expect(screen.getByLabelText('Комментарий')).toHaveValue('Без лука');
     expect(screen.getByRole('checkbox', { name: /политик/i })).not.toBeChecked();
+  });
+
+  it('shows a raw phone from an older draft through the mask', () => {
+    window.sessionStorage.setItem(
+      CHECKOUT_STORAGE_KEY,
+      serializeCheckoutDraft({
+        name: 'Анна',
+        phone: '8 906 403-28-68',
+        fulfillment: 'delivery',
+        address: 'ул. Ленина, 1',
+        comment: '',
+        paymentMethod: 'cash',
+      }),
+    );
+    seedMenuLines([chuka.id, 2]);
+    renderApp({ config: full, route: '/checkout' });
+
+    expect(screen.getByLabelText('Телефон')).toHaveValue('+7 (906) 403-28-68');
   });
 
   it('falls back to an empty form when the stored draft is corrupted', () => {
@@ -356,7 +400,7 @@ describe('checkout success', () => {
     ]);
 
     const main = screen.getByRole('main');
-    expect(within(main).getByText('Оплата при получении')).toBeVisible();
+    expect(within(main).getByText('Оплата наличными')).toBeVisible();
     expect(within(main).getByText('ожидает оплаты')).toBeVisible();
     expect(within(main).getByText(/не отправлен на кухню/)).toBeVisible();
     expect(within(main).getByText(/Telegram или CRM/)).toBeVisible();
@@ -404,7 +448,7 @@ describe('online payment seam', () => {
     renderApp({ config, route: '/checkout' });
 
     expect(screen.queryByRole('radio', { name: 'Демо-платёж онлайн' })).toBeNull();
-    expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Оплата наличными' })).toBeChecked();
   });
 });
 

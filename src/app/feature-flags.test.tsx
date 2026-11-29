@@ -142,7 +142,7 @@ describe('full preset', () => {
     expect(screen.queryByLabelText(/зон/iu)).toBeNull();
     expectSummaryValue('Доставка', '50 ₽');
     expect(screen.getByRole('radio', { name: 'Демо-платёж онлайн' })).toBeVisible();
-    expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeVisible();
+    expect(screen.getByRole('radio', { name: 'Оплата наличными' })).toBeVisible();
   });
 
   it('opens the demo payment, reviews and demo admin screens', () => {
@@ -300,12 +300,12 @@ describe('phone-only preset', () => {
 });
 
 describe('onlinePayment flag', () => {
-  it('offers only cash on delivery and leaves the other features intact', () => {
+  it('offers only cash payment and leaves the other features intact', () => {
     seedCart(2);
     renderApp({ config: configWith({ onlinePayment: false }), route: '/checkout' });
 
     expect(screen.queryByRole('radio', { name: 'Демо-платёж онлайн' })).toBeNull();
-    expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeChecked();
+    expect(screen.getByRole('radio', { name: 'Оплата наличными' })).toBeChecked();
     expect(within(main()).queryByText(/онлайн|демо-платёж|списаний/iu)).toBeNull();
 
     expect(screen.getByLabelText('Адрес доставки')).toBeVisible();
