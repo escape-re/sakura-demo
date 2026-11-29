@@ -1,24 +1,26 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import { calculateDeliveryCost, type DeliveryCostInput } from './delivery';
+import { calculateDeliveryCost, type DeliveryCostInput, type DeliveryRules } from './delivery';
+
+const rules: DeliveryRules = {
+  minimumOrder: 300,
+  freeDeliveryThreshold: 900,
+  cityDeliveryFee: 50,
+};
 
 function input(patch: Partial<DeliveryCostInput> = {}): DeliveryCostInput {
   return {
     fulfillment: 'delivery',
     subtotal: 300,
-    zoneSurcharge: 50,
-    zonesEnabled: true,
-    rules: { minimumOrder: 300, freeDeliveryThreshold: 900 },
+    rules,
     ...patch,
   };
 }
 
 describe('pickup', () => {
-  it('costs nothing and ignores the minimum order and the zone surcharge', () => {
-    const result = calculateDeliveryCost(
-      input({ fulfillment: 'pickup', subtotal: 0, zoneSurcharge: 100 }),
-    );
+  it('costs nothing and ignores the minimum order', () => {
+    const result = calculateDeliveryCost(input({ fulfillment: 'pickup', subtotal: 0 }));
 
     expect(result.status).toBe('pickup');
     expect(result.deliveryCost).toBe(0);
@@ -27,9 +29,7 @@ describe('pickup', () => {
   });
 
   it('lets a pickup order below the minimum through at its subtotal', () => {
-    const result = calculateDeliveryCost(
-      input({ fulfillment: 'pickup', subtotal: 250, zoneSurcharge: 100 }),
-    );
+    const result = calculateDeliveryCost(input({ fulfillment: 'pickup', subtotal: 250 }));
 
     expect(result.deliveryCost).toBe(0);
     expect(result.total).toBe(250);
@@ -46,8 +46,8 @@ describe('delivery below the minimum order', () => {
     expect(result.missingToMinimum).toBe(1);
   });
 
-  it('starts calculating at exactly 300', () => {
-    const result = calculateDeliveryCost(input({ subtotal: 300, zoneSurcharge: 50 }));
+  it('starts charging the city fee at exactly 300', () => {
+    const result = calculateDeliveryCost(input({ subtotal: 300 }));
 
     expect(result.status).toBe('surcharge');
     expect(result.deliveryCost).toBe(50);
@@ -56,57 +56,48 @@ describe('delivery below the minimum order', () => {
   });
 });
 
-describe('delivery zone surcharges', () => {
+describe('fixed city delivery fee', () => {
   it.each([
-    [0, 300, 300],
-    [50, 300, 350],
-    [100, 300, 400],
-    [100, 899, 999],
-  ])('adds a %i ₽ surcharge to the %i ₽ order', (surcharge, subtotal, total) => {
-    const result = calculateDeliveryCost(input({ subtotal, zoneSurcharge: surcharge }));
+    [300, 350],
+    [500, 550],
+    [899, 949],
+  ])('adds 50 ₽ to a %i ₽ delivery order', (subtotal, total) => {
+    const result = calculateDeliveryCost(input({ subtotal }));
 
     expect(result.status).toBe('surcharge');
-    expect(result.deliveryCost).toBe(surcharge);
+    expect(result.deliveryCost).toBe(50);
     expect(result.total).toBe(total);
   });
 
-  it('asks for a zone before calculating a chargeable delivery', () => {
-    const result = calculateDeliveryCost(input({ subtotal: 500, zoneSurcharge: null }));
+  it('reads the fee and the threshold from the rules', () => {
+    const result = calculateDeliveryCost(
+      input({
+        subtotal: 400,
+        rules: { minimumOrder: 300, freeDeliveryThreshold: 1000, cityDeliveryFee: 70 },
+      }),
+    );
 
-    expect(result.status).toBe('zone-required');
-    expect(result.deliveryCost).toBeNull();
-    expect(result.total).toBe(500);
+    expect(result.status).toBe('surcharge');
+    expect(result.deliveryCost).toBe(70);
+    expect(result.total).toBe(470);
   });
 });
 
 describe('free delivery', () => {
-  it('waives the zone surcharge at exactly 900', () => {
-    const result = calculateDeliveryCost(input({ subtotal: 900, zoneSurcharge: 100 }));
+  it('costs nothing at exactly 900', () => {
+    const result = calculateDeliveryCost(input({ subtotal: 900 }));
 
     expect(result.status).toBe('free');
     expect(result.deliveryCost).toBe(0);
     expect(result.total).toBe(900);
   });
 
-  it('does not need a zone above the threshold', () => {
-    const result = calculateDeliveryCost(input({ subtotal: 1200, zoneSurcharge: null }));
+  it('stays free above the threshold', () => {
+    const result = calculateDeliveryCost(input({ subtotal: 1200 }));
 
     expect(result.status).toBe('free');
     expect(result.deliveryCost).toBe(0);
-  });
-});
-
-describe('delivery zones flag off', () => {
-  it('makes delivery free while the minimum order still applies', () => {
-    const free = calculateDeliveryCost(
-      input({ zonesEnabled: false, subtotal: 300, zoneSurcharge: 100 }),
-    );
-    const blocked = calculateDeliveryCost(input({ zonesEnabled: false, subtotal: 299 }));
-
-    expect(free.status).toBe('free');
-    expect(free.deliveryCost).toBe(0);
-    expect(free.total).toBe(300);
-    expect(blocked.status).toBe('below-minimum');
-    expect(blocked.missingToMinimum).toBe(1);
+    expect(result.total).toBe(1200);
+    expect(result.missingToMinimum).toBe(0);
   });
 });

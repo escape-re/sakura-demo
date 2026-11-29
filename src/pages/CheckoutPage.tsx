@@ -18,11 +18,9 @@ import {
   validateCheckout,
 } from '../lib/checkout';
 import { calculateDeliveryCost } from '../lib/delivery';
-import { formatZoneSurcharge } from '../lib/format';
 import { menuItems } from '../menu';
 import { buildOrderLines } from '../orders/order';
 import { useOrders } from '../orders/OrdersProvider';
-import type { OrderZoneSnapshot } from '../orders/types';
 import { createPaymentDraft } from '../payment/payment';
 import {
   clearPaymentDraft,
@@ -46,7 +44,6 @@ function toDraft(values: CheckoutFormValues) {
     name: values.name,
     phone: values.phone,
     fulfillment: values.fulfillment,
-    zoneId: values.zoneId,
     address: values.address,
     comment: values.comment,
     paymentMethod: values.paymentMethod,
@@ -84,7 +81,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
   const beginCheckoutTracked = useRef(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
-  const zoneRef = useRef<HTMLSelectElement>(null);
   const addressRef = useRef<HTMLInputElement>(null);
   const consentRef = useRef<HTMLInputElement>(null);
 
@@ -108,22 +104,15 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
     });
   }, [cart]);
 
-  const zonesEnabled = config.features.deliveryZones;
   const onlinePaymentEnabled = config.features.onlinePayment;
-  const zones = config.money.deliveryZones;
-  const zoneSurcharge = zonesEnabled
-    ? (zones.find((zone) => zone.id === values.zoneId)?.surcharge ?? null)
-    : null;
   const delivery = useMemo(
     () =>
       calculateDeliveryCost({
         fulfillment: values.fulfillment,
         subtotal: totals.subtotal,
-        zoneSurcharge,
-        zonesEnabled,
         rules: config.money,
       }),
-    [values.fulfillment, totals.subtotal, zoneSurcharge, zonesEnabled, config.money],
+    [values.fulfillment, totals.subtotal, config.money],
   );
 
   function updateField<K extends keyof CheckoutFormValues>(
@@ -154,7 +143,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
     const refs = {
       name: nameRef,
       phone: phoneRef,
-      zone: zoneRef,
       address: addressRef,
       consent: consentRef,
     };
@@ -168,11 +156,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
       return;
     }
 
-    const rules: CheckoutRules = {
-      zonesEnabled,
-      zoneIds: zones.map((zone) => zone.id),
-      onlinePaymentEnabled,
-    };
+    const rules: CheckoutRules = { onlinePaymentEnabled };
     const result = validateCheckout({ values, rules });
 
     setErrors(result.errors);
@@ -190,12 +174,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
       return;
     }
 
-    const selectedZoneId = result.values.zoneId;
-    const zone = selectedZoneId === null ? null : (zones.find((item) => item.id === selectedZoneId) ?? null);
-    const zoneSnapshot: OrderZoneSnapshot | null =
-      zone === null
-        ? null
-        : { id: zone.id, label: zone.label, surcharge: zone.surcharge };
     const lines = buildOrderLines(cart, menuItems, ORDER_ADDITIONS);
     const deliveryCost = delivery.deliveryCost ?? 0;
 
@@ -207,7 +185,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
           subtotal: totals.subtotal,
           deliveryCost,
           fulfillment: result.values.fulfillment,
-          zone: zoneSnapshot,
           address: result.values.address,
           contacts: { name: result.values.name, phone: result.values.phone },
           comment: result.values.comment,
@@ -224,7 +201,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
       deliveryCost,
       total: delivery.total,
       fulfillment: result.values.fulfillment,
-      zone: zoneSnapshot,
       address: result.values.address,
       contacts: { name: result.values.name, phone: result.values.phone },
       comment: result.values.comment,
@@ -253,7 +229,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
 
   const nameError = errors.name;
   const phoneError = errors.phone;
-  const zoneError = errors.zone;
   const addressError = errors.address;
   const consentError = errors.consent;
   const deliveryChosen = values.fulfillment === 'delivery';
@@ -357,36 +332,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
                 Доставка
               </h2>
               <div className="mt-3 space-y-4">
-                {zonesEnabled ? (
-                  <div>
-                    <label htmlFor="checkout-zone" className={LABEL_CLASS}>
-                      Зона доставки
-                    </label>
-                    <select
-                      id="checkout-zone"
-                      ref={zoneRef}
-                      value={values.zoneId}
-                      onChange={(event) => updateField('zoneId', event.target.value)}
-                      aria-invalid={zoneError !== undefined}
-                      aria-describedby={
-                        zoneError === undefined ? undefined : 'checkout-zone-error'
-                      }
-                      className={FIELD_CLASS}
-                    >
-                      <option value="">Выберите зону доставки</option>
-                      {zones.map((zone) => (
-                        <option key={zone.id} value={zone.id}>
-                          {`${zone.label} — ${formatZoneSurcharge(zone.surcharge)}`}
-                        </option>
-                      ))}
-                    </select>
-                    {zoneError === undefined ? null : (
-                      <p id="checkout-zone-error" className={ERROR_CLASS}>
-                        {zoneError}
-                      </p>
-                    )}
-                  </div>
-                ) : null}
                 <div>
                   <label htmlFor="checkout-address" className={LABEL_CLASS}>
                     Адрес доставки

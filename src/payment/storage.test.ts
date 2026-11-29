@@ -18,7 +18,6 @@ const draft: PaymentDraft = createPaymentDraft({
   subtotal: 500,
   deliveryCost: 50,
   fulfillment: 'delivery',
-  zone: { id: 'center', label: 'Центр', surcharge: 50 },
   address: 'ул. Ленина, 1',
   contacts: { name: 'Анна', phone: '+79064032868' },
   comment: 'Без лука',
@@ -51,7 +50,6 @@ function storedDraft(patch: Record<string, unknown> = {}): string {
     deliveryCost: draft.deliveryCost,
     total: draft.total,
     fulfillment: draft.fulfillment,
-    zone: draft.zone,
     address: draft.address,
     contacts: draft.contacts,
     comment: draft.comment,
@@ -109,24 +107,31 @@ describe('damaged or foreign payment drafts', () => {
     ['a zero quantity', { lines: [{ id: 'chuka', kind: 'menu', name: 'Чука', price: 250, quantity: 0 }] }],
     ['an unknown fulfillment', { fulfillment: 'teleport' }],
     ['a delivery without an address', { address: '' }],
-    ['a zone with a negative surcharge', { zone: { id: 'center', label: 'Центр', surcharge: -50 } }],
     ['contacts without a phone', { contacts: { name: 'Анна', phone: '' } }],
     ['a non-string comment', { comment: 42 }],
   ])('rejects a draft with %s', (_label, patch) => {
     expect(parsePaymentDraft(storedDraft(patch))).toBeNull();
   });
 
-  it('accepts a pickup draft without a zone and address', () => {
+  it('accepts a pickup draft without an address', () => {
     const pickup = createPaymentDraft({
       ...draft,
       subtotal: 500,
       deliveryCost: 0,
       fulfillment: 'pickup',
-      zone: null,
       address: null,
     });
 
     expect(parsePaymentDraft(serializePaymentDraft(pickup))).toEqual(pickup);
+  });
+
+  it('ignores a legacy zone field from an older draft', () => {
+    const parsed = parsePaymentDraft(
+      storedDraft({ zone: { id: 'center', label: 'Центр', surcharge: 50 } }),
+    );
+
+    expect(parsed).toEqual(draft);
+    expect(parsed).not.toHaveProperty('zone');
   });
 });
 

@@ -33,8 +33,6 @@ function patchConfig(patch: ConfigPatch): SiteConfig {
   };
 }
 
-const zone = (id: string, surcharge: number) => ({ id, label: `Зона ${id}`, surcharge });
-
 describe('site config presets', () => {
   it('validates the full preset', () => {
     expect(validateSiteConfig(presets.full)).toEqual([]);
@@ -50,14 +48,12 @@ describe('site config presets', () => {
     expect(presets.full.features).toEqual({
       orderMode: 'cart',
       onlinePayment: true,
-      deliveryZones: true,
       reviews: true,
       demoAdmin: true,
     });
     expect(presets['phone-only'].features).toEqual({
       orderMode: 'phone-only',
       onlinePayment: false,
-      deliveryZones: false,
       reviews: true,
       demoAdmin: false,
     });
@@ -66,10 +62,9 @@ describe('site config presets', () => {
   it('keeps the money rules from the brief', () => {
     expect(presets.full.money.minimumOrder).toBe(300);
     expect(presets.full.money.freeDeliveryThreshold).toBe(900);
-    expect(presets.full.money.deliveryZones.map((item) => item.surcharge)).toEqual([0, 50, 100]);
-    expect(new Set(presets.full.money.deliveryZones.map((item) => item.id)).size).toBe(
-      presets.full.money.deliveryZones.length,
-    );
+    expect(presets.full.money.cityDeliveryFee).toBe(50);
+    expect(presets.full.money).not.toHaveProperty('deliveryZones');
+    expect(presets.full.features).not.toHaveProperty('deliveryZones');
   });
 
   it('keeps the snapshot date and an empty Metrika id by default', () => {
@@ -126,14 +121,14 @@ describe('site config validation', () => {
       message: /порог бесплатной доставки/i,
     },
     {
-      name: 'duplicate delivery zone ids',
-      config: patchConfig({ money: { deliveryZones: [zone('center', 0), zone('center', 50)] } }),
-      message: /идентификатор зоны доставки повторяется/i,
+      name: 'a negative city delivery fee',
+      config: patchConfig({ money: { cityDeliveryFee: -10 } }),
+      message: /доставки по городу/i,
     },
     {
-      name: 'a negative delivery zone surcharge',
-      config: patchConfig({ money: { deliveryZones: [zone('center', -10)] } }),
-      message: /надбавка.*отрицательной/i,
+      name: 'a fractional city delivery fee',
+      config: patchConfig({ money: { cityDeliveryFee: 50.5 } }),
+      message: /доставки по городу/i,
     },
     {
       name: 'online payment in phone-only mode',
@@ -141,13 +136,6 @@ describe('site config validation', () => {
         features: { orderMode: 'phone-only', onlinePayment: true },
       }),
       message: /онлайн-оплата/i,
-    },
-    {
-      name: 'delivery zones in phone-only mode',
-      config: patchConfig({
-        features: { orderMode: 'phone-only', deliveryZones: true },
-      }),
-      message: /зоны доставки/i,
     },
     {
       name: 'the demo admin in phone-only mode',

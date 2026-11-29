@@ -20,11 +20,6 @@ export function formatCount(pieces: number): string {
   return `${formatGrouped(pieces)} шт.`;
 }
 
-/** `1355` → `без надбавки` at zero, otherwise the ruble amount. */
-export function formatZoneSurcharge(surcharge: number): string {
-  return surcharge === 0 ? 'без надбавки' : formatRubles(surcharge);
-}
-
 /** Weight and count parts of an item card; missing values are omitted. */
 export function itemMetaParts(
   weight: number | null,

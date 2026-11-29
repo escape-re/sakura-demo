@@ -14,7 +14,6 @@ const deliveryDraftInput = {
   subtotal: 550,
   deliveryCost: 50,
   fulfillment: 'delivery' as const,
-  zone: { id: 'center', label: 'Центр', surcharge: 50 },
   address: 'ул. Ленина, 1',
   contacts: { name: 'Анна', phone: '+79064032868' },
   comment: 'Без лука',
@@ -29,19 +28,18 @@ describe('payment draft amount', () => {
     expect(draft.total).toBe(600);
   });
 
-  it('keeps a pickup draft free of delivery cost and zone', () => {
+  it('keeps a pickup draft free of delivery cost and address', () => {
     const draft = createPaymentDraft({
       ...deliveryDraftInput,
       subtotal: 500,
       deliveryCost: 0,
       fulfillment: 'pickup',
-      zone: null,
       address: null,
     });
 
     expect(draft.total).toBe(500);
     expect(draft.fulfillment).toBe('pickup');
-    expect(draft.zone).toBeNull();
+    expect(draft).not.toHaveProperty('zone');
     expect(draft.address).toBeNull();
   });
 

@@ -32,7 +32,6 @@ function newOrderInput(patch: Partial<NewOrderInput> = {}): NewOrderInput {
     deliveryCost: 50,
     total: 550,
     fulfillment: 'delivery',
-    zone: { id: 'center', label: 'Центр', surcharge: 50 },
     address: 'ул. Ленина, 1',
     contacts: { name: 'Анна', phone: '+79064032868' },
     comment: 'Позвонить заранее',
@@ -127,7 +126,6 @@ describe('demo admin', () => {
         patch: {
           createdAt: new Date('2026-11-27T10:00:00.000Z'),
           fulfillment: 'pickup',
-          zone: null,
           address: null,
           deliveryCost: 0,
           total: 500,
@@ -215,7 +213,7 @@ const allowedActionMatrix: readonly {
 ];
 
 function pickupPatch(): Partial<NewOrderInput> {
-  return { fulfillment: 'pickup', zone: null, address: null, deliveryCost: 0, total: 500 };
+  return { fulfillment: 'pickup', address: null, deliveryCost: 0, total: 500 };
 }
 
 async function openDetails(
@@ -254,6 +252,7 @@ describe('demo admin order details', () => {
       'tel:+79064032868',
     );
     expect(within(details).getByText(/Доставка по адресу: ул\. Ленина, 1/)).toBeVisible();
+    expect(within(details).queryByText(/Зона доставки/)).toBeNull();
     expect(within(details).getByText('Позвонить заранее')).toBeVisible();
     expect(within(details).getByText('Демо-платёж онлайн')).toBeVisible();
     expect(within(details).getByText('оплачен')).toBeVisible();

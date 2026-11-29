@@ -28,23 +28,17 @@ export interface BrandConfig {
   readonly mapUrl: string;
 }
 
-export interface DeliveryZone {
-  readonly id: string;
-  readonly label: string;
-  readonly surcharge: number;
-}
-
 export interface MoneyConfig {
   readonly minimumOrder: number;
   readonly freeDeliveryThreshold: number;
-  readonly deliveryZones: readonly DeliveryZone[];
+  /** Fixed city delivery fee between the minimum order and the free threshold. */
+  readonly cityDeliveryFee: number;
 }
 
 export interface FeatureFlags {
   /** `cart` runs the online scenario, `phone-only` leaves only calls and content. */
   readonly orderMode: OrderMode;
   readonly onlinePayment: boolean;
-  readonly deliveryZones: boolean;
   readonly reviews: boolean;
   readonly demoAdmin: boolean;
 }
@@ -78,11 +72,7 @@ const brand: BrandConfig = {
 const money: MoneyConfig = {
   minimumOrder: 300,
   freeDeliveryThreshold: 900,
-  deliveryZones: [
-    { id: 'mkr5', label: '5-й микрорайон', surcharge: 0 },
-    { id: 'center', label: 'Центр', surcharge: 50 },
-    { id: 'remote', label: 'Дальние адреса', surcharge: 100 },
-  ],
+  cityDeliveryFee: 50,
 };
 
 export const fullPreset: SiteConfig = {
@@ -91,7 +81,6 @@ export const fullPreset: SiteConfig = {
   features: {
     orderMode: 'cart',
     onlinePayment: true,
-    deliveryZones: true,
     reviews: true,
     demoAdmin: true,
   },
@@ -105,7 +94,6 @@ export const phoneOnlyPreset: SiteConfig = {
   features: {
     orderMode: 'phone-only',
     onlinePayment: false,
-    deliveryZones: false,
     reviews: true,
     demoAdmin: false,
   },

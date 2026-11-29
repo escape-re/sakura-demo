@@ -3,9 +3,9 @@
  *
  * Everything here is deterministic and DOM-free: subtotal over menu lines and
  * order additions, progress toward the minimum order and the free-delivery
- * threshold, and ruble formatting. The delivery-zone cost is not part of the
- * cart subtotal: it depends on the selected fulfillment method and zone, so it
- * lives in `lib/delivery`.
+ * threshold, and ruble formatting. The delivery cost is not part of the cart
+ * subtotal: it depends on the selected fulfillment method, so it lives in
+ * `lib/delivery`.
  */
 
 import { formatRubles } from './format';

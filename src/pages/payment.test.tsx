@@ -42,7 +42,6 @@ function seedPaymentDraft(overrides: Partial<Omit<PaymentDraft, 'total'>> = {}):
     subtotal: 500,
     deliveryCost: 50,
     fulfillment: 'delivery',
-    zone: { id: 'center', label: 'Центр', surcharge: 50 },
     address: 'ул. Ленина, 1',
     contacts: { name: 'Анна', phone: '+79064032868' },
     comment: '',
@@ -156,6 +155,7 @@ describe('demo payment success', () => {
 
     const orders = readOrders(window.localStorage).orders;
     expect(orders).toHaveLength(1);
+    expect(orders[0]).not.toHaveProperty('zone');
     expect(orders[0]).toMatchObject({
       number: 'D-1042',
       status: 'new',
@@ -164,7 +164,6 @@ describe('demo payment success', () => {
       deliveryCost: 50,
       total: 550,
       address: 'ул. Ленина, 1',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: '',
       payment: { method: 'online', status: 'paid' },

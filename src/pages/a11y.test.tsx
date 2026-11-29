@@ -44,7 +44,6 @@ function seedOrder(): void {
       deliveryCost: 50,
       total: 550,
       fulfillment: 'delivery',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       address: 'ул. Ленина, 1',
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: '',
@@ -104,9 +103,8 @@ describe('keyboard-only order scenario', () => {
     phone.focus();
     await user.type(phone, '+7 906 403-28-68');
 
-    // jsdom does not implement native <select> arrow-key selection, so the
-    // keyboard scenario uses pickup; the delivery zone and address fields are
-    // covered by the focus test below and by the real-browser check.
+    // The keyboard scenario uses pickup; the delivery address field is covered
+    // by the focus test below and by the real-browser check.
     const pickup = screen.getByRole('radio', { name: 'Самовывоз' });
     pickup.focus();
     await user.keyboard(' ');
@@ -152,14 +150,13 @@ describe('keyboard-only order scenario', () => {
 });
 
 describe('keyboard-only delivery fields', () => {
-  it('reaches the zone and address fields with the keyboard', async () => {
+  it('reaches the address field with the keyboard and has no zone picker', async () => {
     const user = userEvent.setup();
     seedCart(2);
     renderApp({ config: full, route: '/checkout' });
 
-    const zone = screen.getByLabelText('Зона доставки');
-    zone.focus();
-    expect(zone).toHaveFocus();
+    expect(screen.queryByLabelText(/зон/iu)).toBeNull();
+    expect(screen.queryByRole('combobox')).toBeNull();
 
     const address = screen.getByLabelText('Адрес доставки');
     address.focus();
@@ -238,7 +235,6 @@ describe('checkout form errors', () => {
     const cases = [
       { label: 'Имя', field: 'name', id: 'checkout-name-error' },
       { label: 'Телефон', field: 'phone', id: 'checkout-phone-error' },
-      { label: 'Зона доставки', field: 'zone', id: 'checkout-zone-error' },
       { label: 'Адрес доставки', field: 'address', id: 'checkout-address-error' },
     ] as const;
 
@@ -285,7 +281,6 @@ describe('checkout below-minimum feedback', () => {
 
     await user.type(screen.getByLabelText('Имя'), 'Анна');
     await user.type(screen.getByLabelText('Телефон'), '+7 906 403-28-68');
-    await user.selectOptions(screen.getByLabelText('Зона доставки'), 'mkr5');
     await user.type(screen.getByLabelText('Адрес доставки'), 'ул. Ленина, 1');
     await user.click(screen.getByRole('checkbox', { name: /политик/iu }));
 

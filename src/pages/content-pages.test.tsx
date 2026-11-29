@@ -49,7 +49,7 @@ describe('about page', () => {
     expect(within(categories).getByRole('link', { name: 'Сеты' })).toHaveAttribute('href', '/menu/sets');
 
     expect(screen.getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
-    expect(screen.getByText(/Доставка бесплатна при заказе от 900 ₽/)).toBeVisible();
+    expect(screen.getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/)).toBeVisible();
     expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
   });
 
@@ -78,7 +78,7 @@ describe('contacts page', () => {
 
     expect(screen.getByText(/40–70 минут/)).toBeVisible();
     expect(screen.getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
-    expect(screen.getByText(/Доставка бесплатна при заказе от 900 ₽/)).toBeVisible();
+    expect(screen.getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/)).toBeVisible();
     expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
   });
 

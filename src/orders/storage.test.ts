@@ -34,7 +34,6 @@ function input(patch: Partial<NewOrderInput> = {}): NewOrderInput {
     deliveryCost: 0,
     total: chuka.price,
     fulfillment: 'pickup',
-    zone: null,
     address: null,
     contacts: { name: 'Анна', phone: '+79064032868' },
     comment: '',
@@ -134,6 +133,28 @@ describe('reading demo orders', () => {
     expect(first.orders).toHaveLength(1);
   });
 
+  it('reads a legacy order that still carries a zone snapshot', () => {
+    const base = record();
+    const orders = base.orders as Record<string, unknown>[];
+    const legacy = {
+      ...orders[0],
+      zone: { id: 'center', label: 'Центр', surcharge: 50 },
+    };
+
+    const state = parseOrdersJson(payload({ version: 1, lastNumber: 1042, orders: [legacy] }));
+
+    expect(state.orders).toHaveLength(1);
+    expect(state.orders[0]?.zone).toEqual({ id: 'center', label: 'Центр', surcharge: 50 });
+  });
+
+  it('writes new orders without a zone field', () => {
+    const stored = JSON.parse(serializeOrders(sampleState())) as {
+      orders: Record<string, unknown>[];
+    };
+
+    expect(stored.orders[0]).not.toHaveProperty('zone');
+  });
+
   it('clears the whole list and restarts numbering when one stored order is corrupted', () => {
     const base = record();
     const orders = base.orders as Record<string, unknown>[];
@@ -150,6 +171,10 @@ describe('reading demo orders', () => {
     ['mangled lines', { lines: [{ id: 'x' }] }],
     ['empty lines', { lines: [] }],
     ['a delivery order without an address', { fulfillment: 'delivery', address: null }],
+    [
+      'a malformed legacy zone',
+      { zone: { id: 'center', label: 'Центр', surcharge: -50 } },
+    ],
   ])('clears the list when an order has %s', (_label, patch) => {
     const base = record();
     const orders = base.orders as Record<string, unknown>[];

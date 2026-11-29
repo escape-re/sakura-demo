@@ -57,7 +57,6 @@ export function PaymentPage({ config }: PaymentPageProps) {
       deliveryCost: draft.deliveryCost,
       total: draft.total,
       fulfillment: draft.fulfillment,
-      zone: draft.zone,
       address: draft.address,
       contacts: draft.contacts,
       comment: draft.comment,
