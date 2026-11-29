@@ -176,7 +176,7 @@ export function CartPage({ config }: CartPageProps) {
         >
           <dl>
             <div className="flex items-baseline justify-between gap-3">
-              <dt className="text-sm text-ink/70">Подытог</dt>
+              <dt className="text-sm text-ink/70">Сумма заказа</dt>
               <dd className="text-lg font-semibold text-ink">{formatRubles(totals.subtotal)}</dd>
             </div>
           </dl>

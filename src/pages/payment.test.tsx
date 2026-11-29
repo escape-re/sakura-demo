@@ -115,7 +115,8 @@ describe('demo payment screen', () => {
     expect(screen.getByText(/Карта не вводится/)).toBeVisible();
 
     const amount = screen.getByRole('region', { name: 'Сумма к оплате' });
-    expect(within(amount).getByText('Подытог')).toBeVisible();
+    expect(within(amount).getByText('Сумма заказа')).toBeVisible();
+    expect(within(amount).queryByText('Подытог')).toBeNull();
     expect(within(amount).getByText('500 ₽')).toBeVisible();
     expect(within(amount).getByText('Доставка')).toBeVisible();
     expect(within(amount).getByText('50 ₽')).toBeVisible();

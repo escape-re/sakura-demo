@@ -245,6 +245,9 @@ describe('demo admin order details', () => {
     expect(within(lines).getByText('Чука салат')).toBeVisible();
     expect(within(lines).getByText('2 × 250 ₽')).toBeVisible();
     expect(within(lines).getByText('500 ₽')).toBeVisible();
+    expect(within(details).getByText('Сумма заказа')).toBeVisible();
+    expect(within(details).queryByText('Подытог')).toBeNull();
+    expect(within(details).getByText('Итого')).toBeVisible();
 
     expect(within(details).getByText('Анна')).toBeVisible();
     expect(within(details).getByRole('link', { name: '+7 906 403-28-68' })).toHaveAttribute(
