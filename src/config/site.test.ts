@@ -16,7 +16,6 @@ interface ConfigPatch {
   brand?: Partial<BrandConfig>;
   money?: Partial<MoneyConfig>;
   features?: Partial<FeatureFlags>;
-  metrikaId?: string;
   menuSnapshotDate?: string;
 }
 
@@ -28,7 +27,6 @@ function patchConfig(patch: ConfigPatch): SiteConfig {
     brand: { ...base.brand, ...patch.brand },
     money: { ...base.money, ...patch.money },
     features: { ...base.features, ...patch.features },
-    metrikaId: patch.metrikaId ?? base.metrikaId,
     menuSnapshotDate: patch.menuSnapshotDate ?? base.menuSnapshotDate,
   };
 }
@@ -67,9 +65,8 @@ describe('site config presets', () => {
     expect(presets.full.features).not.toHaveProperty('deliveryZones');
   });
 
-  it('keeps the snapshot date and an empty Metrika id by default', () => {
+  it('keeps the menu snapshot date', () => {
     expect(presets.full.menuSnapshotDate).toBe('27.11.2026');
-    expect(presets.full.metrikaId).toBe('');
   });
 
   it('selects the active preset in one place', () => {
@@ -151,21 +148,12 @@ describe('site config validation', () => {
       }),
       message: /отзывы/i,
     },
-    {
-      name: 'a non-numeric Metrika id',
-      config: patchConfig({ metrikaId: 'metrika' }),
-      message: /метрик/i,
-    },
   ];
 
   it.each(invalidFixtures)('rejects $name with a clear message', ({ config, message }) => {
     expect(validateSiteConfig(config).length).toBeGreaterThan(0);
     expect(() => assertValidSiteConfig(config)).toThrow(ConfigValidationError);
     expect(() => assertValidSiteConfig(config)).toThrow(message);
-  });
-
-  it('accepts a numeric Metrika id', () => {
-    expect(validateSiteConfig(patchConfig({ metrikaId: '12345678' }))).toEqual([]);
   });
 
   it('reports several problems at once', () => {
