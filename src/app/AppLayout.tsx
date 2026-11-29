@@ -30,7 +30,7 @@ export function AppLayout({ config, children }: AppLayoutProps) {
       </a>
       <div
         data-slot="sticky-header"
-        className="sticky top-0 z-50 border-b border-ink/10 bg-paper"
+        className="sticky top-0 z-50 border-b border-ink/10 bg-[linear-gradient(180deg,var(--color-header)_0%,var(--color-header-end)_100%)]"
       >
         <DemoStrip />
         <SiteHeader config={config} />

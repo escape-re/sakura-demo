@@ -65,7 +65,7 @@ export function MenuBlock({ config }: MenuBlockProps) {
         Меню
       </h2>
       <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/70">
-        {`Суши, роллы и сеты — ${formatPositionCount(MENU_TOTAL_COUNT)}. Цены, веса и состав — как в меню ресторана.`}
+        {`Суши, роллы и сеты — ${formatPositionCount(MENU_TOTAL_COUNT)}.`}
       </p>
 
       <nav
@@ -130,7 +130,11 @@ function MenuCategorySection({
   const headingId = `${sectionId}-heading`;
 
   return (
-    <section id={sectionId} aria-labelledby={headingId} className="mt-10 sm:mt-12">
+    <section
+      id={sectionId}
+      aria-labelledby={headingId}
+      className="mt-10 rounded-3xl bg-[linear-gradient(180deg,var(--color-menu-tint)_0%,var(--color-paper)_70%)] p-3 sm:mt-12 sm:p-5"
+    >
       <div className="relative isolate overflow-hidden rounded-2xl bg-hero">
         <PhotoImage
           photo={CATEGORY_PHOTOS[category.id]}

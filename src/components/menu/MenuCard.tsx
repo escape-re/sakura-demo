@@ -18,9 +18,9 @@ interface MenuCardProps {
  * are sibling buttons (never nested) so both actions stay valid and
  * keyboard-safe.
  *
- * The controls float over the visual, not over the text: on a phone the two
- * 44 px hit targets would crowd out the price otherwise. The visible minus and
- * plus are 36 px below `sm` while the buttons keep a 44 px touch area.
+ * The controls sit at the bottom-right, next to the price: plus at the bottom
+ * edge, minus stacked above it. On a phone the visible circles are 36 px while
+ * the buttons keep a 44 px touch area.
  */
 export function MenuCard({ item, onOpen, quantity = 0, onAdd, onRemoveOne }: MenuCardProps) {
   const meta = itemMetaParts(item.weight, item.count);
@@ -49,17 +49,17 @@ export function MenuCard({ item, onOpen, quantity = 0, onAdd, onRemoveOne }: Men
           {meta.length > 0 ? (
             <span className="text-xs leading-snug text-ink/70">{formatItemMeta(item.weight, item.count)}</span>
           ) : null}
-          <span className="mt-auto block pt-2 text-sm font-semibold text-ink">
+          <span className="mt-auto block pr-14 pt-2 text-sm font-semibold text-ink">
             {formatRubles(item.price)}
           </span>
           {inCart ? (
-            <span className="text-xs font-medium text-vermilion-ink">{`В корзине: ${quantity}`}</span>
+            <span className="whitespace-nowrap pr-14 text-[11px] leading-tight font-medium text-vermilion-ink sm:text-xs">{`В корзине: ${quantity}`}</span>
           ) : null}
         </span>
       </button>
 
       {onAdd === undefined ? null : (
-        <div className="pointer-events-none absolute inset-x-0 top-0 aspect-[4/3]">
+        <div className="pointer-events-none absolute inset-0">
           {inCart ? (
             <span
               // Remounting on every quantity change replays the scale animation.
@@ -71,7 +71,7 @@ export function MenuCard({ item, onOpen, quantity = 0, onAdd, onRemoveOne }: Men
               {quantity}
             </span>
           ) : null}
-          <div className="pointer-events-auto absolute bottom-2 right-2 flex items-center gap-2">
+          <div className="pointer-events-auto absolute bottom-3 right-3 flex flex-col items-center gap-1">
             {inCart ? (
               <CartControl
                 label={`Убрать одну «${item.name}» из корзины`}

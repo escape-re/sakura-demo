@@ -270,7 +270,15 @@ describe('phone-only preset', () => {
       expect(screen.queryAllByRole('checkbox'), `checkboxes on ${route}`).toHaveLength(0);
       expect(screen.queryAllByRole('spinbutton'), `number inputs on ${route}`).toHaveLength(0);
 
-      const buttons = screen.queryAllByRole('button');
+      const pagerButtons = screen.queryAllByRole('button', { name: /страниц/iu });
+      if (route === '/reviews') {
+        expect(pagerButtons).toHaveLength(2);
+        expect(screen.getByRole('button', { name: 'Следующая страница' })).toBeEnabled();
+      }
+
+      const buttons = screen
+        .queryAllByRole('button')
+        .filter((button) => !pagerButtons.includes(button));
 
       for (const button of buttons) {
         expect(button, `button "${button.textContent ?? ''}" on ${route}`).toHaveAttribute(

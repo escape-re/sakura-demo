@@ -33,17 +33,17 @@ export function SiteHeader({ config }: SiteHeaderProps) {
 
   return (
     <header>
-      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 md:flex-nowrap md:items-baseline md:gap-x-6 md:py-3">
-        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-ink md:items-baseline">
-          <BrandMark className="hidden h-8 w-8 shrink-0 self-center text-vermilion sm:block" />
+      <div className="mx-auto flex max-w-6xl flex-wrap items-center gap-x-3 gap-y-1 px-4 py-2 md:flex-nowrap md:gap-x-6 md:py-3">
+        <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-ink">
+          <BrandMark className="hidden h-8 w-8 shrink-0 text-vermilion sm:block" />
           <span className="font-display text-2xl font-semibold tracking-wide">{config.brand.name}</span>
         </Link>
 
         <nav
           aria-label="Основная навигация"
-          className="order-3 flex w-full items-baseline md:order-none md:w-auto"
+          className="order-3 flex w-full items-center md:order-none md:w-auto"
         >
-          <ul className="flex flex-wrap items-baseline gap-x-5 text-sm">
+          <ul className="flex flex-wrap items-center gap-x-5 text-sm">
             {navItems.map((item) => (
               <li key={item.to}>
                 <Link to={item.to} className="inline-block py-3 text-ink/80 hover:underline">

@@ -120,6 +120,7 @@ try {
           top: computed.top,
           zIndex: computed.zIndex,
           background: computed.backgroundColor,
+          backgroundImage: computed.backgroundImage,
           borderBottom: computed.borderBottomWidth,
           height: element.getBoundingClientRect().height,
         };
@@ -129,8 +130,9 @@ try {
       check(`${prefix}: the container stays above the page content`, Number(style.zIndex) >= 50, style.zIndex);
       check(
         `${prefix}: the container owns the background and the bottom border`,
-        style.background !== 'rgba(0, 0, 0, 0)' && style.borderBottom !== '0px',
-        `${style.background} / ${style.borderBottom}`,
+        (style.background !== 'rgba(0, 0, 0, 0)' || style.backgroundImage !== 'none') &&
+          style.borderBottom !== '0px',
+        `${style.background} / ${style.backgroundImage} / ${style.borderBottom}`,
       );
       check(`${prefix}: the sticky container has a positive height`, style.height > 0, `${style.height} px`);
 
@@ -152,6 +154,12 @@ try {
     );
     const cardCount = await page.locator('#menu button[aria-label$="₽"]').count();
     check(`${prefix}: all 143 menu cards are rendered`, cardCount === 143, String(cardCount));
+    check(
+      `${prefix}: the menu intro names only the item count`,
+      homeText.includes('Суши, роллы и сеты — 143 позиции.') &&
+        !homeText.includes('Цены, веса и состав'),
+      homeText.match(/Суши, роллы и сеты[^\n]*/u)?.[0] ?? 'missing',
+    );
     check(
       `${prefix}: only hero and three category banners keep photos`,
       (await page.locator('img').count()) === 4,
@@ -266,6 +274,45 @@ try {
         sameRow(brandBox, callBox, cartBox, navBox),
         JSON.stringify({ brandBox, callBox, cartBox, navBox }),
       );
+
+      const iconBox = await brand.locator('svg').first().boundingBox();
+      const wordBox = await brand.locator('span').first().boundingBox();
+      const navCenters = await nav.locator('a').evaluateAll((links) =>
+        links.map((link) => {
+          const box = link.getBoundingClientRect();
+          return (box.top + box.bottom) / 2;
+        }),
+      );
+      const centers = [iconBox, wordBox]
+        .filter((box) => box !== null)
+        .map((box) => (box.y + box.height / 2));
+      check(
+        `${prefix}: icon, wordmark and nav labels share a vertical center`,
+        iconBox !== null &&
+          wordBox !== null &&
+          centers.every((center) => Math.abs(center - (iconBox.y + iconBox.height / 2)) <= 2) &&
+          navCenters.every((center) => Math.abs(center - (iconBox.y + iconBox.height / 2)) <= 2),
+        JSON.stringify({ iconBox, wordBox, navCenters }),
+      );
+
+      if (width === 1280) {
+        const headerBackground = await stickyContainer.evaluate(
+          (element) => getComputedStyle(element).backgroundImage,
+        );
+        const categoryBackground = await page
+          .locator('#menu-sushi')
+          .evaluate((element) => getComputedStyle(element).backgroundImage);
+        check(
+          `${prefix}: the header gets its own warm surface`,
+          headerBackground.includes('linear-gradient'),
+          headerBackground,
+        );
+        check(
+          `${prefix}: category sections fade from their own tint into the menu paper`,
+          categoryBackground.includes('linear-gradient'),
+          categoryBackground,
+        );
+      }
     }
 
     await page.close();
@@ -289,6 +336,12 @@ try {
   const footerColumns = footer.locator(':scope > div > *');
   const footerColumnCount = await footerColumns.count();
   check('footer: the three columns are preserved', footerColumnCount === 3, String(footerColumnCount));
+  const footerBackground = await footer.evaluate((element) => getComputedStyle(element).backgroundColor);
+  check(
+    'footer: the surface is light gray and differs from the paper menu',
+    footerBackground === 'rgb(234, 234, 232)',
+    footerBackground,
+  );
 
   const sectionsNav = footer.getByRole('navigation', { name: 'Навигация в подвале' });
   const sectionLinks = sectionsNav.getByRole('link');
@@ -388,6 +441,19 @@ try {
       infoText.includes('Доставка по городу — 50 ₽, бесплатно от 900 ₽'),
   );
   check(
+    'info: the address link is gone from the contact facts',
+    !infoText.includes('Открыть адрес в Яндекс.Картах'),
+    infoText.slice(0, 220),
+  );
+  const infoLeadLines = await infoPage.locator('main h1 + p').evaluate((element) => {
+    const style = getComputedStyle(element);
+    return Math.round(element.getBoundingClientRect().height / Number.parseFloat(style.lineHeight));
+  });
+  check('info: the lead fits one line on desktop', infoLeadLines === 1, String(infoLeadLines));
+  const visibleMapHeading =
+    (await infoPage.getByRole('heading', { name: 'Карта', exact: true }).count()) > 0;
+  check('info: the visible «Карта» heading is gone', !visibleMapHeading);
+  check(
     'info: the maplibre chunk is loaded lazily here',
     infoScripts.some((scriptUrl) => /maplibre/iu.test(scriptUrl)),
     JSON.stringify(infoScripts.filter((scriptUrl) => /maplibre/iu.test(scriptUrl))),
@@ -410,6 +476,19 @@ try {
     infoText.slice(-180),
   );
   check('info: the map is not an iframe', (await infoPage.locator('iframe').count()) === 0);
+  const infoMainBox = await infoPage.locator('main').boundingBox();
+  const infoMapBox = await infoPage.locator('[data-testid="map-card"]').boundingBox();
+  const infoMapCentered =
+    infoMainBox !== null &&
+    infoMapBox !== null &&
+    Math.abs(
+      infoMapBox.x - infoMainBox.x - (infoMainBox.x + infoMainBox.width - (infoMapBox.x + infoMapBox.width)),
+    ) <= 2;
+  check(
+    'info: the map is wider than the old 2xl block and centred in the content',
+    infoMapBox !== null && infoMapBox.width > 800 && infoMapCentered,
+    JSON.stringify({ infoMainBox, infoMapBox }),
+  );
 
   const infoMarkerCount = await infoPage.locator('.maplibregl-marker').count();
   const infoFallbackCount = await infoPage.locator('[data-testid="map-fallback"]').count();
@@ -493,17 +572,19 @@ try {
     await legacyPage.close();
   }
 
-  // Reviews: all 51 cards, the aggregate and the per-rating star tones, with no
-  // provenance label or snapshot date anywhere.
+  // Reviews: ten per page with side arrows, all 51 reachable, the aggregate and
+  // the per-rating star tones, with no provenance label or snapshot date.
   const reviewsPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await reviewsPage.goto(url('reviews'), { waitUntil: 'networkidle' });
   await reviewsPage.getByRole('heading', { level: 1, name: 'Отзывы' }).waitFor();
   const reviewsText = await text(reviewsPage);
   const reviewCards = reviewsPage.locator('ul[aria-label="Список отзывов"] > li');
+  const nextReviewsPage = reviewsPage.getByRole('button', { name: 'Следующая страница' });
+  const previousReviewsPage = reviewsPage.getByRole('button', { name: 'Предыдущая страница' });
   const reviewCardCount = await reviewCards.count();
   check(
-    'reviews: all 51 review cards are rendered',
-    reviewCardCount === 51,
+    'reviews: the first page renders ten cards',
+    reviewCardCount === 10,
     String(reviewCardCount),
   );
   check(
@@ -515,25 +596,69 @@ try {
     'reviews: the aggregate shows five stars',
     (await reviewsPage.getByRole('img', { name: 'Оценка 4,3 из 5', exact: true }).count()) === 1,
   );
-  const reviewStarCount = await reviewsPage.getByRole('img', { name: /^Оценка/u }).count();
+  const firstCardBox = await reviewCards.first().boundingBox();
   check(
-    'reviews: every card and the aggregate show stars',
-    reviewStarCount === 52,
-    String(reviewStarCount),
+    'reviews: one card per row is wider than the old two-column card',
+    firstCardBox !== null && firstCardBox.width > 700,
+    JSON.stringify(firstCardBox),
   );
-  const ratingStarCounts = await Promise.all(
-    [5, 4, 3, 2, 1].map((rating) =>
-      reviewsPage.getByRole('img', { name: `Оценка ${rating} из 5`, exact: true }).count(),
-    ),
+  check(
+    'reviews: the pager starts on page 1 of 6 with the previous arrow disabled',
+    (await previousReviewsPage.isDisabled()) &&
+      (await reviewsPage.getByText('Страница 1 из 6', { exact: true }).count()) === 1,
+  );
+  check(
+    'reviews: the old verbatim lead is gone',
+    !reviewsText.includes('51 отзыв гостей — текст, автор, дата и оценка сохранены дословно.'),
+  );
+
+  const ratingTotals = { 5: 0, 4: 0, 3: 0, 2: 0, 1: 0 };
+  const starTones = new Set();
+  let totalReviewCards = 0;
+  for (let pageIndex = 0; pageIndex < 6; pageIndex += 1) {
+    const expectedCount = pageIndex === 5 ? 1 : 10;
+    const pageCards = await reviewCards.count();
+    totalReviewCards += pageCards;
+    check(
+      `reviews: page ${pageIndex + 1} shows ${expectedCount} review card(s)`,
+      pageCards === expectedCount,
+      String(pageCards),
+    );
+
+    const pageStarCount = await reviewsPage.getByRole('img', { name: /^Оценка/u }).count();
+    check(
+      `reviews: page ${pageIndex + 1} shows stars on every card and the aggregate`,
+      pageStarCount === pageCards + 1,
+      String(pageStarCount),
+    );
+
+    for (const rating of [5, 4, 3, 2, 1]) {
+      ratingTotals[rating] += await reviewsPage
+        .getByRole('img', { name: `Оценка ${rating} из 5`, exact: true })
+        .count();
+    }
+
+    const pageTones = await reviewsPage.locator('[data-star-fill]').evaluateAll((elements) =>
+      elements.map((element) => getComputedStyle(element).color),
+    );
+    pageTones.forEach((tone) => starTones.add(tone));
+
+    if (pageIndex < 5) {
+      await nextReviewsPage.click();
+    }
+  }
+
+  check(
+    'reviews: all 51 cards are reachable through the pager',
+    totalReviewCards === 51,
+    String(totalReviewCards),
   );
   check(
     'reviews: stars match the 34/8/3/2/4 rating distribution',
-    JSON.stringify(ratingStarCounts) === JSON.stringify([34, 8, 3, 2, 4]),
-    JSON.stringify(ratingStarCounts),
+    JSON.stringify([ratingTotals[5], ratingTotals[4], ratingTotals[3], ratingTotals[2], ratingTotals[1]]) ===
+      JSON.stringify([34, 8, 3, 2, 4]),
+    JSON.stringify(ratingTotals),
   );
-  const starTones = await reviewsPage.locator('[data-star-fill]').evaluateAll((elements) => [
-    ...new Set(elements.map((element) => getComputedStyle(element).color)),
-  ]);
   const expectedTones = [
     'rgb(255, 193, 7)',
     'rgb(255, 160, 0)',
@@ -543,9 +668,15 @@ try {
   ];
   check(
     'reviews: each rating tone from the spec is used',
-    starTones.length === expectedTones.length &&
-      expectedTones.every((tone) => starTones.includes(tone)),
-    JSON.stringify(starTones),
+    starTones.size === expectedTones.length &&
+      expectedTones.every((tone) => starTones.has(tone)),
+    JSON.stringify([...starTones]),
+  );
+  check(
+    'reviews: the pager ends on page 6 of 6 with the next arrow disabled',
+    (await nextReviewsPage.isDisabled()) &&
+      (await previousReviewsPage.isEnabled()) &&
+      (await reviewsPage.getByText('Страница 6 из 6', { exact: true }).count()) === 1,
   );
   check(
     'reviews: no source, snapshot date or captured aggregate date',
@@ -586,22 +717,34 @@ try {
   const removeBox = await removeChukaPhone.boundingBox();
   const increaseBox = await increaseChukaPhone.boundingBox();
   check(
-    '360px cart: the minus appears left of the plus',
+    '360px cart: the minus appears above the plus',
     (await removeChukaPhone.count()) === 1 &&
-      sameRow(removeBox, increaseBox) &&
       removeBox !== null &&
       increaseBox !== null &&
-      removeBox.x + removeBox.width <= increaseBox.x + 1,
+      Math.abs(removeBox.x - increaseBox.x) <= 1 &&
+      removeBox.y + removeBox.height <= increaseBox.y + 1,
     JSON.stringify({ removeBox, increaseBox }),
   );
   const cartLineBox = await chukaCardPhone.getByText('В корзине: 1', { exact: true }).boundingBox();
   const priceBox = await chukaCardPhone.getByText('250 ₽', { exact: true }).boundingBox();
+  const phoneCardBox = await chukaCardPhone.boundingBox();
   check(
-    '360px cart: the cart line sits under the price',
+    '360px cart: plus sits at the bottom right of the price in one lower corner',
+    increaseBox !== null &&
+      priceBox !== null &&
+      phoneCardBox !== null &&
+      increaseBox.x > priceBox.x &&
+      increaseBox.y >= priceBox.y &&
+      increaseBox.y + increaseBox.height >= phoneCardBox.y + phoneCardBox.height - 16,
+    JSON.stringify({ increaseBox, priceBox, phoneCardBox }),
+  );
+  check(
+    '360px cart: the cart line sits under the price on one line',
     (await chukaCardPhone.innerText()).includes('В корзине: 1') &&
       cartLineBox !== null &&
       priceBox !== null &&
-      cartLineBox.y > priceBox.y,
+      cartLineBox.y > priceBox.y &&
+      cartLineBox.height <= 18,
     JSON.stringify({ cartLineBox, priceBox }),
   );
 

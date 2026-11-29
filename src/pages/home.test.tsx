@@ -22,8 +22,7 @@ const ROLL_SUBCATEGORIES = [
   { id: 'zapechenye', label: 'Запечённые' },
 ] as const;
 
-const MENU_INTRO =
-  'Суши, роллы и сеты — 143 позиции. Цены, веса и состав — как в меню ресторана.';
+const MENU_INTRO = 'Суши, роллы и сеты — 143 позиции.';
 
 /** Cards expose the dish, weight/count and price; add controls end with their own label. */
 function itemCards(): HTMLElement[] {

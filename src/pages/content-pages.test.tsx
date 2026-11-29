@@ -1,4 +1,5 @@
 import { screen, within } from '@testing-library/react';
+import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { DEMO_STRIP_TEXT, FOOTER_DEMO_NOTE } from '../app/copy';
@@ -88,24 +89,47 @@ describe('info page', () => {
 });
 
 describe('reviews page', () => {
-  it('lists all 51 published reviews verbatim with author, date and stars', () => {
+  it('pages through all 51 published reviews verbatim, ten per page', async () => {
+    const user = userEvent.setup();
     renderApp({ config: full, route: '/reviews' });
 
     expect(screen.getByRole('heading', { level: 1, name: 'Отзывы' })).toBeVisible();
     expect(reviews).toHaveLength(51);
 
     const list = screen.getByRole('list', { name: 'Список отзывов' });
-    expect(within(list).getAllByRole('listitem')).toHaveLength(51);
+    const previous = screen.getByRole('button', { name: 'Предыдущая страница' });
+    const next = screen.getByRole('button', { name: 'Следующая страница' });
 
-    for (const review of reviews) {
-      const item = within(list).getByText(review.text).closest('li');
-      expect(item, `missing card for review ${review.id}`).not.toBeNull();
+    expect(previous).toBeDisabled();
+    expect(screen.getByText('Страница 1 из 6')).toBeVisible();
 
-      const card = within(item as HTMLElement);
-      expect(card.getByText(review.author)).toBeVisible();
-      expect(card.getByText(review.date)).toBeVisible();
-      expect(card.getByRole('img', { name: `Оценка ${review.rating} из 5` })).toBeVisible();
+    for (let page = 0; page < 6; page += 1) {
+      const expected = reviews.slice(page * 10, page * 10 + 10);
+
+      expect(within(list).getAllByRole('listitem')).toHaveLength(expected.length);
+      expect(screen.getByText(`Страница ${page + 1} из 6`)).toBeVisible();
+
+      for (const review of expected) {
+        const item = within(list).getByText(review.text).closest('li');
+        expect(item, `missing card for review ${review.id}`).not.toBeNull();
+
+        const card = within(item as HTMLElement);
+        expect(card.getByText(review.author)).toBeVisible();
+        expect(card.getByText(review.date)).toBeVisible();
+        expect(card.getByRole('img', { name: `Оценка ${review.rating} из 5` })).toBeVisible();
+      }
+
+      if (page < 5) {
+        await user.click(next);
+      }
     }
+
+    expect(next).toBeDisabled();
+    expect(previous).toBeEnabled();
+
+    await user.click(previous);
+    expect(screen.getByText('Страница 5 из 6')).toBeVisible();
+    expect(within(list).getAllByRole('listitem')).toHaveLength(10);
   });
 
   it('shows the 4,3 of 5 aggregate by 51 reviews without a source or a snapshot date', () => {

@@ -21,7 +21,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
   const navItems = buildNavItems(config);
 
   return (
-    <footer className="border-t border-ink/10 bg-paper">
+    <footer className="border-t border-ink/10 bg-footer">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-ink">
@@ -52,7 +52,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
           </nav>
         </div>
 
-        <nav aria-label="Навигация в подвале">
+        <nav aria-label="Навигация в подвале" className="lg:pl-12">
           <h2 className="font-display text-base font-semibold">Разделы</h2>
           <ul className="mt-2 text-sm">
             {navItems.map((item) => (
