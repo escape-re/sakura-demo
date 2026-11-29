@@ -2,7 +2,7 @@ import { useEffect, useRef } from 'react';
 
 import type { SiteConfig } from '../../config/site';
 import { formatDateTime } from '../../lib/datetime';
-import { formatPhone } from '../../lib/format';
+import { formatPhoneForDisplay } from '../../lib/format';
 import {
   ORDER_STATUS_LABELS,
   PAYMENT_METHOD_LABELS,
@@ -82,7 +82,7 @@ export function AdminOrderDetails({ config, order, onChangeStatus }: AdminOrderD
                   href={`tel:${order.contacts.phone}`}
                   className="inline-flex min-h-11 items-center underline decoration-ink/30 underline-offset-2 hover:text-vermilion-ink"
                 >
-                  {formatPhone(order.contacts.phone)}
+                  {formatPhoneForDisplay(order.contacts.phone)}
                 </a>
               </dd>
             </div>

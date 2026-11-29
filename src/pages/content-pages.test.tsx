@@ -235,19 +235,29 @@ describe('footer', () => {
     expect(within(footer).getByRole('heading', { name: 'Контакты' })).toBeVisible();
     expect(within(footer).queryByRole('heading', { name: 'Демо' })).toBeNull();
 
+    const sections = within(footer).getByRole('navigation', { name: 'Навигация в подвале' });
+    expect(within(sections).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Меню',
+      'Отзывы',
+      'О нас',
+    ]);
     expect(within(footer).getByRole('link', { name: 'Меню' })).toHaveAttribute('href', '/#menu');
     expect(within(footer).getByRole('link', { name: 'Отзывы' })).toHaveAttribute('href', '/reviews');
     expect(within(footer).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/info');
     expect(within(footer).queryByRole('link', { name: 'Контакты' })).toBeNull();
 
-    expect(within(footer).getByRole('link', { name: 'Политика конфиденциальности' })).toHaveAttribute(
+    const documents = within(footer).getByRole('navigation', { name: 'Документы сайта' });
+    expect(within(documents).getAllByRole('link')).toHaveLength(2);
+    expect(within(documents).getByRole('link', { name: 'Политика конфиденциальности' })).toHaveAttribute(
       'href',
       '/privacy',
     );
-    expect(within(footer).getByRole('link', { name: 'Атрибуции фотографий' })).toHaveAttribute(
+    expect(within(documents).getByRole('link', { name: 'Атрибуции фотографий' })).toHaveAttribute(
       'href',
       '/privacy#photo-credits',
     );
+    expect(within(sections).queryByRole('link', { name: 'Политика конфиденциальности' })).toBeNull();
+    expect(within(sections).queryByRole('link', { name: 'Атрибуции фотографий' })).toBeNull();
 
     expect(within(footer).queryByText(/Дата снимка меню/)).toBeNull();
     expect(within(footer).queryByText(/27\.11\.2026/)).toBeNull();
@@ -260,9 +270,12 @@ describe('footer', () => {
     const footer = screen.getByRole('contentinfo');
     const note = within(footer).getByText(FOOTER_DEMO_NOTE);
     const admin = within(footer).getByRole('link', { name: 'Демо-админка' });
+    const documents = within(footer).getByRole('navigation', { name: 'Документы сайта' });
 
     expect(note.parentElement).toContainElement(admin);
     expect(note.compareDocumentPosition(admin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(admin.compareDocumentPosition(documents) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
+    expect(documents.parentElement).toBe(note.parentElement);
   });
 
   it('hides the reviews navigation and the demo admin link when the flags are off', () => {

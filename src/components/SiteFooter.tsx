@@ -12,9 +12,10 @@ interface SiteFooterProps {
 const LINK_CLASS_NAME = 'inline-flex min-h-11 min-w-11 items-center text-ink/80 hover:underline';
 
 /**
- * Site footer: three columns — brand with the demo note, sections that respect
- * feature flags, and contacts. The demo admin link sits under the demo note and
- * appears only while its flag is on.
+ * Site footer: three columns — brand with the demo note and the site documents,
+ * sections that respect feature flags, and contacts. The demo admin link and
+ * the document links sit under the demo note; the admin link appears only while
+ * its flag is on.
  */
 export function SiteFooter({ config }: SiteFooterProps) {
   const navItems = buildNavItems(config);
@@ -35,6 +36,20 @@ export function SiteFooter({ config }: SiteFooterProps) {
               </Link>
             </p>
           ) : null}
+          <nav aria-label="Документы сайта" className="mt-2">
+            <ul className="text-sm">
+              <li>
+                <Link to="/privacy" className={LINK_CLASS_NAME}>
+                  Политика конфиденциальности
+                </Link>
+              </li>
+              <li>
+                <Link to="/privacy#photo-credits" className={LINK_CLASS_NAME}>
+                  Атрибуции фотографий
+                </Link>
+              </li>
+            </ul>
+          </nav>
         </div>
 
         <nav aria-label="Навигация в подвале">
@@ -47,16 +62,6 @@ export function SiteFooter({ config }: SiteFooterProps) {
                 </Link>
               </li>
             ))}
-            <li>
-              <Link to="/privacy" className={LINK_CLASS_NAME}>
-                Политика конфиденциальности
-              </Link>
-            </li>
-            <li>
-              <Link to="/privacy#photo-credits" className={LINK_CLASS_NAME}>
-                Атрибуции фотографий
-              </Link>
-            </li>
           </ul>
         </nav>
 

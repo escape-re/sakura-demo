@@ -17,7 +17,7 @@ import {
   validateCheckout,
 } from '../lib/checkout';
 import { calculateDeliveryCost } from '../lib/delivery';
-import { formatPhoneInput } from '../lib/format';
+import { formatPhoneForInput } from '../lib/format';
 import { menuItems } from '../menu';
 import { buildOrderLines } from '../orders/order';
 import { useOrders } from '../orders/OrdersProvider';
@@ -76,7 +76,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
       ...EMPTY_CHECKOUT_FORM,
       ...draft,
       // Old drafts may hold raw input; the field always shows the mask.
-      phone: formatPhoneInput(draft.phone),
+      phone: formatPhoneForInput(draft.phone),
     };
   });
   const [errors, setErrors] = useState<Readonly<Partial<Record<CheckoutField, string>>>>({});
@@ -291,7 +291,7 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
                   id="checkout-phone"
                   ref={phoneRef}
                   value={values.phone}
-                  onChange={(event) => updateField('phone', formatPhoneInput(event.target.value))}
+                  onChange={(event) => updateField('phone', formatPhoneForInput(event.target.value))}
                   aria-invalid={phoneError !== undefined}
                   aria-describedby={phoneError === undefined ? undefined : 'checkout-phone-error'}
                   autoComplete="tel"
