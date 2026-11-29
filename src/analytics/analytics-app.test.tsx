@@ -84,7 +84,6 @@ function seedPaymentDraft(): void {
       subtotal: 500,
       deliveryCost: 50,
       fulfillment: 'delivery',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       address: 'ул. Ленина, 1',
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: '',
@@ -99,7 +98,6 @@ function seedOrder(): void {
     deliveryCost: 50,
     total: 550,
     fulfillment: 'delivery',
-    zone: { id: 'center', label: 'Центр', surcharge: 50 },
     address: 'ул. Ленина, 1',
     contacts: { name: 'Анна', phone: '+79064032868' },
     comment: '',
@@ -122,7 +120,6 @@ async function fillCheckout(
 ): Promise<void> {
   await user.type(screen.getByLabelText('Имя'), name);
   await user.type(screen.getByLabelText('Телефон'), phone);
-  await user.selectOptions(screen.getByLabelText('Зона доставки'), 'center');
   await user.type(screen.getByLabelText('Адрес доставки'), address);
   await user.type(screen.getByLabelText('Комментарий'), comment);
   await user.click(screen.getByRole('checkbox', { name: /политик/i }));

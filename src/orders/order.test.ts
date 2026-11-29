@@ -37,7 +37,6 @@ function newOrderInput(patch: Partial<NewOrderInput> = {}): NewOrderInput {
     deliveryCost: 50,
     total: chuka.price * 2 + 50,
     fulfillment: 'delivery',
-    zone: { id: 'center', label: 'Центр', surcharge: 50 },
     address: 'ул. Ленина, 1',
     contacts: { name: 'Анна', phone: '+79064032868' },
     comment: 'Позвонить заранее',
@@ -111,7 +110,7 @@ describe('appendDemoOrder', () => {
     ]);
     expect(order.payment).toEqual({ method: 'cash', status: 'pending' });
     expect(order.fulfillment).toBe('delivery');
-    expect(order.zone).toEqual({ id: 'center', label: 'Центр', surcharge: 50 });
+    expect(order.zone).toBeUndefined();
     expect(order.subtotal).toBe(chuka.price * 2);
     expect(order.deliveryCost).toBe(50);
     expect(order.total).toBe(chuka.price * 2 + 50);
@@ -128,14 +127,14 @@ describe('appendDemoOrder', () => {
     expect(second.state.orders.map((order) => order.number)).toEqual(['D-1042', 'D-1043']);
   });
 
-  it('keeps a pickup order without zone and address', () => {
+  it('creates a pickup order without address and without a legacy zone', () => {
     const { order } = appendDemoOrder(
       EMPTY_STATE,
-      newOrderInput({ fulfillment: 'pickup', zone: null, address: null, deliveryCost: 0 }),
+      newOrderInput({ fulfillment: 'pickup', address: null, deliveryCost: 0 }),
     );
 
     expect(order.fulfillment).toBe('pickup');
-    expect(order.zone).toBeNull();
+    expect(order).not.toHaveProperty('zone');
     expect(order.address).toBeNull();
     expect(order.deliveryCost).toBe(0);
   });
@@ -180,7 +179,7 @@ describe('changeOrderStatus', () => {
     const delivery = appendDemoOrder(EMPTY_STATE, newOrderInput());
     const pickup = appendDemoOrder(
       EMPTY_STATE,
-      newOrderInput({ fulfillment: 'pickup', zone: null, address: null, deliveryCost: 0 }),
+      newOrderInput({ fulfillment: 'pickup', address: null, deliveryCost: 0 }),
     );
 
     expect(changeOrderStatus(delivery.state, 'D-1042', 'ready', at)).toBeNull();

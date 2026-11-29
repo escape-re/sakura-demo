@@ -16,7 +16,6 @@ const filledDraft = {
   name: 'Анна',
   phone: '8 906 403-28-68',
   fulfillment: 'pickup' as const,
-  zoneId: 'center',
   address: 'ул. Ленина, 1',
   comment: 'Без лука',
   paymentMethod: 'cash' as const,
@@ -65,11 +64,32 @@ describe('checkout draft round trip', () => {
       version: 1,
       name: 'Анна',
       fulfillment: 'pickup',
-      zoneId: 'center',
       address: 'ул. Ленина, 1',
       comment: 'Без лука',
       paymentMethod: 'cash',
     });
+  });
+
+  it('ignores a legacy zone id from an older draft', () => {
+    const raw = payload({
+      version: 1,
+      name: 'Анна',
+      phone: '',
+      fulfillment: 'delivery',
+      zoneId: 'center',
+      address: 'ул. Ленина, 1',
+      comment: '',
+      paymentMethod: 'cash',
+    });
+
+    const draft = parseCheckoutDraft(raw);
+
+    expect(draft).toEqual({
+      ...EMPTY_CHECKOUT_DRAFT,
+      name: 'Анна',
+      address: 'ул. Ленина, 1',
+    });
+    expect(serializeCheckoutDraft(filledDraft)).not.toContain('zoneId');
   });
 
   it('does not persist privacy consent', () => {
@@ -99,7 +119,6 @@ describe('damaged or foreign drafts', () => {
         name: 42,
         phone: null,
         fulfillment: 'teleport',
-        zoneId: ['center'],
         address: {},
         comment: 'ok',
         paymentMethod: 'crypto',

@@ -10,7 +10,7 @@ interface CheckoutSummaryProps {
 /**
  * Checkout totals: subtotal, delivery cost for the selected fulfillment and
  * the order total. Below the minimum order the missing amount sits right next
- * to the total; an unselected zone explains why delivery is not calculated yet.
+ * to the total.
  */
 export function CheckoutSummary({ subtotal, delivery }: CheckoutSummaryProps) {
   return (
@@ -28,11 +28,6 @@ export function CheckoutSummary({ subtotal, delivery }: CheckoutSummaryProps) {
       {delivery.status === 'below-minimum' ? (
         <p className="mt-3 text-sm font-medium text-vermilion-ink">
           До минимального заказа не хватает {formatRubles(delivery.missingToMinimum)}.
-        </p>
-      ) : null}
-      {delivery.status === 'zone-required' ? (
-        <p className="mt-3 text-sm text-ink/70">
-          Выберите зону доставки, чтобы увидеть стоимость.
         </p>
       ) : null}
     </section>

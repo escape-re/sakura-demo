@@ -98,8 +98,9 @@ function parseOrder(value: unknown): DemoOrder | null {
     return null;
   }
 
-  const zone = parseOrderZone(value.zone);
-  if (zone === undefined) {
+  // A missing zone is a new order; a present one must still be a valid legacy snapshot.
+  const zone = value.zone === undefined ? undefined : parseOrderZone(value.zone);
+  if (value.zone !== undefined && zone === undefined) {
     return null;
   }
 
@@ -155,7 +156,7 @@ function parseOrder(value: unknown): DemoOrder | null {
     deliveryCost: value.deliveryCost,
     total: value.total,
     fulfillment: value.fulfillment,
-    zone,
+    ...(zone === undefined ? {} : { zone }),
     address: value.address,
     contacts,
     comment: value.comment,

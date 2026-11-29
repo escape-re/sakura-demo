@@ -5,7 +5,7 @@ import { describe, expect, it, vi } from 'vitest';
 import { ORDER_ADDITIONS } from '../additions';
 import type { CartState } from '../cart/types';
 import { CART_STORAGE_KEY, serializeCart } from '../cart/storage';
-import { type SiteConfig, presets } from '../config/site';
+import { presets } from '../config/site';
 import { menuItems } from '../menu';
 import { renderApp } from '../test/render-app';
 
@@ -161,20 +161,13 @@ describe('money progress', () => {
     expect(within(summary()).getByText('1 060 ₽')).toBeVisible();
   });
 
-  it('hides the free-delivery progress when delivery zones are off', () => {
-    const config: SiteConfig = {
-      ...full,
-      features: { ...full.features, deliveryZones: false },
-    };
+  it('always shows the free-delivery progress and no zone wording', () => {
     seedMenuLines([chuka.id, 1]);
-    renderApp({ config, route: '/cart' });
+    renderApp({ config: full, route: '/cart' });
 
-    expect(screen.getByRole('progressbar', { name: 'Минимальный заказ' })).toBeVisible();
-    expect(screen.queryByRole('progressbar', { name: 'Бесплатная доставка' })).toBeNull();
-    expect(screen.getByText('Доставка бесплатно.')).toBeVisible();
-    expect(
-      screen.getByText('Для доставки не хватает 50 ₽ до минимального заказа.'),
-    ).toBeVisible();
+    expect(screen.getByRole('progressbar', { name: 'Бесплатная доставка' })).toBeVisible();
+    expect(screen.getByText('Для доставки не хватает 650 ₽ до бесплатной доставки.')).toBeVisible();
+    expect(within(summary()).queryByText(/зон/iu)).toBeNull();
   });
 });
 

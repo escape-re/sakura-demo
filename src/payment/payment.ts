@@ -11,7 +11,7 @@
 import type { OrderMode } from '../config/site';
 import type { FulfillmentMethod } from '../lib/checkout';
 import { orderLineRows, type OrderLineRow } from '../orders/order';
-import type { OrderContacts, OrderLineSnapshot, OrderZoneSnapshot } from '../orders/types';
+import type { OrderContacts, OrderLineSnapshot } from '../orders/types';
 
 /** Payment draft handed from checkout to the demo payment screen. */
 export interface PaymentDraft {
@@ -21,7 +21,6 @@ export interface PaymentDraft {
   /** `subtotal + deliveryCost`; derived, never supplied by a component. */
   readonly total: number;
   readonly fulfillment: FulfillmentMethod;
-  readonly zone: OrderZoneSnapshot | null;
   readonly address: string | null;
   readonly contacts: OrderContacts;
   readonly comment: string;
@@ -47,7 +46,6 @@ export function createPaymentDraft(input: Omit<PaymentDraft, 'total'>): PaymentD
     deliveryCost: input.deliveryCost,
     total: input.subtotal + input.deliveryCost,
     fulfillment: input.fulfillment,
-    zone: input.zone === null ? null : { ...input.zone },
     address: input.address,
     contacts: { ...input.contacts },
     comment: input.comment,

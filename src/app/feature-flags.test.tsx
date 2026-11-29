@@ -75,7 +75,6 @@ function seedPaymentDraft(): void {
       subtotal: 500,
       deliveryCost: 50,
       fulfillment: 'delivery',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       address: 'ул. Ленина, 1',
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: '',
@@ -136,11 +135,12 @@ describe('full preset', () => {
     expect(within(dialog).getByRole('button', { name: 'Добавить в корзину' })).toBeVisible();
   });
 
-  it('offers delivery zones and online payment at checkout', () => {
+  it('offers the fixed city delivery fee and online payment at checkout', () => {
     seedCart(2);
     renderApp({ config: full, route: '/checkout' });
 
-    expect(screen.getByLabelText('Зона доставки')).toBeVisible();
+    expect(screen.queryByLabelText(/зон/iu)).toBeNull();
+    expectSummaryValue('Доставка', '50 ₽');
     expect(screen.getByRole('radio', { name: 'Демо-платёж онлайн' })).toBeVisible();
     expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeVisible();
   });
@@ -310,7 +310,7 @@ describe('onlinePayment flag', () => {
     expect(screen.getByRole('radio', { name: 'Оплата при получении' })).toBeChecked();
     expect(within(main()).queryByText(/онлайн|демо-платёж|списаний/iu)).toBeNull();
 
-    expect(screen.getByLabelText('Зона доставки')).toBeVisible();
+    expect(screen.getByLabelText('Адрес доставки')).toBeVisible();
     expect(headerLink(/Корзина/)).toBeVisible();
     expect(headerLink('Отзывы')).toBeVisible();
     expect(footerLink('Демо-админка')).toBeVisible();
@@ -332,7 +332,6 @@ describe('onlinePayment flag', () => {
     renderApp({ config: configWith({ onlinePayment: false }), route: '/checkout' });
 
     await fillDeliveryForm(user);
-    await user.selectOptions(screen.getByLabelText('Зона доставки'), 'center');
     await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
 
     expect(
@@ -342,62 +341,6 @@ describe('onlinePayment flag', () => {
       method: 'cash',
       status: 'pending',
     });
-  });
-});
-
-describe('deliveryZones flag', () => {
-  it('hides the zone picker, makes delivery free and keeps the other features', () => {
-    seedCart(2);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/checkout' });
-
-    expect(screen.queryByLabelText('Зона доставки')).toBeNull();
-    expectSummaryValue('Доставка', '0 ₽');
-
-    expect(screen.getByRole('radio', { name: 'Демо-платёж онлайн' })).toBeVisible();
-    expect(headerLink('Отзывы')).toBeVisible();
-    expect(footerLink('Демо-админка')).toBeVisible();
-  });
-
-  it('still blocks a delivery order below the minimum', async () => {
-    const user = userEvent.setup();
-    seedCart(1);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/checkout' });
-
-    await fillDeliveryForm(user);
-    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Оформление' })).toBeVisible();
-    expect(within(checkoutSummary()).getByText('До минимального заказа не хватает 50 ₽.')).toBeVisible();
-    expect(readOrders(window.localStorage).orders).toEqual([]);
-  });
-
-  it('creates an order without a zone snapshot and with free delivery', async () => {
-    const user = userEvent.setup();
-    seedCart(2);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/checkout' });
-
-    await fillDeliveryForm(user);
-    await user.click(screen.getByRole('button', { name: 'Оформить заказ' }));
-
-    expect(
-      await screen.findByRole('heading', { level: 1, name: 'Демо-заказ D-1042' }),
-    ).toBeVisible();
-
-    const order = readOrders(window.localStorage).orders[0];
-
-    expect(order?.zone).toBeNull();
-    expect(order?.deliveryCost).toBe(0);
-    expect(order?.total).toBe(500);
-  });
-
-  it('hides the free-delivery progress in the cart', () => {
-    seedCart(1);
-    renderApp({ config: configWith({ deliveryZones: false }), route: '/cart' });
-
-    expect(screen.getByRole('progressbar', { name: 'Минимальный заказ' })).toBeVisible();
-    expect(screen.queryByRole('progressbar', { name: 'Бесплатная доставка' })).toBeNull();
-    expect(screen.queryByText(/до бесплатной доставки/iu)).toBeNull();
-    expect(screen.getByText('Доставка бесплатно.')).toBeVisible();
   });
 });
 

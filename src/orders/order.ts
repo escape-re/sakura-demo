@@ -86,7 +86,6 @@ export function appendDemoOrder(
     deliveryCost: input.deliveryCost,
     total: input.total,
     fulfillment: input.fulfillment,
-    zone: input.zone === null ? null : { ...input.zone },
     address: input.address,
     contacts: { ...input.contacts },
     comment: input.comment,

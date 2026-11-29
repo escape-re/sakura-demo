@@ -18,7 +18,6 @@ export interface CheckoutDraft {
   /** Raw input; normalized by the pure validation on submit. */
   readonly phone: string;
   readonly fulfillment: FulfillmentMethod;
-  readonly zoneId: string;
   readonly address: string;
   readonly comment: string;
   readonly paymentMethod: PaymentMethod;
@@ -28,7 +27,6 @@ export const EMPTY_CHECKOUT_DRAFT: CheckoutDraft = {
   name: '',
   phone: '',
   fulfillment: 'delivery',
-  zoneId: '',
   address: '',
   comment: '',
   paymentMethod: 'cash',
@@ -72,7 +70,6 @@ function parseCheckoutDraftValue(value: unknown): CheckoutDraft {
     name: text(value.name),
     phone: text(value.phone),
     fulfillment: fulfillment(value.fulfillment),
-    zoneId: text(value.zoneId),
     address: text(value.address),
     comment: text(value.comment),
     paymentMethod: paymentMethod(value.paymentMethod),
@@ -85,7 +82,6 @@ export function serializeCheckoutDraft(draft: CheckoutDraft): string {
     name: draft.name,
     phone: draft.phone,
     fulfillment: draft.fulfillment,
-    zoneId: draft.zoneId,
     address: draft.address,
     comment: draft.comment,
     paymentMethod: draft.paymentMethod,

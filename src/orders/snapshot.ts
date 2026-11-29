@@ -1,9 +1,9 @@
 /**
  * Shared parsers for order snapshots stored in the browser.
  *
- * The orders list and the demo-payment draft persist the same line, zone and
- * contact shapes, so both readers use these guards instead of keeping two
- * copies that could accept different data.
+ * The orders list and the demo-payment draft persist the same line and contact
+ * shapes, so both readers use these guards instead of keeping two copies that
+ * could accept different data. A zone guard stays for legacy demo orders.
  */
 
 import type { FulfillmentMethod } from '../lib/checkout';
@@ -50,8 +50,8 @@ export function parseOrderLine(value: unknown): OrderLineSnapshot | null {
 }
 
 /**
- * A stored zone snapshot: `null` stays `null`, a valid record is parsed and
- * `undefined` marks a corrupted value the caller must reject.
+ * A stored legacy zone snapshot: `null` stays `null`, a valid record is parsed
+ * and `undefined` marks a corrupted value the caller must reject.
  */
 export function parseOrderZone(value: unknown): OrderZoneSnapshot | null | undefined {
   if (value === null) {

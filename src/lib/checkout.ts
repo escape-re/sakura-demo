@@ -16,7 +16,6 @@ export interface CheckoutFormValues {
   readonly name: string;
   readonly phone: string;
   readonly fulfillment: FulfillmentMethod;
-  readonly zoneId: string;
   readonly address: string;
   readonly comment: string;
   readonly paymentMethod: PaymentMethod;
@@ -27,7 +26,6 @@ export const EMPTY_CHECKOUT_FORM: CheckoutFormValues = {
   name: '',
   phone: '',
   fulfillment: 'delivery',
-  zoneId: '',
   address: '',
   comment: '',
   paymentMethod: 'cash',
@@ -35,12 +33,11 @@ export const EMPTY_CHECKOUT_FORM: CheckoutFormValues = {
 };
 
 /** Fields that can carry a validation error, in the order they are focused. */
-export type CheckoutField = 'name' | 'phone' | 'zone' | 'address' | 'consent';
+export type CheckoutField = 'name' | 'phone' | 'address' | 'consent';
 
 export const CHECKOUT_FIELD_ORDER: readonly CheckoutField[] = [
   'name',
   'phone',
-  'zone',
   'address',
   'consent',
 ];
@@ -48,16 +45,11 @@ export const CHECKOUT_FIELD_ORDER: readonly CheckoutField[] = [
 export const CHECKOUT_ERROR_MESSAGES = {
   name: 'Укажите имя: минимум 2 символа.',
   phone: 'Укажите российский телефон: 10 или 11 цифр.',
-  zone: 'Выберите зону доставки.',
   address: 'Укажите адрес доставки: минимум 5 символов.',
   consent: 'Подтвердите согласие с политикой конфиденциальности.',
 } as const satisfies Record<CheckoutField, string>;
 
 export interface CheckoutRules {
-  /** Zone picker is shown and the zone is required for delivery. */
-  readonly zonesEnabled: boolean;
-  /** Ids from `money.deliveryZones`; an unknown stored id is invalid. */
-  readonly zoneIds: readonly string[];
   /** Off hides the demo-payment option and forces cash on delivery. */
   readonly onlinePaymentEnabled: boolean;
 }
@@ -67,8 +59,6 @@ export interface CheckoutValidatedValues {
   /** Normalized to `+7XXXXXXXXXX`. */
   readonly phone: string;
   readonly fulfillment: FulfillmentMethod;
-  /** `null` for pickup and when the zones flag is off. */
-  readonly zoneId: string | null;
   /** `null` for pickup. */
   readonly address: string | null;
   readonly comment: string;
@@ -128,11 +118,6 @@ export function validateCheckout(input: {
   }
 
   const delivery = values.fulfillment === 'delivery';
-  const zoneRequired = delivery && rules.zonesEnabled;
-  if (zoneRequired && !rules.zoneIds.includes(values.zoneId)) {
-    errors.zone = CHECKOUT_ERROR_MESSAGES.zone;
-  }
-
   const address = delivery ? values.address.trim() : null;
   if (address !== null && address.length < 5) {
     errors.address = CHECKOUT_ERROR_MESSAGES.address;
@@ -142,8 +127,6 @@ export function validateCheckout(input: {
     errors.consent = CHECKOUT_ERROR_MESSAGES.consent;
   }
 
-  const zoneId = zoneRequired && errors.zone === undefined ? values.zoneId : null;
-
   return {
     valid: Object.keys(errors).length === 0,
     errors,
@@ -152,7 +135,6 @@ export function validateCheckout(input: {
       name,
       phone: phone ?? '',
       fulfillment: values.fulfillment,
-      zoneId,
       address,
       comment: values.comment.trim(),
       paymentMethod: rules.onlinePaymentEnabled ? values.paymentMethod : 'cash',

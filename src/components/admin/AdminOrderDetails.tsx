@@ -104,10 +104,7 @@ export function AdminOrderDetails({ config, order, onChangeStatus }: AdminOrderD
             {pickup ? (
               <p>{`Самовывоз по адресу: ${config.brand.address}.`}</p>
             ) : (
-              <>
-                <p>{`Доставка по адресу: ${order.address ?? ''}.`}</p>
-                {order.zone === null ? null : <p>{`Зона доставки: ${order.zone.label}.`}</p>}
-              </>
+              <p>{`Доставка по адресу: ${order.address ?? ''}.`}</p>
             )}
           </div>
         </section>

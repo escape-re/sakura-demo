@@ -7,7 +7,7 @@ import { presets } from '../config/site';
 import { menuItems } from '../menu';
 import { appendDemoOrder } from '../orders/order';
 import { ORDERS_STORAGE_KEY, serializeOrders } from '../orders/storage';
-import type { DemoOrder, NewOrderInput } from '../orders/types';
+import type { DemoOrder, NewOrderInput, OrdersState } from '../orders/types';
 import { renderApp } from '../test/render-app';
 
 const full = presets.full;
@@ -34,7 +34,6 @@ function seedOrder(patch: Partial<NewOrderInput> = {}): DemoOrder {
       deliveryCost: 50,
       total: 550,
       fulfillment: 'delivery',
-      zone: { id: 'center', label: 'Центр', surcharge: 50 },
       address: 'ул. Ленина, 1',
       contacts: { name: 'Анна', phone: '+79064032868' },
       comment: 'Позвонить заранее',
@@ -85,7 +84,7 @@ describe('demo order screen', () => {
 
     const main = screen.getByRole('main');
     expect(within(main).getByText(/Доставка по адресу: ул\. Ленина, 1/)).toBeVisible();
-    expect(within(main).getByText(/Зона доставки: Центр/)).toBeVisible();
+    expect(within(main).queryByText(/Зона доставки/)).toBeNull();
     expect(within(main).getByText('Анна')).toBeVisible();
     expect(within(main).getByRole('link', { name: '+7 906 403-28-68' })).toHaveAttribute(
       'href',
@@ -101,7 +100,6 @@ describe('demo order screen', () => {
   it('shows the kitchen address for a pickup order instead of a delivery address', () => {
     seedOrder({
       fulfillment: 'pickup',
-      zone: null,
       address: null,
       deliveryCost: 0,
       total: 500,
@@ -112,6 +110,21 @@ describe('demo order screen', () => {
     expect(within(main).getByText(/Самовывоз/)).toBeVisible();
     expect(within(main).getByText(/Самовывоз/)).toHaveTextContent(full.brand.address);
     expect(within(main).queryByText(/Доставка по адресу/)).toBeNull();
+  });
+
+  it('reads a legacy order with a stored zone without showing the zone row', () => {
+    const order = seedOrder();
+    const legacy: OrdersState = {
+      orders: [{ ...order, zone: { id: 'center', label: 'Центр', surcharge: 50 } }],
+      lastNumber: 1042,
+    };
+    window.localStorage.setItem(ORDERS_STORAGE_KEY, serializeOrders(legacy));
+
+    renderApp({ config: full, route: '/order/D-1042' });
+
+    const main = screen.getByRole('main');
+    expect(within(main).getByText(/Доставка по адресу: ул\. Ленина, 1/)).toBeVisible();
+    expect(within(main).queryByText(/Зона доставки/)).toBeNull();
   });
 
   it('shows a human state with ways back for an unknown order number', () => {

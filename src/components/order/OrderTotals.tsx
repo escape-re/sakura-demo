@@ -2,7 +2,7 @@ import { formatRubles } from '../../lib/format';
 
 interface OrderTotalsProps {
   readonly subtotal: number;
-  /** `null` while the delivery cost is not known yet (below the minimum or no zone). */
+  /** `null` while the delivery cost is not known yet (below the minimum order). */
   readonly deliveryCost: number | null;
   readonly total: number;
   /** `compact` matches the dense demo-admin details block. */

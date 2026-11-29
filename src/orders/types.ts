@@ -3,7 +3,10 @@
 import type { FulfillmentMethod, PaymentMethod } from '../lib/checkout';
 import type { OrderStatus, PaymentStatus } from '../lib/order-status';
 
-/** Delivery-zone values copied into the order, so config changes do not rewrite history. */
+/**
+ * Delivery-zone values copied into orders created before the fixed city fee.
+ * Kept only so old demo orders still read; new orders do not write this field.
+ */
 export interface OrderZoneSnapshot {
   readonly id: string;
   readonly label: string;
@@ -45,7 +48,8 @@ export interface DemoOrder {
   readonly deliveryCost: number;
   readonly total: number;
   readonly fulfillment: FulfillmentMethod;
-  readonly zone: OrderZoneSnapshot | null;
+  /** Legacy field from orders created before the fixed city fee; absent on new orders. */
+  readonly zone?: OrderZoneSnapshot | null;
   readonly address: string | null;
   readonly contacts: OrderContacts;
   readonly comment: string;
@@ -67,7 +71,8 @@ export interface NewOrderInput {
   readonly deliveryCost: number;
   readonly total: number;
   readonly fulfillment: FulfillmentMethod;
-  readonly zone: OrderZoneSnapshot | null;
+  /** Legacy field from orders created before the fixed city fee; absent on new orders. */
+  readonly zone?: OrderZoneSnapshot | null;
   readonly address: string | null;
   readonly contacts: OrderContacts;
   readonly comment: string;

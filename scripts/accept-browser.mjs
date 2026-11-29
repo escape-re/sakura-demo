@@ -184,6 +184,42 @@ try {
   const adminText = await text(admin);
   check('admin: demo notice is visible', adminText.toLowerCase().includes('демо-админка'), adminText.slice(0, 120));
 
+  const checkout = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await checkout.goto(url('menu/sushi'), { waitUntil: 'networkidle' });
+  const addChuka = checkout.getByRole('button', { name: 'Добавить «Чука салат» в корзину' });
+  await addChuka.click();
+  await addChuka.click();
+  await checkout.getByRole('link', { name: /Корзина/u }).click();
+  await checkout.getByRole('heading', { level: 1, name: 'Корзина' }).waitFor();
+  const cartText = await text(checkout);
+  check('cart: free-delivery progress is visible', cartText.includes('Бесплатная доставка'));
+  check('cart: no zone wording', !/зон/iu.test(cartText), cartText.slice(0, 120));
+  await checkout.getByRole('link', { name: 'Перейти к оформлению' }).click();
+  await checkout.getByRole('heading', { level: 1, name: 'Оформление' }).waitFor();
+  const checkoutText = await text(checkout);
+  check(
+    'checkout: no zone picker',
+    (await checkout.locator('select').count()) === 0 && !/Зона доставки/iu.test(checkoutText),
+  );
+  const checkoutDelivery = await checkout
+    .locator('section[aria-label="Итог заказа"] dl > div')
+    .nth(1)
+    .innerText();
+  check('checkout: fixed 50 ₽ city delivery', checkoutDelivery.includes('50 ₽'), checkoutDelivery);
+  await checkout.getByLabel('Имя').fill('Анна');
+  await checkout.getByLabel('Телефон').fill('+7 906 403-28-68');
+  await checkout.getByLabel('Адрес доставки').fill('ул. Ленина, 1');
+  await checkout.getByRole('checkbox', { name: /политик/u }).check();
+  await checkout.getByRole('button', { name: 'Оформить заказ' }).click();
+  await checkout.getByRole('heading', { level: 1, name: 'Демо-заказ D-1042' }).waitFor();
+  const orderText = await text(checkout);
+  check('order: no zone row', !/Зона доставки/iu.test(orderText));
+  const orderDelivery = await checkout
+    .locator('section[aria-label="Итог заказа"] dl > div')
+    .nth(1)
+    .innerText();
+  check('order: keeps the 50 ₽ delivery row', orderDelivery.includes('50 ₽'), orderDelivery);
+
   const missing = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await missing.goto(url('definitely-missing-page'), { waitUntil: 'networkidle' });
   check('404: unknown route shows the explanation', (await text(missing)).includes('Страница не найдена'));

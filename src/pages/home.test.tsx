@@ -79,19 +79,20 @@ describe('home delivery and pickup', () => {
     const terms = screen.getByRole('region', { name: 'Доставка и самовывоз' });
 
     expect(within(terms).getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
-    expect(within(terms).getByText(/Доставка бесплатна при заказе от 900 ₽/)).toBeVisible();
-    expect(within(terms).getByText(/5-й микрорайон/)).toBeVisible();
+    expect(
+      within(terms).getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/),
+    ).toBeVisible();
     expect(within(terms).getByText(/40–70 минут/)).toBeVisible();
     expect(within(terms).getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
   });
 
-  it('shows free city delivery without zones when the delivery zones flag is off', () => {
+  it('shows the same fixed city delivery terms in the phone-only preset', () => {
     renderApp({ config: presets['phone-only'], route: '/' });
 
     const terms = screen.getByRole('region', { name: 'Доставка и самовывоз' });
 
-    expect(within(terms).getByText(/Доставка по городу бесплатная/)).toBeVisible();
-    expect(within(terms).queryByText(/5-й микрорайон/)).toBeNull();
+    expect(within(terms).getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/)).toBeVisible();
+    expect(within(terms).queryByText(/микрорайон|зон/iu)).toBeNull();
   });
 });
 
