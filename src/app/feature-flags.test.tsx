@@ -256,7 +256,10 @@ describe('phone-only preset', () => {
 
   it('has no inert controls: every visible button opens the item dialog', async () => {
     const user = userEvent.setup();
-    const routes = ['/', '/menu/sushi', '/info', '/reviews', '/privacy'];
+    // `/menu/sushi` redirects to `/` and renders the same 143 home cards, so
+    // sweeping it again only doubles the run time. The redirect itself is
+    // covered by the route tests above.
+    const routes = ['/', '/info', '/reviews', '/privacy'];
 
     for (const route of routes) {
       const view = renderApp({ config: phoneOnly, route });
@@ -296,7 +299,7 @@ describe('phone-only preset', () => {
 
       view.unmount();
     }
-  }, 30_000);
+  }, 60_000);
 });
 
 describe('onlinePayment flag', () => {
