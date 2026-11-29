@@ -47,14 +47,11 @@ export interface SiteConfig {
   readonly brand: BrandConfig;
   readonly money: MoneyConfig;
   readonly features: FeatureFlags;
-  /** Yandex Metrika counter id; an empty string keeps analytics off. */
-  readonly metrikaId: string;
   /** Date of the menu snapshot shown in the footer, `DD.MM.YYYY`. */
   readonly menuSnapshotDate: string;
 }
 
 export const MENU_SNAPSHOT_DATE = '27.11.2026';
-export const METRIKA_ID = '';
 
 const brand: BrandConfig = {
   name: 'Сакура',
@@ -84,7 +81,6 @@ export const fullPreset: SiteConfig = {
     reviews: true,
     demoAdmin: true,
   },
-  metrikaId: METRIKA_ID,
   menuSnapshotDate: MENU_SNAPSHOT_DATE,
 };
 
@@ -97,7 +93,6 @@ export const phoneOnlyPreset: SiteConfig = {
     reviews: true,
     demoAdmin: false,
   },
-  metrikaId: METRIKA_ID,
   menuSnapshotDate: MENU_SNAPSHOT_DATE,
 };
 

@@ -2,7 +2,6 @@ import { useEffect, useMemo, useRef, useState, type FormEvent } from 'react';
 import { Link, Navigate, useNavigate } from 'react-router-dom';
 
 import { ORDER_ADDITIONS } from '../additions';
-import { trackEvent } from '../analytics';
 import { isCartEmpty } from '../cart/cart';
 import { useCart } from '../cart/CartProvider';
 import { clearCheckoutDraft, readCheckoutDraft, resolveCheckoutStorage, writeCheckoutDraft } from '../checkout/storage';
@@ -78,7 +77,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
   // The empty-cart guard must not hijack the order screen right after a
   // successful submit, when the cart is cleared before navigation commits.
   const submittedRef = useRef(false);
-  const beginCheckoutTracked = useRef(false);
   const nameRef = useRef<HTMLInputElement>(null);
   const phoneRef = useRef<HTMLInputElement>(null);
   const addressRef = useRef<HTMLInputElement>(null);
@@ -87,22 +85,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
   useEffect(() => {
     writeCheckoutDraft(storage, toDraft(values));
   }, [storage, values]);
-
-  // `begin_checkout` marks entering the screen with something to order. A
-  // submit does not repeat it: the goal answers "did the visitor start
-  // checkout?", while `order_created` covers the completed order.
-  useEffect(() => {
-    if (beginCheckoutTracked.current || isCartEmpty(cart)) {
-      return;
-    }
-    beginCheckoutTracked.current = true;
-    trackEvent('begin_checkout', {
-      items: [...cart.menuLines, ...cart.additionLines].map((line) => ({
-        itemId: line.id,
-        quantity: line.quantity,
-      })),
-    });
-  }, [cart]);
 
   const onlinePaymentEnabled = config.features.onlinePayment;
   const delivery = useMemo(
@@ -210,11 +192,6 @@ export function CheckoutPage({ config }: CheckoutPageProps) {
     });
 
     submittedRef.current = true;
-    trackEvent('order_created', {
-      orderNumber: order.number,
-      paymentMethod: 'cash',
-      fulfillment: order.fulfillment,
-    });
     clearCart();
     clearCheckoutDraft(storage);
     // A draft left over from an abandoned demo payment must not outlive a
