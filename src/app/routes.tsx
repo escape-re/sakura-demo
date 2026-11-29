@@ -2,12 +2,11 @@ import { Navigate, Route, Routes, useParams } from 'react-router-dom';
 
 import type { SiteConfig } from '../config/site';
 import { resolveMenuRoute } from '../menu';
-import { AboutPage } from '../pages/AboutPage';
 import { AdminPage } from '../pages/AdminPage';
 import { CartPage } from '../pages/CartPage';
 import { CheckoutPage } from '../pages/CheckoutPage';
-import { ContactsPage } from '../pages/ContactsPage';
 import { HomePage } from '../pages/HomePage';
+import { InfoPage } from '../pages/InfoPage';
 import { NotFoundPage } from '../pages/NotFoundPage';
 import { OrderPage } from '../pages/OrderPage';
 import { PaymentPage } from '../pages/PaymentPage';
@@ -95,8 +94,9 @@ export function AppRoutes({ config }: AppRoutesProps) {
           </FeatureRoute>
         }
       />
-      <Route path="/about" element={<AboutPage config={config} />} />
-      <Route path="/contacts" element={<ContactsPage config={config} />} />
+      <Route path="/info" element={<InfoPage config={config} />} />
+      <Route path="/about" element={<Navigate to="/info" replace />} />
+      <Route path="/contacts" element={<Navigate to="/info" replace />} />
       <Route path="/privacy" element={<PrivacyPage config={config} />} />
       <Route
         path="/admin"

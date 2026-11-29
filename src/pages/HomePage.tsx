@@ -2,7 +2,6 @@ import { Link } from 'react-router-dom';
 
 import { usePageTitle } from '../app/use-page-title';
 import { BrandMark } from '../components/BrandMark';
-import { ContactFacts } from '../components/ContactFacts';
 import { DeliveryTerms } from '../components/DeliveryTerms';
 import { MenuBlock } from '../components/menu/MenuBlock';
 import { PhotoImage } from '../components/PhotoImage';
@@ -22,9 +21,9 @@ interface HomePageProps {
 }
 
 /**
- * Home page: dark hero, the full menu block, delivery terms, reviews preview,
- * about and contacts. Counts come from the normalized menu, reviews from the
- * snapshot module; nothing is invented for marketing copy.
+ * Home page: dark hero, the full menu block, delivery terms and the reviews
+ * preview. Counts come from the normalized menu, reviews from the snapshot
+ * module; nothing is invented for marketing copy.
  */
 export function HomePage({ config }: HomePageProps) {
   usePageTitle(config, 'Главная');
@@ -143,61 +142,6 @@ export function HomePage({ config }: HomePageProps) {
           </div>
         </section>
       ) : null}
-
-      <section
-        aria-labelledby="home-about-heading"
-        className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-16"
-      >
-        <h2
-          id="home-about-heading"
-          className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl"
-        >
-          О нас
-        </h2>
-        <p className="mt-3 max-w-3xl text-base leading-relaxed text-ink/80">
-          «{config.brand.name}» — доставка роллов, суши и сетов по городу {config.brand.city}. Адрес
-          кухни: {config.brand.address}. Часы работы: {config.brand.hours}.
-        </p>
-        <p className="mt-4">
-          <Link
-            to="/about"
-            className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
-          >
-            Подробнее о нас
-          </Link>
-        </p>
-      </section>
-
-      <section
-        aria-labelledby="home-contacts-heading"
-        className="border-t border-ink/10 bg-paper-raised"
-      >
-        <div className="mx-auto grid w-full max-w-6xl gap-8 px-4 py-12 sm:grid-cols-2 sm:py-16">
-          <div>
-            <h2
-              id="home-contacts-heading"
-              className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl"
-            >
-              Контакты
-            </h2>
-            <p className="mt-3 max-w-md text-base leading-relaxed text-ink/70">
-              Позвоните, чтобы заказать традиционным способом, или посмотрите условия доставки на
-              странице контактов.
-            </p>
-          </div>
-          <div className="min-w-0">
-            <ContactFacts config={config} />
-            <p className="mt-4">
-              <Link
-                to="/contacts"
-                className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
-              >
-                Все контакты
-              </Link>
-            </p>
-          </div>
-        </div>
-      </section>
     </>
   );
 }

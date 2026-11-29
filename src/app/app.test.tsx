@@ -3,7 +3,7 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it, vi } from 'vitest';
 
 import { ConfigErrorScreen } from '../app/ConfigErrorScreen';
-import { DEMO_STRIP_TEXT } from '../app/copy';
+import { DEMO_STRIP_TEXT, FOOTER_DEMO_NOTE } from '../app/copy';
 import { RootErrorBoundary } from '../app/RootErrorBoundary';
 import { type SiteConfig, presets } from '../config/site';
 import { renderApp } from '../test/render-app';
@@ -22,15 +22,15 @@ const shellRoutes = [
   '/payment',
   '/order/D-1042',
   '/reviews',
-  '/about',
-  '/contacts',
+  '/info',
   '/privacy',
   '/admin',
 ];
 
 function expectShell(): void {
-  expect(screen.getByText('Демо-версия сайта')).toBeVisible();
-  expect(screen.queryByText(/не официальный сайт/)).toBeNull();
+  const strip = screen.getByText(DEMO_STRIP_TEXT);
+  expect(strip).toBeVisible();
+  expect(strip.textContent).not.toMatch(/не официальный сайт/);
   expect(screen.getByRole('banner')).toBeVisible();
   expect(screen.getByRole('main')).toBeVisible();
   expect(screen.getByRole('contentinfo')).toBeVisible();
@@ -80,10 +80,17 @@ describe('app shell', () => {
     const home = within(header).getByRole('link', { name: brand.name });
 
     expect(home).toHaveAttribute('href', '/');
+
+    const nav = within(header).getByRole('navigation', { name: 'Основная навигация' });
+    expect(within(nav).getAllByRole('link').map((link) => link.textContent)).toEqual([
+      'Меню',
+      'Отзывы',
+      'О нас',
+    ]);
     expect(within(header).getByRole('link', { name: 'Меню' })).toHaveAttribute('href', '/#menu');
     expect(within(header).getByRole('link', { name: 'Отзывы' })).toHaveAttribute('href', '/reviews');
-    expect(within(header).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/about');
-    expect(within(header).getByRole('link', { name: 'Контакты' })).toHaveAttribute('href', '/contacts');
+    expect(within(header).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/info');
+    expect(within(header).queryByRole('link', { name: 'Контакты' })).toBeNull();
     expect(within(header).getByRole('link', { name: 'Позвонить' })).toHaveAttribute(
       'href',
       `tel:${firstPhone.tel}`,
@@ -92,15 +99,17 @@ describe('app shell', () => {
     expect(within(header).queryByRole('link', { name: /демо-админ/i })).toBeNull();
   });
 
-  it('renders brand contacts, the policy link and the menu snapshot date in the footer', () => {
+  it('renders the demo note, brand contacts and the policy link in the footer', () => {
     renderApp();
 
     const footer = screen.getByRole('contentinfo');
 
+    expect(within(footer).getByText(FOOTER_DEMO_NOTE)).toBeVisible();
     expect(within(footer).getByText(brand.address)).toBeVisible();
     expect(within(footer).getByText(brand.hours)).toBeVisible();
     expect(within(footer).getByRole('link', { name: /политик/i })).toHaveAttribute('href', '/privacy');
-    expect(within(footer).getByText(/27\.11\.2026/)).toBeVisible();
+    expect(within(footer).queryByText(/27\.11\.2026/)).toBeNull();
+    expect(within(footer).queryByRole('link', { name: 'Адрес на карте' })).toBeNull();
 
     for (const phone of brand.phones) {
       expect(within(footer).getByRole('link', { name: phone.label })).toHaveAttribute(
@@ -198,6 +207,26 @@ describe('app routing', () => {
     await waitFor(() => expect(types.at(-1)).toBe('REPLACE'));
   });
 
+  it.each(['/about', '/contacts'])(
+    'redirects %s to /info and focuses the combined page heading',
+    async (route) => {
+      const locations: Array<{ pathname: string; hash: string }> = [];
+      const types: string[] = [];
+      renderApp({
+        route,
+        onLocation: (location) => locations.push(location),
+        onNavigationType: (type) => types.push(type),
+      });
+
+      await waitFor(() => expect(locations.at(-1)).toEqual({ pathname: '/info', hash: '' }));
+      expect(types.at(-1)).toBe('REPLACE');
+
+      const heading = await screen.findByRole('heading', { level: 1, name: 'О нас и контакты' });
+      await waitFor(() => expect(heading).toHaveFocus());
+      expect(document.title).toBe(`${brand.name} — О нас и контакты`);
+    },
+  );
+
   it.each(['/cart', '/checkout', '/payment', '/order/D-1042'])(
     'redirects %s to the home page in phone-only mode',
     async (route) => {
@@ -272,8 +301,8 @@ describe('app routing', () => {
 
     await user.click(within(screen.getByRole('banner')).getByRole('link', { name: 'О нас' }));
 
-    const heading = await screen.findByRole('heading', { level: 1, name: 'О нас' });
-    await waitFor(() => expect(document.title).toBe(`${brand.name} — О нас`));
+    const heading = await screen.findByRole('heading', { level: 1, name: 'О нас и контакты' });
+    await waitFor(() => expect(document.title).toBe(`${brand.name} — О нас и контакты`));
 
     expect(heading).toHaveFocus();
     expect(vi.mocked(window.scrollTo)).toHaveBeenCalledWith(0, 0);

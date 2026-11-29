@@ -16,7 +16,6 @@ interface ConfigPatch {
   brand?: Partial<BrandConfig>;
   money?: Partial<MoneyConfig>;
   features?: Partial<FeatureFlags>;
-  menuSnapshotDate?: string;
 }
 
 function patchConfig(patch: ConfigPatch): SiteConfig {
@@ -27,7 +26,6 @@ function patchConfig(patch: ConfigPatch): SiteConfig {
     brand: { ...base.brand, ...patch.brand },
     money: { ...base.money, ...patch.money },
     features: { ...base.features, ...patch.features },
-    menuSnapshotDate: patch.menuSnapshotDate ?? base.menuSnapshotDate,
   };
 }
 
@@ -65,8 +63,9 @@ describe('site config presets', () => {
     expect(presets.full.features).not.toHaveProperty('deliveryZones');
   });
 
-  it('keeps the menu snapshot date', () => {
-    expect(presets.full.menuSnapshotDate).toBe('27.11.2026');
+  it('keeps no menu snapshot date', () => {
+    expect(presets.full).not.toHaveProperty('menuSnapshotDate');
+    expect(presets['phone-only']).not.toHaveProperty('menuSnapshotDate');
   });
 
   it('selects the active preset in one place', () => {

@@ -47,11 +47,7 @@ export interface SiteConfig {
   readonly brand: BrandConfig;
   readonly money: MoneyConfig;
   readonly features: FeatureFlags;
-  /** Date of the menu snapshot shown in the footer, `DD.MM.YYYY`. */
-  readonly menuSnapshotDate: string;
 }
-
-export const MENU_SNAPSHOT_DATE = '27.11.2026';
 
 const brand: BrandConfig = {
   name: 'Сакура',
@@ -81,7 +77,6 @@ export const fullPreset: SiteConfig = {
     reviews: true,
     demoAdmin: true,
   },
-  menuSnapshotDate: MENU_SNAPSHOT_DATE,
 };
 
 export const phoneOnlyPreset: SiteConfig = {
@@ -93,7 +88,6 @@ export const phoneOnlyPreset: SiteConfig = {
     reviews: true,
     demoAdmin: false,
   },
-  menuSnapshotDate: MENU_SNAPSHOT_DATE,
 };
 
 export type PresetName = 'full' | 'phone-only';

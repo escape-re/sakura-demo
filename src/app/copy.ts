@@ -4,7 +4,8 @@
  */
 export const DEMO_STRIP_TEXT = 'Демо-версия сайта';
 
-export const FOOTER_DEMO_NOTE = 'Заказы в демо не принимаются и никуда не отправляются.';
+export const FOOTER_DEMO_NOTE =
+  'Демонстрационная версия, не официальный сайт. Заказы в демо не принимаются и никуда не отправляются.';
 
 /** Required banner on the demo payment screen: no money is ever charged. */
 export const PAYMENT_DEMO_BANNER = 'ДЕМО, списаний нет';

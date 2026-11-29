@@ -1,10 +1,10 @@
 import { screen, within } from '@testing-library/react';
 import { describe, expect, it } from 'vitest';
 
-import { DEMO_STRIP_TEXT } from '../app/copy';
+import { DEMO_STRIP_TEXT, FOOTER_DEMO_NOTE } from '../app/copy';
 import { type SiteConfig, presets } from '../config/site';
 import { PHOTO_CREDIT_CHANGE_NOTE, PHOTO_CREDITS } from '../content/photo-credits';
-import { REVIEW_SOURCE, reviews } from '../reviews';
+import { reviews } from '../reviews';
 import { renderApp } from '../test/render-app';
 
 const full = presets.full;
@@ -33,59 +33,31 @@ function expectTelLinks(scope: HTMLElement): void {
   }
 }
 
-describe('about page', () => {
-  it('states only public facts about the business', () => {
-    renderApp({ config: full, route: '/about' });
+describe('info page', () => {
+  it('combines public facts, delivery terms and the temporary map placeholder', () => {
+    renderApp({ config: full, route: '/info' });
 
-    expect(screen.getByRole('heading', { level: 1, name: 'О нас' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
     const main = screen.getByRole('main');
-    expect(within(main).getByText(brand.address)).toBeVisible();
-    expect(within(main).getByText(new RegExp(brand.hours))).toBeVisible();
+    expect(within(main).getAllByText(brand.address).length).toBeGreaterThan(0);
+    expect(within(main).getAllByText(new RegExp(brand.hours)).length).toBeGreaterThan(0);
     expectTelLinks(main);
 
-    const categories = screen.getByRole('navigation', { name: 'Категории меню' });
-    expect(within(categories).getByRole('link', { name: 'Суши' })).toHaveAttribute('href', '/menu/sushi');
-    expect(within(categories).getByRole('link', { name: 'Роллы' })).toHaveAttribute('href', '/menu/rolls');
-    expect(within(categories).getByRole('link', { name: 'Сеты' })).toHaveAttribute('href', '/menu/sets');
-
+    expect(screen.getAllByText(/40–70 минут/).length).toBeGreaterThan(0);
     expect(screen.getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
     expect(screen.getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/)).toBeVisible();
     expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
   });
 
-  it('quotes a published review with its source and drops it when reviews are off', () => {
-    const { unmount } = renderApp({ config: full, route: '/about' });
+  it('labels the temporary map placeholder with address, hours and a map link', () => {
+    renderApp({ config: full, route: '/info' });
 
-    expect(screen.getByText(reviews[0]?.text ?? '')).toBeVisible();
-    expect(screen.getAllByText(new RegExp(REVIEW_SOURCE)).length).toBeGreaterThan(0);
+    const map = screen.getByRole('region', { name: 'Карта' });
+    expect(within(map).getByText(/временная заглушка/i)).toBeVisible();
+    expect(within(map).getByText(brand.address)).toBeVisible();
+    expect(within(map).getByText(new RegExp(brand.hours))).toBeVisible();
 
-    unmount();
-
-    renderApp({ config: reviewsOff(), route: '/about' });
-    expect(screen.queryByText(reviews[0]?.text ?? '')).toBeNull();
-  });
-});
-
-describe('contacts page', () => {
-  it('shows both phones as tel links, address, hours, expected time and delivery terms', () => {
-    renderApp({ config: full, route: '/contacts' });
-
-    expect(screen.getByRole('heading', { level: 1, name: 'Контакты' })).toBeVisible();
-    const main = screen.getByRole('main');
-    expect(within(main).getByText(brand.address)).toBeVisible();
-    expect(within(main).getByText(new RegExp(brand.hours))).toBeVisible();
-    expectTelLinks(main);
-
-    expect(screen.getByText(/40–70 минут/)).toBeVisible();
-    expect(screen.getByText(/Минимальный заказ — 300 ₽/)).toBeVisible();
-    expect(screen.getByText(/Доставка по городу — 50 ₽, бесплатно от 900 ₽/)).toBeVisible();
-    expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
-  });
-
-  it('opens the address in Yandex Maps in a new tab without embedding a map', () => {
-    renderApp({ config: full, route: '/contacts' });
-
-    const mapLink = screen.getByRole('link', { name: /Яндекс\.Картах/ });
+    const mapLink = within(map).getByRole('link', { name: /Яндекс\.Картах/ });
     expect(mapLink).toHaveAttribute('href', brand.mapUrl);
     expect(mapLink).toHaveAttribute('target', '_blank');
     expect(mapLink).toHaveAttribute('rel', 'noreferrer');
@@ -206,19 +178,26 @@ describe('not found page', () => {
 });
 
 describe('footer', () => {
-  it('shows brand, contacts with tel links, navigation, policy, photo credits and snapshot date', () => {
+  it('shows three columns, the demo note and contacts without the menu snapshot date', () => {
     renderApp({ config: full, route: '/' });
 
     const footer = screen.getByRole('contentinfo');
 
     expect(within(footer).getByText(brand.name)).toBeVisible();
+    expect(within(footer).getByText(FOOTER_DEMO_NOTE)).toBeVisible();
     expect(within(footer).getByText(brand.address)).toBeVisible();
     expect(within(footer).getByText(brand.hours)).toBeVisible();
-    expect(within(footer).getByText(/27\.11\.2026/)).toBeVisible();
-
     expectTelLinks(footer);
 
+    expect(within(footer).getByRole('heading', { name: 'Разделы' })).toBeVisible();
+    expect(within(footer).getByRole('heading', { name: 'Контакты' })).toBeVisible();
+    expect(within(footer).queryByRole('heading', { name: 'Демо' })).toBeNull();
+
+    expect(within(footer).getByRole('link', { name: 'Меню' })).toHaveAttribute('href', '/#menu');
     expect(within(footer).getByRole('link', { name: 'Отзывы' })).toHaveAttribute('href', '/reviews');
+    expect(within(footer).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/info');
+    expect(within(footer).queryByRole('link', { name: 'Контакты' })).toBeNull();
+
     expect(within(footer).getByRole('link', { name: 'Политика конфиденциальности' })).toHaveAttribute(
       'href',
       '/privacy',
@@ -227,7 +206,21 @@ describe('footer', () => {
       'href',
       '/privacy#photo-credits',
     );
-    expect(within(footer).getByRole('link', { name: 'Демо-админка' })).toHaveAttribute('href', '/admin');
+
+    expect(within(footer).queryByText(/Дата снимка меню/)).toBeNull();
+    expect(within(footer).queryByText(/27\.11\.2026/)).toBeNull();
+    expect(within(footer).queryByRole('link', { name: 'Адрес на карте' })).toBeNull();
+  });
+
+  it('places the demo admin link right under the demo note', () => {
+    renderApp({ config: full, route: '/' });
+
+    const footer = screen.getByRole('contentinfo');
+    const note = within(footer).getByText(FOOTER_DEMO_NOTE);
+    const admin = within(footer).getByRole('link', { name: 'Демо-админка' });
+
+    expect(note.parentElement).toContainElement(admin);
+    expect(note.compareDocumentPosition(admin) & Node.DOCUMENT_POSITION_FOLLOWING).toBeTruthy();
   });
 
   it('hides the reviews navigation and the demo admin link when the flags are off', () => {
@@ -237,5 +230,6 @@ describe('footer', () => {
 
     expect(within(footer).queryByRole('link', { name: 'Отзывы' })).toBeNull();
     expect(within(footer).queryByRole('link', { name: 'Демо-админка' })).toBeNull();
+    expect(within(footer).getByRole('link', { name: 'О нас' })).toHaveAttribute('href', '/info');
   });
 });
