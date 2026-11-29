@@ -161,7 +161,7 @@ describe('privacy page', () => {
     expect(session).toHaveTextContent(/демо-платеж/i);
   });
 
-  it('lists all 21 photo attributions with licence and source links', () => {
+  it('lists all four photo attributions with licence and source links', () => {
     renderApp({ config: full, route: '/privacy' });
 
     const credits = document.getElementById('photo-credits');

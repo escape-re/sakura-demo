@@ -8,7 +8,6 @@
 
 import rawSnapshot from '../../raw/final_menu.json';
 import { cleanDescription } from './description';
-import { resolveMenuItemPhoto } from './photos';
 import { buildMenuItemId } from './slug';
 import type {
   MenuCategory,
@@ -120,7 +119,7 @@ export function normalizeMenu(rawItems: readonly RawMenuItem[]): MenuItem[] {
       weight,
       count,
       description: cleanDescription(raw.name, raw.text),
-      photo: resolveMenuItemPhoto({ id }),
+      photo: null,
     };
   });
 }

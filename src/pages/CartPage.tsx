@@ -218,7 +218,7 @@ function CartEmptyState() {
         Выберите блюда в меню — они появятся здесь.
       </p>
       <Link
-        to="/menu"
+        to="/#menu"
         className="mt-4 inline-flex min-h-11 items-center rounded-full bg-vermilion px-5 text-sm font-medium text-on-vermilion transition-colors hover:bg-ink"
       >
         Перейти в меню

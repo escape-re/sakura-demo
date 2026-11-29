@@ -62,9 +62,9 @@ function creditsFromData(): DocumentedCredit[] {
 }
 
 describe('photo credits', () => {
-  it('credits all 21 used photos exactly once', () => {
-    expect(PHOTO_CREDITS).toHaveLength(21);
-    expect(new Set(PHOTO_CREDITS.map((credit) => credit.slug)).size).toBe(21);
+  it('credits all four used photos exactly once', () => {
+    expect(PHOTO_CREDITS).toHaveLength(4);
+    expect(new Set(PHOTO_CREDITS.map((credit) => credit.slug)).size).toBe(4);
     expect([...PHOTO_CREDITS.map((credit) => credit.slug)].sort()).toEqual([...PHOTO_SLUGS].sort());
   });
 
@@ -78,8 +78,8 @@ describe('photo credits', () => {
     }
   });
 
-  it('marks the 10 CC BY-SA crops as share-alike derivatives', () => {
-    expect(PHOTO_CREDITS.filter((credit) => credit.shareAlike)).toHaveLength(10);
+  it('marks the single CC BY-SA crop as a share-alike derivative', () => {
+    expect(PHOTO_CREDITS.filter((credit) => credit.shareAlike)).toHaveLength(1);
 
     for (const credit of PHOTO_CREDITS) {
       expect(credit.shareAlike).toBe(credit.licence.includes('BY-SA'));
@@ -101,11 +101,11 @@ describe('photo credits', () => {
 
     const shareAlike = PHOTO_CREDITS.filter((credit) => credit.shareAlike).length;
     const ccBy = PHOTO_CREDITS.filter((credit) => credit.licence.startsWith('CC BY ')).length;
-    const cc0 = PHOTO_CREDITS.filter((credit) => credit.licence === 'CC0 1.0').length;
 
+    expect(shareAlike).toBe(1);
+    expect(ccBy).toBe(3);
     expect(markdown).toContain(`Все ${PHOTO_CREDITS.length} `);
-    expect(markdown).toContain(`- ${shareAlike} фотографий — CC BY-SA`);
-    expect(markdown).toContain(`- ${ccBy} фотографий — CC BY:`);
-    expect(markdown).toContain(`- ${cc0} фотография — CC0`);
+    expect(markdown).toContain(`- ${shareAlike} фотография — CC BY-SA`);
+    expect(markdown).toContain(`- ${ccBy} фотографии — CC BY:`);
   });
 });

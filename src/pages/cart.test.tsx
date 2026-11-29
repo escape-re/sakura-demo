@@ -49,7 +49,7 @@ describe('empty cart', () => {
 
     expect(screen.getByRole('heading', { level: 1, name: 'Корзина' })).toBeVisible();
     expect(screen.getByText('В корзине пока пусто.')).toBeVisible();
-    expect(screen.getByRole('link', { name: 'Перейти в меню' })).toHaveAttribute('href', '/menu');
+    expect(screen.getByRole('link', { name: 'Перейти в меню' })).toHaveAttribute('href', '/#menu');
     expect(screen.queryByRole('list', { name: 'Позиции в корзине' })).toBeNull();
     expect(screen.queryByRole('region', { name: 'Дополнения к заказу' })).toBeNull();
     expect(screen.queryByRole('region', { name: 'Итог корзины' })).toBeNull();
