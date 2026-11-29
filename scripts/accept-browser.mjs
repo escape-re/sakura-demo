@@ -228,9 +228,37 @@ try {
     footerText.slice(0, 240),
   );
 
+  // The map is lazy: a home-page visit must not reach the tile host or load the
+  // maplibre chunk. Only /info may pay for the library and the tiles.
+  const homeNetwork = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  const homeTileRequests = [];
+  const homeScripts = [];
+  homeNetwork.on('request', (request) => {
+    const requestUrl = request.url();
+    if (requestUrl.includes('openfreemap.org')) homeTileRequests.push(requestUrl);
+    if (requestUrl.endsWith('.js')) homeScripts.push(requestUrl);
+  });
+  await homeNetwork.goto(baseUrl.href, { waitUntil: 'networkidle' });
+  check(
+    'home: no requests to the tile host',
+    homeTileRequests.length === 0,
+    JSON.stringify(homeTileRequests.slice(0, 3)),
+  );
+  check(
+    'home: the maplibre chunk is never loaded',
+    !homeScripts.some((scriptUrl) => /maplibre/iu.test(scriptUrl)),
+    JSON.stringify(homeScripts.filter((scriptUrl) => /maplibre/iu.test(scriptUrl))),
+  );
+  await homeNetwork.close();
+
   const infoPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await infoPage.goto(url('info'), { waitUntil: 'networkidle' });
+  const infoScripts = [];
+  infoPage.on('request', (request) => {
+    if (request.url().endsWith('.js')) infoScripts.push(request.url());
+  });
+  await infoPage.goto(url('info'), { waitUntil: 'domcontentloaded' });
   await infoPage.getByRole('heading', { level: 1, name: 'О нас и контакты' }).waitFor();
+  await infoPage.waitForSelector('[data-map-status="ready"], [data-map-status="fallback"]', { timeout: 15000 });
   check('info: title names the combined page', (await infoPage.title()).includes('О нас и контакты'), await infoPage.title());
   const infoText = await text(infoPage);
   check(
@@ -240,14 +268,95 @@ try {
       infoText.includes('+7 906 403-28-68') &&
       infoText.includes('Доставка по городу — 50 ₽, бесплатно от 900 ₽'),
   );
-  check('info: the map block is labelled as a temporary placeholder', /временная заглушка/iu.test(infoText));
-  const infoMapLinks = infoPage.getByRole('link', { name: /Яндекс\.Картах/u });
-  const infoMapHref = (await infoMapLinks.count()) === 0 ? null : await infoMapLinks.first().getAttribute('href');
   check(
-    'info: the map link opens Yandex Maps',
-    infoMapHref !== null && infoMapHref.startsWith('https://yandex.ru/maps/'),
-    String(infoMapHref),
+    'info: the maplibre chunk is loaded lazily here',
+    infoScripts.some((scriptUrl) => /maplibre/iu.test(scriptUrl)),
+    JSON.stringify(infoScripts.filter((scriptUrl) => /maplibre/iu.test(scriptUrl))),
   );
+
+  const infoStatus = await infoPage.locator('[data-testid="map-card"]').getAttribute('data-map-status');
+  check(
+    'info: the map block settles into the map or the fallback, never an empty box',
+    infoStatus === 'ready' || infoStatus === 'fallback',
+    String(infoStatus),
+  );
+  check(
+    'info: no placeholder wording is left',
+    !/временная заглушка/iu.test(infoText),
+    infoText.slice(0, 160),
+  );
+  check(
+    'info: the map attribution names OpenStreetMap',
+    infoText.includes('© OpenStreetMap contributors'),
+    infoText.slice(-180),
+  );
+  check('info: the map is not an iframe', (await infoPage.locator('iframe').count()) === 0);
+
+  const infoMarkerCount = await infoPage.locator('.maplibregl-marker').count();
+  const infoFallbackCount = await infoPage.locator('[data-testid="map-fallback"]').count();
+  check(
+    'info: the map shows one kitchen point or the fallback block',
+    infoStatus === 'ready' ? infoMarkerCount === 1 : infoFallbackCount === 1,
+    JSON.stringify({ infoStatus, infoMarkerCount, infoFallbackCount }),
+  );
+
+  let infoCard;
+  let infoCardName;
+  if (infoStatus === 'ready' && infoMarkerCount === 1) {
+    await infoPage.locator('.maplibregl-marker').first().click();
+    infoCard = infoPage.locator('.maplibregl-popup-content').first();
+    await infoCard.waitFor({ timeout: 5000 });
+    infoCardName = 'marker card';
+  } else {
+    infoCard = infoPage.locator('[data-testid="map-fallback"]').first();
+    infoCardName = 'fallback';
+  }
+
+  const infoCardText = await infoCard.innerText();
+  check(
+    `info: the ${infoCardName} shows the brand, address and hours`,
+    infoCardText.includes('Сакура') &&
+      infoCardText.includes('г. Камышин, ул. 5 МКР, д. 52а') &&
+      infoCardText.includes('пн–вс 10:00–22:00'),
+    infoCardText.slice(0, 180),
+  );
+  const infoRoute = infoCard.getByRole('link', { name: 'Построить маршрут' });
+  const infoRouteCount = await infoRoute.count();
+  const infoRouteHref = infoRouteCount === 0 ? null : await infoRoute.first().getAttribute('href');
+  const infoRouteTarget = infoRouteCount === 0 ? null : await infoRoute.first().getAttribute('target');
+  check(
+    `info: the ${infoCardName} route link opens Yandex Maps in a new tab`,
+    infoRouteHref !== null && infoRouteHref.startsWith('https://yandex.ru/maps/') && infoRouteTarget === '_blank',
+    JSON.stringify({ infoRouteHref, infoRouteTarget }),
+  );
+  check(
+    'info: the fallback has no empty map rectangle',
+    infoStatus === 'ready' || (await infoPage.locator('[data-testid="map"]').count()) === 0,
+  );
+
+  // Tile host blocked: the map must degrade to the address block within the
+  // eight second budget, and the block must keep the route link.
+  const offlineInfo = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await offlineInfo.route('https://tiles.openfreemap.org/**', (route) => route.abort());
+  await offlineInfo.goto(url('info'), { waitUntil: 'domcontentloaded' });
+  await offlineInfo.waitForSelector('[data-map-status="fallback"]', { timeout: 15000 });
+  const offlineFallback = offlineInfo.locator('[data-testid="map-fallback"]');
+  const offlineText = await offlineFallback.innerText();
+  check(
+    'info offline: the map degrades to the address fallback',
+    /карта не загрузилась/iu.test(offlineText) && offlineText.includes('г. Камышин, ул. 5 МКР, д. 52а'),
+    offlineText.slice(0, 160),
+  );
+  check(
+    'info offline: the fallback keeps the hours and the Yandex route link',
+    offlineText.includes('пн–вс 10:00–22:00') &&
+      (await offlineFallback.getByRole('link', { name: 'Построить маршрут' }).count()) === 1,
+  );
+  check(
+    'info offline: no empty map canvas is left behind',
+    (await offlineInfo.locator('[data-testid="map"]').count()) === 0,
+  );
+  await offlineInfo.close();
 
   for (const legacy of ['about', 'contacts']) {
     const legacyPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });

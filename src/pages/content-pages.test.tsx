@@ -1,11 +1,25 @@
 import { screen, within } from '@testing-library/react';
-import { describe, expect, it } from 'vitest';
+import { describe, expect, it, vi } from 'vitest';
 
 import { DEMO_STRIP_TEXT, FOOTER_DEMO_NOTE } from '../app/copy';
 import { type SiteConfig, presets } from '../config/site';
 import { PHOTO_CREDIT_CHANGE_NOTE, PHOTO_CREDITS } from '../content/photo-credits';
 import { reviews } from '../reviews';
 import { renderApp } from '../test/render-app';
+
+vi.mock('maplibre-gl', async () => {
+  const { maplibreMockModule } = await import('../test/maplibre-mock');
+
+  return {
+    ...maplibreMockModule(),
+    // jsdom has no WebGL, so the real map cannot start and MapCard must fall back.
+    Map: class {
+      constructor() {
+        throw new Error('WebGL is not available in jsdom');
+      }
+    },
+  };
+});
 
 const full = presets.full;
 const { brand } = full;
@@ -34,7 +48,7 @@ function expectTelLinks(scope: HTMLElement): void {
 }
 
 describe('info page', () => {
-  it('combines public facts, delivery terms and the temporary map placeholder', () => {
+  it('combines public facts, delivery terms and the map block', () => {
     renderApp({ config: full, route: '/info' });
 
     expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
@@ -49,19 +63,26 @@ describe('info page', () => {
     expect(screen.getByText(/Самовывоз без минимального заказа и без надбавки/)).toBeVisible();
   });
 
-  it('labels the temporary map placeholder with address, hours and a map link', () => {
+  it('falls back to the address block when the map cannot start, with no empty map box', async () => {
     renderApp({ config: full, route: '/info' });
 
     const map = screen.getByRole('region', { name: 'Карта' });
-    expect(within(map).getByText(/временная заглушка/i)).toBeVisible();
-    expect(within(map).getByText(brand.address)).toBeVisible();
-    expect(within(map).getByText(new RegExp(brand.hours))).toBeVisible();
+    const fallback = await within(map).findByTestId('map-fallback');
 
-    const mapLink = within(map).getByRole('link', { name: /Яндекс\.Картах/ });
-    expect(mapLink).toHaveAttribute('href', brand.mapUrl);
-    expect(mapLink).toHaveAttribute('target', '_blank');
-    expect(mapLink).toHaveAttribute('rel', 'noreferrer');
+    expect(within(fallback).getByText('Карта не загрузилась')).toBeVisible();
+    expect(within(fallback).getByText(brand.address)).toBeVisible();
+    expect(within(fallback).getByText(new RegExp(brand.hours))).toBeVisible();
 
+    const route = within(fallback).getByRole('link', { name: 'Построить маршрут' });
+    expect(route).toHaveAttribute('href', brand.mapUrl);
+    expect(route).toHaveAttribute('target', '_blank');
+    expect(route).toHaveAttribute('rel', 'noreferrer');
+
+    expect(within(map).getByRole('link', { name: /© OpenStreetMap contributors/ })).toHaveAttribute(
+      'href',
+      'https://www.openstreetmap.org/copyright',
+    );
+    expect(screen.queryByTestId('map')).toBeNull();
     expect(document.querySelector('iframe')).toBeNull();
   });
 });
@@ -116,8 +137,22 @@ describe('privacy page', () => {
       'Какие данные остаются в браузере',
       'Нет сервера и передачи заказов',
       'Данные банковской карты',
+      'Карта и тайлы OpenStreetMap',
       'Атрибуции фотографий',
     ]);
+  });
+
+  it('explains map tiles, the tile host and the visitor IP address', () => {
+    renderApp({ config: full, route: '/privacy' });
+
+    const section = screen
+      .getByRole('heading', { name: 'Карта и тайлы OpenStreetMap' })
+      .closest('section');
+
+    expect(section).not.toBeNull();
+    expect(section).toHaveTextContent(/OpenStreetMap/);
+    expect(section).toHaveTextContent(/tiles\.openfreemap\.org/);
+    expect(section).toHaveTextContent(/IP-адрес/);
   });
 
   it('names localStorage for the cart and orders and sessionStorage for the drafts', () => {

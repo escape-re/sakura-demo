@@ -6,6 +6,8 @@ import { BASE_PATH } from './base.mjs';
 const distDir = resolve(process.cwd(), 'dist');
 const basePrefix = BASE_PATH;
 const failures = [];
+// Strings that only appear inside the MapLibre runtime, never in app code.
+const MAPLIBRE_MARKER = /maplibregl-|MapLibre GL JS/;
 
 function fail(message) {
   failures.push(message);
@@ -87,6 +89,74 @@ if ((await exists(indexPath)) && (await exists(notFoundPath))) {
 
   checkHtml('index.html', indexHtml);
   checkHtml('404.html', notFoundHtml);
+  await checkLazyMapLibre(indexHtml);
+}
+
+async function collectJsFiles(dir) {
+  const entries = await readdir(dir, { withFileTypes: true });
+  const files = [];
+
+  for (const entry of entries) {
+    const fullPath = join(dir, entry.name);
+
+    if (entry.isDirectory()) {
+      files.push(...(await collectJsFiles(fullPath)));
+    } else if (entry.name.endsWith('.js')) {
+      files.push(fullPath);
+    }
+  }
+
+  return files;
+}
+
+// Only `/info` may load MapLibre, so the library has to live in its own lazy
+// chunk: the entry script must not contain it, and a separate chunk must.
+async function checkLazyMapLibre(indexHtml) {
+  const refs = [...indexHtml.matchAll(/<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]+)"/gi)].map(
+    (match) => match[1],
+  );
+
+  const eagerMapAsset = refs.find((ref) => /maplibre/i.test(ref));
+  if (eagerMapAsset) {
+    fail(`index.html eagerly references a MapLibre asset: ${eagerMapAsset}`);
+  }
+
+  const entryPaths = new Set();
+  for (const ref of refs.filter((item) => item.endsWith('.js'))) {
+    if (!ref.startsWith(basePrefix)) {
+      continue;
+    }
+
+    const path = join(distDir, ref.slice(basePrefix.length));
+    entryPaths.add(path);
+
+    if (!(await exists(path))) {
+      fail(`index.html references a missing script: ${ref}`);
+      continue;
+    }
+
+    if (MAPLIBRE_MARKER.test(await read(path))) {
+      fail(`maplibre-gl is bundled into ${ref}; keep it behind import() on /info`);
+    }
+  }
+
+  const jsFiles = await collectJsFiles(distDir);
+  let lazyChunkFound = false;
+
+  for (const file of jsFiles) {
+    if (entryPaths.has(file)) {
+      continue;
+    }
+
+    if (MAPLIBRE_MARKER.test(await read(file))) {
+      lazyChunkFound = true;
+      break;
+    }
+  }
+
+  if (!lazyChunkFound) {
+    fail('the lazy maplibre-gl chunk is missing from dist; the map would never load');
+  }
 }
 
 if (await exists(robotsPath)) {
@@ -111,5 +181,5 @@ if (failures.length > 0) {
 }
 
 console.log(
-  `[check-build] OK: 404.html exists, HTML assets use ${basePrefix}, robots.txt blocks indexing, no internal/ files in dist/.`,
+  `[check-build] OK: 404.html exists, HTML assets use ${basePrefix}, robots.txt blocks indexing, maplibre-gl stays in a lazy chunk, no internal/ files in dist/.`,
 );

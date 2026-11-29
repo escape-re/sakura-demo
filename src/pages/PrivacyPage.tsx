@@ -65,6 +65,24 @@ export function PrivacyPage({ config }: PrivacyPageProps) {
           </p>
         </section>
 
+        <section aria-labelledby="privacy-map-heading">
+          <h2
+            id="privacy-map-heading"
+            className="font-display text-2xl font-semibold leading-tight text-ink"
+          >
+            Карта и тайлы OpenStreetMap
+          </h2>
+          <p className="mt-3 text-base leading-relaxed text-ink/80">
+            На странице «О нас и контакты» карта загружается через OpenFreeMap: сервис отдаёт
+            тайлы OpenStreetMap. Когда карта открывается, браузер запрашивает их у
+            tiles.openfreemap.org и передаёт туда IP-адрес посетителя и технические данные
+            запроса — какие тайлы нужны и из какого браузера пришёл запрос. Демо не связывает
+            этот адрес с корзиной, заказом или другими данными на сайте: сервера у демо нет, а
+            сам запрос обрабатывает OpenFreeMap по своим правилам. Если карту загрузить не
+            удалось, страница показывает адрес, часы и ссылку на маршрут.
+          </p>
+        </section>
+
         <section id="photo-credits" aria-labelledby="photo-credits-heading">
           <h2
             id="photo-credits-heading"
