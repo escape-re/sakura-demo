@@ -64,8 +64,12 @@ export function formatPositionCount(count: number): string {
   return formatCountNoun(count, ['позиция', 'позиции', 'позиций']);
 }
 
-/** `+79064032868` → `+7 906 403-28-68`; unexpected input is returned unchanged. */
-export function formatPhone(phone: string): string {
+/**
+ * `+79064032868` → `+7 906 403-28-68` for the screens that show a stored
+ * phone; unexpected input is returned unchanged. Input masking is
+ * `formatPhoneForInput`.
+ */
+export function formatPhoneForDisplay(phone: string): string {
   const digits = phone.replace(/\D/gu, '');
 
   if (digits.length !== 11 || !digits.startsWith('7')) {
@@ -83,7 +87,7 @@ export function formatPhone(phone: string): string {
  * exceeds eleven of them. Orders store the normalized `+79064032868`; this
  * formatter is for the field only.
  */
-export function formatPhoneInput(value: string): string {
+export function formatPhoneForInput(value: string): string {
   const digits = value.replace(/\D/gu, '');
 
   if (digits === '') {

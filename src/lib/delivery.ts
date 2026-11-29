@@ -10,12 +10,12 @@
  */
 
 import type { FulfillmentMethod } from './checkout';
+import type { MoneyRules } from './money';
 
 export type DeliveryCostStatus = 'pickup' | 'below-minimum' | 'free' | 'surcharge';
 
-export interface DeliveryRules {
-  readonly minimumOrder: number;
-  readonly freeDeliveryThreshold: number;
+/** Money rules plus the one delivery-only value; thresholds come from `MoneyRules`. */
+export interface DeliveryRules extends MoneyRules {
   /** Fixed city delivery fee charged between the minimum and the threshold. */
   readonly cityDeliveryFee: number;
 }

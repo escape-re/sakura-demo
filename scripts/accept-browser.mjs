@@ -285,6 +285,60 @@ try {
     noteBox !== null && adminBox !== null && adminBox.y >= noteBox.y + noteBox.height - 2,
     JSON.stringify({ noteBox, adminBox }),
   );
+
+  const footerColumns = footer.locator(':scope > div > *');
+  const footerColumnCount = await footerColumns.count();
+  check('footer: the three columns are preserved', footerColumnCount === 3, String(footerColumnCount));
+
+  const sectionsNav = footer.getByRole('navigation', { name: 'Навигация в подвале' });
+  const sectionLinks = sectionsNav.getByRole('link');
+  const sectionLabels = await sectionLinks.allInnerTexts();
+  check(
+    'footer: the sections column is exactly Меню, Отзывы, О нас',
+    JSON.stringify(sectionLabels) === JSON.stringify(['Меню', 'Отзывы', 'О нас']),
+    JSON.stringify(sectionLabels),
+  );
+
+  const documentsNav = footer.getByRole('navigation', { name: 'Документы сайта' });
+  const documentLinks = documentsNav.getByRole('link');
+  const documentLabels = await documentLinks.allInnerTexts();
+  const documentHrefs = await documentLinks.evaluateAll((links) =>
+    links.map((link) => link.getAttribute('href')),
+  );
+  const documentUrls = documentHrefs.map((href) => (href === null ? null : new URL(href, baseUrl).href));
+  check(
+    'footer: service links form their own documents navigation with the right targets',
+    (await documentLinks.count()) === 2 &&
+      JSON.stringify(documentLabels) ===
+        JSON.stringify(['Политика конфиденциальности', 'Атрибуции фотографий']) &&
+      JSON.stringify(documentUrls) === JSON.stringify([url('privacy'), url('privacy#photo-credits')]),
+    JSON.stringify({ documentLabels, documentUrls }),
+  );
+  check(
+    'footer: the sections navigation carries no service links',
+    (await sectionsNav
+      .getByRole('link', { name: /Политика конфиденциальности|Атрибуции фотографий/u })
+      .count()) === 0,
+  );
+
+  const documentsNavBox = await documentsNav.boundingBox();
+  const sectionsNavBox = await sectionsNav.boundingBox();
+  const brandColumnDocuments = await footerColumns
+    .first()
+    .getByRole('navigation', { name: 'Документы сайта' })
+    .count();
+  check(
+    'footer: the documents navigation sits in the brand column under the demo admin link',
+    brandColumnDocuments === 1 &&
+      noteBox !== null &&
+      adminBox !== null &&
+      documentsNavBox !== null &&
+      documentsNavBox.y >= adminBox.y + adminBox.height - 2 &&
+      sectionsNavBox !== null &&
+      sectionsNavBox.x > documentsNavBox.x,
+    JSON.stringify({ brandColumnDocuments, adminBox, documentsNavBox, sectionsNavBox }),
+  );
+
   check(
     'footer: no menu snapshot date, map address link or demo column',
     !/Дата снимка меню|27\.11\.2026/u.test(footerText) &&
