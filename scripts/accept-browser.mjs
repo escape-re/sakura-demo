@@ -149,6 +149,26 @@ try {
       scrollMargin,
     );
 
+    const homeReviewCards = page.locator('ul[aria-label="Последние отзывы"] > li');
+    const homeReviewCardCount = await homeReviewCards.count();
+    const homeReviewStars = await page.getByRole('img', { name: /^Оценка/u }).count();
+    check(
+      `${prefix}: the three newest reviews are previewed with stars`,
+      homeReviewCardCount === 3 &&
+        homeReviewStars === 4 &&
+        (await homeReviewCards.locator('[data-star-fill]').count()) > 0,
+      JSON.stringify({ homeReviewCardCount, homeReviewStars }),
+    );
+    check(
+      `${prefix}: the home aggregate says 4,3 of 5 by 51 reviews`,
+      /4,3 из 5\s*·\s*51 отзыв/u.test(homeText),
+      homeText.match(/4,3 из 5[^\n]*/u)?.[0] ?? 'missing',
+    );
+    check(
+      `${prefix}: the home preview has no review source or snapshot date`,
+      !/sakurakam|снимок|27\.11\.2026/iu.test(homeText),
+    );
+
     const header = page.getByRole('banner');
     const brand = header.getByRole('link', { name: 'Сакура', exact: true });
     const call = header.getByRole('link', { name: 'Позвонить' });
@@ -264,6 +284,74 @@ try {
     );
     await legacyPage.close();
   }
+
+  // Reviews: all 51 cards, the aggregate and the per-rating star tones, with no
+  // provenance label or snapshot date anywhere.
+  const reviewsPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await reviewsPage.goto(url('reviews'), { waitUntil: 'networkidle' });
+  await reviewsPage.getByRole('heading', { level: 1, name: 'Отзывы' }).waitFor();
+  const reviewsText = await text(reviewsPage);
+  const reviewCards = reviewsPage.locator('ul[aria-label="Список отзывов"] > li');
+  const reviewCardCount = await reviewCards.count();
+  check(
+    'reviews: all 51 review cards are rendered',
+    reviewCardCount === 51,
+    String(reviewCardCount),
+  );
+  check(
+    'reviews: the aggregate says 4,3 of 5 by 51 reviews',
+    /4,3 из 5\s*·\s*51 отзыв/u.test(reviewsText),
+    reviewsText.match(/4,3 из 5[^\n]*/u)?.[0] ?? 'missing',
+  );
+  check(
+    'reviews: the aggregate shows five stars',
+    (await reviewsPage.getByRole('img', { name: 'Оценка 4,3 из 5', exact: true }).count()) === 1,
+  );
+  const reviewStarCount = await reviewsPage.getByRole('img', { name: /^Оценка/u }).count();
+  check(
+    'reviews: every card and the aggregate show stars',
+    reviewStarCount === 52,
+    String(reviewStarCount),
+  );
+  const ratingStarCounts = await Promise.all(
+    [5, 4, 3, 2, 1].map((rating) =>
+      reviewsPage.getByRole('img', { name: `Оценка ${rating} из 5`, exact: true }).count(),
+    ),
+  );
+  check(
+    'reviews: stars match the 34/8/3/2/4 rating distribution',
+    JSON.stringify(ratingStarCounts) === JSON.stringify([34, 8, 3, 2, 4]),
+    JSON.stringify(ratingStarCounts),
+  );
+  const starTones = await reviewsPage.locator('[data-star-fill]').evaluateAll((elements) => [
+    ...new Set(elements.map((element) => getComputedStyle(element).color)),
+  ]);
+  const expectedTones = [
+    'rgb(255, 193, 7)',
+    'rgb(255, 160, 0)',
+    'rgb(245, 124, 0)',
+    'rgb(229, 57, 53)',
+    'rgb(198, 40, 40)',
+  ];
+  check(
+    'reviews: each rating tone from the spec is used',
+    starTones.length === expectedTones.length &&
+      expectedTones.every((tone) => starTones.includes(tone)),
+    JSON.stringify(starTones),
+  );
+  check(
+    'reviews: no source, snapshot date or captured aggregate date',
+    !/sakurakam|снимок|27\.11\.2026/iu.test(reviewsText),
+    reviewsText.slice(0, 160),
+  );
+
+  const reviewsPhone = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await reviewsPhone.goto(url('reviews'), { waitUntil: 'networkidle' });
+  check(
+    'reviews: no horizontal overflow at 360px',
+    (await overflow(reviewsPhone)) <= 1,
+    `overflow ${await overflow(reviewsPhone)} px`,
+  );
 
   // Cart controls on a phone: add gives a counter, a minus and the cart line;
   // the minus steps down and removes the line at one.

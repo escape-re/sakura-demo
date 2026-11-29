@@ -10,15 +10,10 @@ export interface Review {
   readonly date: string;
   readonly rating: ReviewRating;
   readonly text: string;
-  /** Provenance label shown next to every review. */
-  readonly source: string;
 }
 
-/** Aggregate rating from the source site, frozen at the snapshot date. */
+/** Aggregate rating across all published reviews. */
 export interface ReviewsAggregate {
   readonly average: number;
   readonly total: number;
-  readonly source: string;
-  /** Date the aggregate was captured, `DD.MM.YYYY`. */
-  readonly snapshotDate: string;
 }

@@ -1,44 +1,41 @@
 import { Page } from '../components/Page';
+import { StarRating } from '../components/StarRating';
 import type { SiteConfig } from '../config/site';
-import {
-  formatReviewAverage,
-  formatReviewsTotal,
-  reviews,
-  reviewsAggregate,
-} from '../reviews';
+import { formatReviewsTotal, reviews, reviewsAggregate } from '../reviews';
 
 interface ReviewsPageProps {
   readonly config: SiteConfig;
 }
 
-/** Published reviews verbatim, with author, date, rating, source and aggregate. */
+/** All published reviews with author, date, stars and text, plus the aggregate. */
 export function ReviewsPage({ config }: ReviewsPageProps) {
   return (
     <Page
       config={config}
       title="Отзывы"
-      lead="Опубликованные отзывы гостей перенесены с текущего сайта дословно: текст, автор и дата не изменены."
+      lead="51 отзыв гостей — текст, автор, дата и оценка сохранены дословно."
     >
-      <p className="text-sm leading-relaxed text-ink/70">
-        {formatReviewAverage(reviewsAggregate.average)} из 5 ·{' '}
-        {formatReviewsTotal(reviewsAggregate.total)} · {reviewsAggregate.source} · снимок от{' '}
-        {reviewsAggregate.snapshotDate}
+      <p
+        data-testid="reviews-aggregate"
+        className="flex flex-wrap items-center gap-2 text-sm leading-relaxed text-ink/70"
+      >
+        <StarRating rating={reviewsAggregate.average} />
+        <span>
+          {' '}
+          · {formatReviewsTotal(reviewsAggregate.total)}
+        </span>
       </p>
 
-      <ul className="mt-6 grid gap-4 sm:grid-cols-2">
+      <ul aria-label="Список отзывов" className="mt-6 grid gap-4 sm:grid-cols-2">
         {reviews.map((review) => (
           <li key={review.id} className="min-w-0">
             <figure className="flex h-full flex-col rounded-2xl border border-ink/10 bg-paper-raised p-5">
-              <blockquote className="text-sm leading-relaxed text-ink/80">{review.text}</blockquote>
-              <figcaption className="mt-auto flex flex-wrap gap-x-2 gap-y-1 pt-3 text-xs leading-snug text-ink/70">
-                <span className="font-medium text-ink">{review.author}</span>
-                <span aria-hidden="true">·</span>
-                <span>{review.date}</span>
-                <span aria-hidden="true">·</span>
-                <span>Оценка: {review.rating} из 5</span>
-                <span aria-hidden="true">·</span>
-                <span>{review.source}</span>
-              </figcaption>
+              <figcaption className="font-medium text-ink">{review.author}</figcaption>
+              <StarRating rating={review.rating} className="mt-2" />
+              <blockquote className="mt-3 text-sm leading-relaxed text-ink/80">
+                {review.text}
+              </blockquote>
+              <p className="mt-auto pt-3 text-xs text-ink/70">{review.date}</p>
             </figure>
           </li>
         ))}
