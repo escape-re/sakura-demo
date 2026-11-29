@@ -41,7 +41,7 @@ export function SiteHeader({ config }: SiteHeaderProps) {
 
         <nav
           aria-label="Основная навигация"
-          className="order-3 flex w-full items-center md:order-none md:w-auto"
+          className="order-3 flex w-full items-center md:order-none md:w-auto md:translate-y-2"
         >
           <ul className="flex flex-wrap items-center gap-x-5 text-sm">
             {navItems.map((item) => (

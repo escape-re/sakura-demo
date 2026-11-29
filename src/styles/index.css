@@ -16,11 +16,6 @@
    */
   --color-vermilion-ink: #b03a19;
   --color-on-vermilion: #ffffff;
-  /* Surfaces that must not merge into the paper menu block. */
-  --color-header: #ecdfcd;
-  --color-header-end: #f5eee4;
-  --color-menu-tint: #efe2d1;
-  --color-footer: #eaeae8;
 
   --font-display: "Playfair Display", "Times New Roman", serif;
   --font-sans: "Inter", ui-sans-serif, system-ui, -apple-system, "Segoe UI", sans-serif;

@@ -276,41 +276,47 @@ try {
       );
 
       const iconBox = await brand.locator('svg').first().boundingBox();
-      const wordBox = await brand.locator('span').first().boundingBox();
-      const navCenters = await nav.locator('a').evaluateAll((links) =>
+      const wordBottom = await brand.locator('span').first().evaluate((element) => {
+        const range = document.createRange();
+        range.selectNodeContents(element);
+        return range.getBoundingClientRect().bottom;
+      });
+      const navBottoms = await nav.locator('a').evaluateAll((links) =>
         links.map((link) => {
-          const box = link.getBoundingClientRect();
-          return (box.top + box.bottom) / 2;
+          const range = document.createRange();
+          range.selectNodeContents(link);
+          return range.getBoundingClientRect().bottom;
         }),
       );
-      const centers = [iconBox, wordBox]
-        .filter((box) => box !== null)
-        .map((box) => (box.y + box.height / 2));
       check(
-        `${prefix}: icon, wordmark and nav labels share a vertical center`,
+        `${prefix}: nav labels sit on the wordmark's bottom line`,
         iconBox !== null &&
-          wordBox !== null &&
-          centers.every((center) => Math.abs(center - (iconBox.y + iconBox.height / 2)) <= 2) &&
-          navCenters.every((center) => Math.abs(center - (iconBox.y + iconBox.height / 2)) <= 2),
-        JSON.stringify({ iconBox, wordBox, navCenters }),
+          navBottoms.length === 3 &&
+          navBottoms.every((bottom) => Math.abs(bottom - wordBottom) <= 2),
+        JSON.stringify({ wordBottom, navBottoms }),
       );
 
       if (width === 1280) {
-        const headerBackground = await stickyContainer.evaluate(
-          (element) => getComputedStyle(element).backgroundImage,
+        await page.emulateMedia({ reducedMotion: 'reduce' });
+        await page.evaluate(() => window.scrollTo(0, 4000));
+        await header.getByRole('link', { name: 'Меню' }).click();
+        await page.waitForTimeout(200);
+        const firstMenuTop = await page
+          .locator('#menu')
+          .evaluate((element) => Math.round(element.getBoundingClientRect().top));
+        await page.evaluate(() => window.scrollTo(0, 5000));
+        await header.getByRole('link', { name: 'Меню' }).click();
+        await page.waitForTimeout(200);
+        const secondMenuTop = await page
+          .locator('#menu')
+          .evaluate((element) => Math.round(element.getBoundingClientRect().top));
+        const stickyHeight = await stickyContainer.evaluate((element) =>
+          Math.round(element.getBoundingClientRect().height),
         );
-        const categoryBackground = await page
-          .locator('#menu-sushi')
-          .evaluate((element) => getComputedStyle(element).backgroundImage);
         check(
-          `${prefix}: the header gets its own warm surface`,
-          headerBackground.includes('linear-gradient'),
-          headerBackground,
-        );
-        check(
-          `${prefix}: category sections fade from their own tint into the menu paper`,
-          categoryBackground.includes('linear-gradient'),
-          categoryBackground,
+          `${prefix}: a repeated click on the same anchor scrolls back to it`,
+          Math.abs(firstMenuTop - stickyHeight) <= 8 && Math.abs(secondMenuTop - stickyHeight) <= 8,
+          JSON.stringify({ firstMenuTop, secondMenuTop, stickyHeight }),
         );
       }
     }
@@ -336,12 +342,6 @@ try {
   const footerColumns = footer.locator(':scope > div > *');
   const footerColumnCount = await footerColumns.count();
   check('footer: the three columns are preserved', footerColumnCount === 3, String(footerColumnCount));
-  const footerBackground = await footer.evaluate((element) => getComputedStyle(element).backgroundColor);
-  check(
-    'footer: the surface is light gray and differs from the paper menu',
-    footerBackground === 'rgb(234, 234, 232)',
-    footerBackground,
-  );
 
   const sectionsNav = footer.getByRole('navigation', { name: 'Навигация в подвале' });
   const sectionLinks = sectionsNav.getByRole('link');

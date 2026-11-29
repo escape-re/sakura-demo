@@ -21,7 +21,7 @@ export function SiteFooter({ config }: SiteFooterProps) {
   const navItems = buildNavItems(config);
 
   return (
-    <footer className="border-t border-ink/10 bg-footer">
+    <footer className="border-t border-ink/10 bg-paper">
       <div className="mx-auto grid max-w-6xl gap-8 px-4 py-10 sm:grid-cols-2 lg:grid-cols-3">
         <div>
           <Link to="/" className="inline-flex min-h-11 items-center gap-2 text-ink">

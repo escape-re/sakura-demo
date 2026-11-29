@@ -130,11 +130,7 @@ function MenuCategorySection({
   const headingId = `${sectionId}-heading`;
 
   return (
-    <section
-      id={sectionId}
-      aria-labelledby={headingId}
-      className="mt-10 rounded-3xl bg-[linear-gradient(180deg,var(--color-menu-tint)_0%,var(--color-paper)_70%)] p-3 sm:mt-12 sm:p-5"
-    >
+    <section id={sectionId} aria-labelledby={headingId} className="mt-10 sm:mt-12">
       <div className="relative isolate overflow-hidden rounded-2xl bg-hero">
         <PhotoImage
           photo={CATEGORY_PHOTOS[category.id]}

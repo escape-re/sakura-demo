@@ -4,7 +4,7 @@ import { DemoStrip } from '../components/DemoStrip';
 import { SiteFooter } from '../components/SiteFooter';
 import { SiteHeader } from '../components/SiteHeader';
 import type { SiteConfig } from '../config/site';
-import { useRouteEffects } from './use-route-effects';
+import { useRepeatedHashScroll, useRouteEffects } from './use-route-effects';
 
 const MAIN_CONTENT_ID = 'main-content';
 
@@ -16,6 +16,7 @@ interface AppLayoutProps {
 /** Shell shared by every route: demo strip, header, main content, footer. */
 export function AppLayout({ config, children }: AppLayoutProps) {
   useRouteEffects();
+  useRepeatedHashScroll();
 
   function focusMainContent(event: MouseEvent<HTMLAnchorElement>): void {
     event.preventDefault();
@@ -30,7 +31,7 @@ export function AppLayout({ config, children }: AppLayoutProps) {
       </a>
       <div
         data-slot="sticky-header"
-        className="sticky top-0 z-50 border-b border-ink/10 bg-[linear-gradient(180deg,var(--color-header)_0%,var(--color-header-end)_100%)]"
+        className="sticky top-0 z-50 border-b border-ink/10 bg-paper"
       >
         <DemoStrip />
         <SiteHeader config={config} />
