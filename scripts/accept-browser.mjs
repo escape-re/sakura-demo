@@ -46,6 +46,51 @@ async function rect(locator) {
   return locator.boundingBox();
 }
 
+/** Geometry of the "Телефон: +7 906 403-28-68" row on the order screen. */
+async function phoneRow(page) {
+  return page.evaluate(() => {
+    const terms = [...document.querySelectorAll('dt')].filter(
+      (term) => term.textContent?.trim() === 'Телефон:',
+    );
+    if (terms.length !== 1) return { count: terms.length, found: false };
+
+    const term = terms[0];
+    const row = term.parentElement;
+    const phone = row?.querySelector('dd a');
+    if (!row || !phone) return { count: 1, found: false };
+
+    const phoneRange = document.createRange();
+    phoneRange.selectNodeContents(phone);
+    const termRange = document.createRange();
+    termRange.selectNodeContents(term);
+
+    return {
+      count: 1,
+      found: true,
+      lines: [...phoneRange.getClientRects()].length,
+      topDelta: Math.round(
+        Math.abs(termRange.getBoundingClientRect().top - phoneRange.getBoundingClientRect().top),
+      ),
+      rowHeight: Math.round(row.getBoundingClientRect().height),
+      text: phone.textContent?.trim(),
+    };
+  });
+}
+
+function checkPhoneRow(label, info) {
+  check(`${label}: the phone row has one formatted phone link`, info.found === true, JSON.stringify(info));
+  check(
+    `${label}: the phone label and the number share one line on a baseline`,
+    info.lines === 1 && info.topDelta <= 2,
+    JSON.stringify(info),
+  );
+  check(
+    `${label}: the phone row does not wrap`,
+    info.rowHeight <= 48 && info.text === '+7 906 403-28-68',
+    JSON.stringify(info),
+  );
+}
+
 const browser = await chromium.launch({ executablePath: browserPath, args: ['--no-sandbox'] });
 
 try {
@@ -628,30 +673,85 @@ try {
     'checkout: no zone picker',
     (await checkout.locator('select').count()) === 0 && !/Зона доставки/iu.test(checkoutText),
   );
+  check(
+    'checkout: cash payment says "Оплата наличными" and not the old wording',
+    checkoutText.includes('Оплата наличными') && !checkoutText.includes('Оплата при получении'),
+  );
   const checkoutDelivery = await checkout
     .locator('section[aria-label="Итог заказа"] dl > div')
     .nth(1)
     .innerText();
   check('checkout: fixed 50 ₽ city delivery', checkoutDelivery.includes('50 ₽'), checkoutDelivery);
   await checkout.getByLabel('Имя').fill('Анна');
-  await checkout.getByLabel('Телефон').fill('+7 906 403-28-68');
-  await checkout.getByLabel('Адрес доставки').fill('ул. Ленина, 1');
+  const checkoutPhone = checkout.getByLabel('Телефон');
+  await checkoutPhone.fill('8 (906) 403-28-68');
+  check(
+    'checkout: a pasted phone is cleaned and masked',
+    (await checkoutPhone.inputValue()) === '+7 (906) 403-28-68',
+    await checkoutPhone.inputValue(),
+  );
+  await checkout.getByLabel('Адрес доставки').fill('1');
   await checkout.getByRole('checkbox', { name: /политик/u }).check();
   await checkout.getByRole('button', { name: 'Оформить заказ' }).click();
   await checkout.getByRole('heading', { level: 1, name: 'Демо-заказ D-1042' }).waitFor();
   const orderText = await text(checkout);
   check('order: no zone row', !/Зона доставки/iu.test(orderText));
   check(
+    'order: keeps the 50 ₽ delivery row',
+    (await checkout
+      .locator('section[aria-label="Итог заказа"] dl > div')
+      .nth(1)
+      .innerText()).includes('50 ₽'),
+  );
+  check(
+    'order: cash payment says "Оплата наличными" and not the old wording',
+    orderText.includes('Оплата наличными') && !orderText.includes('Оплата при получении'),
+  );
+  check(
+    'order: accepts a single-character address',
+    orderText.includes('Доставка по адресу: 1.'),
+    orderText.slice(0, 160),
+  );
+  check(
     'labels: cart, checkout and order say "Сумма заказа" and never "Подытог"',
     [cartText, checkoutText, orderText].every(
       (screenText) => screenText.includes('Сумма заказа') && !screenText.includes('Подытог'),
     ),
   );
-  const orderDelivery = await checkout
-    .locator('section[aria-label="Итог заказа"] dl > div')
-    .nth(1)
-    .innerText();
-  check('order: keeps the 50 ₽ delivery row', orderDelivery.includes('50 ₽'), orderDelivery);
+  checkPhoneRow('order 1280px', await phoneRow(checkout));
+
+  const narrow = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await narrow.goto(url('menu/sushi'), { waitUntil: 'networkidle' });
+  await narrow.getByRole('button', { name: 'Добавить «Чука салат» в корзину' }).click();
+  await narrow.getByRole('button', { name: 'Увеличить количество «Чука салат»' }).click();
+  await narrow.getByRole('link', { name: /Корзина/u }).click();
+  await narrow.getByRole('heading', { level: 1, name: 'Корзина' }).waitFor();
+  await narrow.getByRole('link', { name: 'Перейти к оформлению' }).click();
+  await narrow.getByRole('heading', { level: 1, name: 'Оформление' }).waitFor();
+  await narrow.getByLabel('Имя').fill('Анна');
+  const narrowPhone = narrow.getByLabel('Телефон');
+  await narrowPhone.fill('');
+  await narrowPhone.pressSequentially('89064032868', { delay: 10 });
+  check(
+    'checkout 360px: typed digits are masked',
+    (await narrowPhone.inputValue()) === '+7 (906) 403-28-68',
+    await narrowPhone.inputValue(),
+  );
+  await narrow.getByLabel('Адрес доставки').fill('1');
+  await narrow.getByRole('checkbox', { name: /политик/u }).check();
+  await narrow.getByRole('button', { name: 'Оформить заказ' }).click();
+  await narrow.getByRole('heading', { level: 1, name: 'Демо-заказ D-1042' }).waitFor();
+  const narrowText = await text(narrow);
+  check(
+    'order 360px: cash payment says "Оплата наличными"',
+    narrowText.includes('Оплата наличными') && !narrowText.includes('Оплата при получении'),
+  );
+  check(
+    'order 360px: accepts a single-character address',
+    narrowText.includes('Доставка по адресу: 1.'),
+    narrowText.slice(0, 160),
+  );
+  checkPhoneRow('order 360px', await phoneRow(narrow));
 
   const missing = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await missing.goto(url('definitely-missing-page'), { waitUntil: 'networkidle' });

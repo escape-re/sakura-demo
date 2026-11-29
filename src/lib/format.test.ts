@@ -1,7 +1,14 @@
 // @vitest-environment node
 import { describe, expect, it } from 'vitest';
 
-import { formatCount, formatPhone, formatPositionCount, formatRubles, formatWeight } from './format';
+import {
+  formatCount,
+  formatPhone,
+  formatPhoneInput,
+  formatPositionCount,
+  formatRubles,
+  formatWeight,
+} from './format';
 
 describe('formatRubles', () => {
   it('formats integer rubles with grouped digits and the ruble sign', () => {
@@ -51,5 +58,41 @@ describe('formatPhone', () => {
 
   it('returns unexpected input unchanged instead of inventing digits', () => {
     expect(formatPhone('+1 555 0100')).toBe('+1 555 0100');
+  });
+});
+
+describe('formatPhoneInput', () => {
+  it.each([
+    ['', ''],
+    ['8', '+7'],
+    ['9', '+7 (9'],
+    ['906', '+7 (906'],
+    ['9064', '+7 (906) 4'],
+    ['906403', '+7 (906) 403'],
+    ['9064032', '+7 (906) 403-2'],
+    ['90640328', '+7 (906) 403-28'],
+    ['906403286', '+7 (906) 403-28-6'],
+    ['9064032868', '+7 (906) 403-28-68'],
+  ])('masks the partial input %j as %j', (input, expected) => {
+    expect(formatPhoneInput(input)).toBe(expected);
+  });
+
+  it.each([
+    ['a pasted eleven-digit number with a leading eight', '8 (906) 403-28-68'],
+    ['a pasted number with a leading seven', '+7 (906) 403-28-68'],
+    ['a number without the country code', '9064032868'],
+    ['a number with spaces and dashes', '8-906-403-28-68'],
+    ['a number with surrounding spaces', '  +7 906 403 28 68  '],
+  ])('normalizes %s to the mask', (_label, input) => {
+    expect(formatPhoneInput(input)).toBe('+7 (906) 403-28-68');
+  });
+
+  it('drops letters and other non-digits instead of storing them', () => {
+    expect(formatPhoneInput('позвоните мне')).toBe('');
+    expect(formatPhoneInput('8 (906) 403-28-68 доб. 12')).toBe('+7 (906) 403-28-68');
+  });
+
+  it('keeps at most eleven digits so the mask never grows', () => {
+    expect(formatPhoneInput('+7 906 403-28-68 99')).toBe('+7 (906) 403-28-68');
   });
 });

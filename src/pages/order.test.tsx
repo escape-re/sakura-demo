@@ -93,7 +93,8 @@ describe('demo order screen', () => {
       'href',
       'tel:+79064032868',
     );
-    expect(within(main).getByText('Оплата при получении')).toBeVisible();
+    expect(within(main).getByText('Телефон:')).toBeVisible();
+    expect(within(main).getByText('Оплата наличными')).toBeVisible();
     expect(within(main).getByText('ожидает оплаты')).toBeVisible();
     expect(within(main).getByText('Позвонить заранее')).toBeVisible();
     expect(within(main).getByText(/не отправлен на кухню/)).toBeVisible();

@@ -123,7 +123,7 @@ export function OrderPage({ config }: OrderPageProps) {
                 <dt className="text-ink/70">Имя:</dt>
                 <dd>{order.contacts.name}</dd>
               </div>
-              <div className="flex flex-wrap gap-x-2">
+              <div className="flex flex-nowrap items-baseline gap-x-2 whitespace-nowrap">
                 <dt className="text-ink/70">Телефон:</dt>
                 <dd>
                   <a

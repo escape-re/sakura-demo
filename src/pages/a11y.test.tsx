@@ -102,6 +102,7 @@ describe('keyboard-only order scenario', () => {
     const phone = screen.getByLabelText('Телефон');
     phone.focus();
     await user.type(phone, '+7 906 403-28-68');
+    expect(phone).toHaveValue('+7 (906) 403-28-68');
 
     // The keyboard scenario uses pickup; the delivery address field is covered
     // by the focus test below and by the real-browser check.

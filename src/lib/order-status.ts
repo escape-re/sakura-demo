@@ -39,7 +39,7 @@ export const FULFILLMENT_LABELS: Record<FulfillmentMethod, string> = {
 };
 
 export const PAYMENT_METHOD_LABELS: Record<PaymentMethod, string> = {
-  cash: 'Оплата при получении',
+  cash: 'Оплата наличными',
   online: 'Демо-платёж онлайн',
 };
 
