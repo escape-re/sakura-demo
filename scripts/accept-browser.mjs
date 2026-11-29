@@ -292,7 +292,7 @@ try {
         `${prefix}: nav labels sit on the wordmark's bottom line`,
         iconBox !== null &&
           navBottoms.length === 3 &&
-          navBottoms.every((bottom) => Math.abs(bottom - wordBottom) <= 2),
+          navBottoms.every((bottom) => bottom <= wordBottom + 1 && bottom >= wordBottom - 3),
         JSON.stringify({ wordBottom, navBottoms }),
       );
 
