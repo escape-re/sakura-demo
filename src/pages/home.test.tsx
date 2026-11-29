@@ -150,7 +150,9 @@ describe('home menu block', () => {
 
     expect(screen.getAllByText('Здесь ваше фото')).toHaveLength(143);
     expect(document.querySelectorAll('img')).toHaveLength(4);
-    expect(screen.queryAllByRole('img')).toHaveLength(1);
+    expect(screen.getAllByRole('img').filter((element) => element.tagName === 'IMG')).toHaveLength(
+      1,
+    );
   });
 });
 
@@ -363,21 +365,35 @@ describe('home delivery and pickup', () => {
 });
 
 describe('home reviews preview', () => {
-  it('previews the aggregate and the first three reviews with a link to all reviews', () => {
+  it('previews the aggregate and the three newest reviews with stars', () => {
     renderApp({ config: full, route: '/' });
 
     const preview = screen.getByRole('region', { name: 'Отзывы' });
+    const aggregate = within(preview).getByTestId('home-reviews-aggregate');
 
-    expect(within(preview).getByText(/4,3 из 5/)).toBeVisible();
+    expect(aggregate).toHaveTextContent(/4,3 из 5\s*·\s*51 отзыв/u);
+    expect(within(aggregate).getByRole('img', { name: 'Оценка 4,3 из 5' })).toBeVisible();
+
+    const list = within(preview).getByRole('list', { name: 'Последние отзывы' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(3);
 
     for (const review of reviews.slice(0, 3)) {
-      expect(within(preview).getByText(review.text)).toBeVisible();
+      const item = within(list).getByText(review.text).closest('li');
+      expect(item, `missing preview card for review ${review.id}`).not.toBeNull();
+
+      expect(within(item as HTMLElement).getByText(review.author)).toBeVisible();
+      expect(
+        within(item as HTMLElement).getByRole('img', { name: `Оценка ${review.rating} из 5` }),
+      ).toBeVisible();
     }
 
     expect(within(preview).getByRole('link', { name: 'Все отзывы' })).toHaveAttribute(
       'href',
       '/reviews',
     );
+    expect(within(preview).queryByText(/sakurakam/iu)).toBeNull();
+    expect(within(preview).queryByText(/снимок/iu)).toBeNull();
+    expect(within(preview).queryByText(/27\.11\.2026/u)).toBeNull();
   });
 
   it('hides the reviews preview when the reviews flag is off', () => {

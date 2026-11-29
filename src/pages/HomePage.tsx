@@ -3,16 +3,12 @@ import { Link } from 'react-router-dom';
 import { usePageTitle } from '../app/use-page-title';
 import { BrandMark } from '../components/BrandMark';
 import { DeliveryTerms } from '../components/DeliveryTerms';
+import { StarRating } from '../components/StarRating';
 import { MenuBlock } from '../components/menu/MenuBlock';
 import { PhotoImage } from '../components/PhotoImage';
 import type { SiteConfig } from '../config/site';
 import { HERO_PHOTO } from '../menu';
-import {
-  formatReviewAverage,
-  formatReviewsTotal,
-  reviews,
-  reviewsAggregate,
-} from '../reviews';
+import { formatReviewsTotal, reviews, reviewsAggregate } from '../reviews';
 
 const REVIEWS_PREVIEW_COUNT = 3;
 
@@ -119,23 +115,30 @@ export function HomePage({ config }: HomePageProps) {
                 Все отзывы
               </Link>
             </div>
-            <p className="mt-3 text-sm text-ink/70">
-              {formatReviewAverage(reviewsAggregate.average)} из 5 ·{' '}
-              {formatReviewsTotal(reviewsAggregate.total)} · {reviewsAggregate.source} · снимок от{' '}
-              {reviewsAggregate.snapshotDate}
+            <p
+              data-testid="home-reviews-aggregate"
+              className="mt-3 flex flex-wrap items-center gap-2 text-sm text-ink/70"
+            >
+              <StarRating rating={reviewsAggregate.average} />
+              <span>
+                {' '}
+                · {formatReviewsTotal(reviewsAggregate.total)}
+              </span>
             </p>
-            <ul className="mt-6 grid gap-4 sm:grid-cols-3">
+            <ul aria-label="Последние отзывы" className="mt-6 grid gap-4 sm:grid-cols-3">
               {reviews.slice(0, REVIEWS_PREVIEW_COUNT).map((review) => (
                 <li
                   key={review.id}
                   className="flex min-w-0 flex-col rounded-2xl border border-ink/10 bg-paper p-5"
                 >
-                  <blockquote className="text-sm leading-relaxed text-ink/80">
+                  <div className="flex flex-wrap items-baseline justify-between gap-x-3 gap-y-1">
+                    <span className="text-sm font-medium text-ink">{review.author}</span>
+                    <span className="text-xs text-ink/70">{review.date}</span>
+                  </div>
+                  <StarRating rating={review.rating} className="mt-2" />
+                  <blockquote className="mt-3 text-sm leading-relaxed text-ink/80">
                     {review.text}
                   </blockquote>
-                  <p className="mt-auto pt-3 text-xs leading-snug text-ink/70">
-                    {review.author} · {review.date} · оценка {review.rating} из 5
-                  </p>
                 </li>
               ))}
             </ul>

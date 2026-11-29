@@ -67,29 +67,36 @@ describe('info page', () => {
 });
 
 describe('reviews page', () => {
-  it('lists the six published reviews verbatim with author, date, rating and source', () => {
+  it('lists all 51 published reviews verbatim with author, date and stars', () => {
     renderApp({ config: full, route: '/reviews' });
 
     expect(screen.getByRole('heading', { level: 1, name: 'Отзывы' })).toBeVisible();
+    expect(reviews).toHaveLength(51);
+
+    const list = screen.getByRole('list', { name: 'Список отзывов' });
+    expect(within(list).getAllByRole('listitem')).toHaveLength(51);
 
     for (const review of reviews) {
-      expect(screen.getByText(review.text)).toBeVisible();
-      expect(screen.getByText(review.author)).toBeVisible();
-      expect(screen.getAllByText(review.date).length).toBeGreaterThan(0);
-    }
+      const item = within(list).getByText(review.text).closest('li');
+      expect(item, `missing card for review ${review.id}`).not.toBeNull();
 
-    expect(screen.getAllByText('Отзыв с sakurakam.com')).toHaveLength(reviews.length);
-    expect(screen.getAllByText(/Оценка: 5 из 5/)).toHaveLength(reviews.length);
+      const card = within(item as HTMLElement);
+      expect(card.getByText(review.author)).toBeVisible();
+      expect(card.getByText(review.date)).toBeVisible();
+      expect(card.getByRole('img', { name: `Оценка ${review.rating} из 5` })).toBeVisible();
+    }
   });
 
-  it('shows the aggregate with its source and the reviews snapshot date', () => {
+  it('shows the 4,3 of 5 aggregate by 51 reviews without a source or a snapshot date', () => {
     renderApp({ config: full, route: '/reviews' });
 
-    const aggregate = screen.getByText(/4,3 из 5/);
+    const aggregate = screen.getByTestId('reviews-aggregate');
 
-    expect(aggregate).toHaveTextContent(/51 отзыв/);
-    expect(aggregate).toHaveTextContent(/sakurakam\.com/);
-    expect(aggregate).toHaveTextContent(/27\.11\.2026/);
+    expect(aggregate).toHaveTextContent(/4,3 из 5\s*·\s*51 отзыв/u);
+    expect(within(aggregate).getByRole('img', { name: 'Оценка 4,3 из 5' })).toBeVisible();
+    expect(screen.queryByText(/sakurakam/iu)).toBeNull();
+    expect(screen.queryByText(/снимок/iu)).toBeNull();
+    expect(screen.queryByText(/27\.11\.2026/u)).toBeNull();
   });
 
   it('returns 404 when the reviews flag is off', () => {
