@@ -10,14 +10,7 @@ export {
   resolveMenuRoute,
 } from './catalog';
 export { cleanDescription } from './description';
-export {
-  CATEGORY_PHOTOS,
-  HERO_PHOTO,
-  PHOTO_ASSETS,
-  PHOTO_SLUGS,
-  SUBCATEGORY_PHOTOS,
-  resolveMenuItemPhoto,
-} from './photos';
+export { CATEGORY_PHOTOS, HERO_PHOTO, PHOTO_ASSETS, PHOTO_SLUGS } from './photos';
 export type {
   MenuCategory,
   MenuCategoryId,

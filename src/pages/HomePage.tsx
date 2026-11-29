@@ -4,16 +4,10 @@ import { usePageTitle } from '../app/use-page-title';
 import { BrandMark } from '../components/BrandMark';
 import { ContactFacts } from '../components/ContactFacts';
 import { DeliveryTerms } from '../components/DeliveryTerms';
+import { MenuBlock } from '../components/menu/MenuBlock';
 import { PhotoImage } from '../components/PhotoImage';
 import type { SiteConfig } from '../config/site';
-import { formatItemMeta, formatPositionCount, formatRubles } from '../lib/format';
-import {
-  CATEGORY_PHOTOS,
-  HERO_PHOTO,
-  MENU_CATEGORIES,
-  MENU_TOTAL_COUNT,
-  menuItemsByCategory,
-} from '../menu';
+import { HERO_PHOTO } from '../menu';
 import {
   formatReviewAverage,
   formatReviewsTotal,
@@ -21,7 +15,6 @@ import {
   reviewsAggregate,
 } from '../reviews';
 
-const SETS_PREVIEW_COUNT = 6;
 const REVIEWS_PREVIEW_COUNT = 3;
 
 interface HomePageProps {
@@ -29,20 +22,14 @@ interface HomePageProps {
 }
 
 /**
- * Home page: dark hero, categories, first sets, delivery terms, reviews preview,
- * about and contacts. Counts and sets come from the normalized menu, reviews
- * from the snapshot module; nothing is invented for marketing copy.
+ * Home page: dark hero, the full menu block, delivery terms, reviews preview,
+ * about and contacts. Counts come from the normalized menu, reviews from the
+ * snapshot module; nothing is invented for marketing copy.
  */
 export function HomePage({ config }: HomePageProps) {
   usePageTitle(config, 'Главная');
 
   const primaryPhone = config.brand.phones.at(0);
-  const categories = MENU_CATEGORIES.map((category) => ({
-    category,
-    count: menuItemsByCategory(category.id).length,
-    photo: CATEGORY_PHOTOS[category.id],
-  }));
-  const setPreview = menuItemsByCategory('sets').slice(0, SETS_PREVIEW_COUNT);
 
   return (
     <>
@@ -96,89 +83,7 @@ export function HomePage({ config }: HomePageProps) {
         </div>
       </section>
 
-      <section
-        aria-labelledby="home-categories-heading"
-        className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-16"
-      >
-        <h2
-          id="home-categories-heading"
-          className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl"
-        >
-          Меню
-        </h2>
-        <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/70">
-          {formatPositionCount(MENU_TOTAL_COUNT)} по снимку меню от {config.menuSnapshotDate}.
-          Выберите категорию.
-        </p>
-        <nav aria-label="Категории меню" className="mt-6">
-          <ul className="grid gap-3 sm:grid-cols-3">
-            {categories.map(({ category, count, photo }) => (
-              <li key={category.id} className="min-w-0">
-                <Link
-                  to={`/menu/${category.id}`}
-                  className="group flex h-full min-h-11 min-w-0 flex-col overflow-hidden rounded-2xl border border-ink/10 bg-paper-raised transition-colors hover:border-vermilion/50"
-                >
-                  <span className="block aspect-[4/3] w-full overflow-hidden bg-paper">
-                    <PhotoImage
-                      photo={photo}
-                      sizes="(min-width: 640px) 33vw, 100vw"
-                      className="h-full w-full object-cover transition-transform duration-300 group-hover:scale-[1.02]"
-                    />
-                  </span>
-                  <span className="flex flex-1 flex-col p-4">
-                    <span className="font-display text-xl font-semibold text-ink">
-                      {category.label}
-                    </span>
-                    <span className="mt-1 text-sm text-ink/70">{formatPositionCount(count)}</span>
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </nav>
-      </section>
-
-      <section aria-labelledby="home-sets-heading" className="border-y border-ink/10 bg-paper-raised">
-        <div className="mx-auto w-full max-w-6xl px-4 py-12 sm:py-16">
-          <div className="flex flex-wrap items-end justify-between gap-3">
-            <h2
-              id="home-sets-heading"
-              className="font-display text-2xl font-semibold leading-tight text-ink sm:text-3xl"
-            >
-              Сеты
-            </h2>
-            <Link
-              to="/menu/sets"
-              className="inline-flex min-h-11 items-center text-sm font-medium text-vermilion-ink hover:underline"
-            >
-              Все сеты
-            </Link>
-          </div>
-          <p className="mt-3 max-w-2xl text-base leading-relaxed text-ink/70">
-            Первые шесть сетов в порядке снимка меню.
-          </p>
-          <ul className="mt-6 grid grid-cols-2 gap-3 sm:grid-cols-3">
-            {setPreview.map((item) => (
-              <li key={item.id} className="min-w-0">
-                <Link
-                  to="/menu/sets"
-                  className="flex h-full min-h-11 flex-col rounded-2xl border border-ink/10 bg-paper p-4 transition-colors hover:border-vermilion/50"
-                >
-                  <span className="text-sm font-medium leading-snug break-words text-ink">
-                    {item.name}
-                  </span>
-                  <span className="mt-1 text-xs leading-snug text-ink/70">
-                    {formatItemMeta(item.weight, item.count)}
-                  </span>
-                  <span className="mt-auto pt-2 text-sm font-semibold text-ink">
-                    {formatRubles(item.price)}
-                  </span>
-                </Link>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </section>
+      <MenuBlock config={config} />
 
       <section
         aria-labelledby="home-delivery-heading"

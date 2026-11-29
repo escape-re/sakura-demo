@@ -1,5 +1,5 @@
 /**
- * Photo attributions for the 21 local Wikimedia Commons originals.
+ * Photo attributions for the four local Wikimedia Commons originals.
  *
  * This typed list is the single source of truth: it feeds the privacy page
  * section `#photo-credits` and `docs/photo-credits.md`, and the documentation
@@ -41,7 +41,7 @@ const LICENCE_URLS: Readonly<Record<LicenceName, string>> = {
 };
 
 export const PHOTO_CREDIT_SOURCE_NOTE =
-  'Все фотографии взяты с Wikimedia Commons. Для CC BY и CC BY-SA указаны автор, название, лицензия и страница-источник. Производные изображения под CC BY-SA распространяются по той же лицензии; у фото под CC0 атрибуция не требуется, но указана для полноты.';
+  'Все фотографии взяты с Wikimedia Commons. Для CC BY и CC BY-SA указаны автор, название, лицензия и страница-источник. Производные изображения под CC BY-SA распространяются по той же лицензии.';
 
 export const PHOTO_CREDIT_CHANGE_NOTE = 'Кадрировано до 4:3 и переведено в WebP.';
 
@@ -91,124 +91,5 @@ export const PHOTO_CREDITS: readonly PhotoCredit[] = [
     'Tim Reckmann',
     'CC BY 2.0',
     'https://commons.wikimedia.org/wiki/File:Sushi-Box_(14744350659).jpg',
-  ),
-  photoCredit(
-    'sub-classic-hosomaki',
-    'Hosomaki-zushi (sushi)',
-    '石焼ビビンバ',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:Hosomaki-zushi_(sushi).jpg',
-  ),
-  photoCredit(
-    'sub-complex-dragon',
-    'Double dragon roll (3432813605)',
-    'Geoff Peters',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Double_dragon_roll_(3432813605).jpg',
-  ),
-  photoCredit(
-    'sub-fried-tempura',
-    '4 perisa Sushi bersama kotak sushi',
-    'Meandkancil2020',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:4_perisa_Sushi_bersama_kotak_sushi.jpg',
-  ),
-  photoCredit(
-    'sub-baked-cheese',
-    'Sushi mini set 01',
-    'Pannet',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:Sushi_mini_set_01.jpg',
-  ),
-  photoCredit(
-    'item-philadelphia',
-    'Norwegia Roll Salmon Sushi',
-    'Gunawan Kartapranata',
-    'CC BY-SA 3.0',
-    'https://commons.wikimedia.org/wiki/File:Norwegia_Roll_Salmon_Sushi.jpg',
-  ),
-  photoCredit(
-    'item-california',
-    'Sunny Sushi 49ers roll',
-    'BrokenSphere',
-    'CC BY 3.0',
-    'https://commons.wikimedia.org/wiki/File:Sunny_Sushi_49ers_roll.JPG',
-  ),
-  photoCredit(
-    'item-dynamite',
-    'Salmon maki Solaire Resort North food court5',
-    'Valenzuela400 (загрузивший участник; автор в метаданных не указан)',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:Salmon_maki_Solaire_Resort_North_food_court5.jpg',
-  ),
-  photoCredit(
-    'item-vulkan',
-    'Sushi 101 - Volcano Roll (4734845489)',
-    'Quinn Dombrowski',
-    'CC BY-SA 2.0',
-    'https://commons.wikimedia.org/wiki/File:Sushi_101_-_Volcano_Roll_(4734845489).jpg',
-  ),
-  photoCredit(
-    'item-ginza',
-    'DFC 0308 Crispy golden-brown fried rolls filled with creamy cheese served on skewers with a sweet chili dipping sauce',
-    'PattayaPatrol',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:DFC_0308_Crispy_golden-brown_fried_rolls_filled_with_creamy_cheese_served_on_skewers_with_a_sweet_chili_dipping_sauce.jpg',
-  ),
-  photoCredit(
-    'item-ebi-maki',
-    'Tempura Roll sushi at Mizuya',
-    'Julie Corsi',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Tempura_Roll_sushi_at_Mizuya.jpg',
-  ),
-  photoCredit(
-    'item-boston',
-    'Unagi Cream Cheese Sushi Roll - Jugemu and Shimbashi AUD18 - by Julia (3723771474)',
-    'Alpha',
-    'CC BY-SA 2.0',
-    'https://commons.wikimedia.org/wiki/File:Unagi_Cream_Cheese_Sushi_Roll_-_Jugemu_and_Shimbashi_AUD18_-_by_Julia_(3723771474).jpg',
-  ),
-  photoCredit(
-    'item-roll-salmon',
-    'Salmon sushi',
-    'Think Draw',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Salmon_sushi.jpg',
-  ),
-  photoCredit(
-    'item-sushi-salmon',
-    'Nigiri Sushi (25966163204)',
-    'Tim Reckmann',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Nigiri_Sushi_(25966163204).jpg',
-  ),
-  photoCredit(
-    'item-sushi-shrimp',
-    'Sushi SaitoAV4A1927 (50345404617)',
-    'City Foodsters',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Sushi_SaitoAV4A1927_(50345404617).jpg',
-  ),
-  photoCredit(
-    'item-sushi-ikura',
-    'Ikura gunkan maki sushi by LWY in Fukuoka',
-    'LWY',
-    'CC BY 2.0',
-    'https://commons.wikimedia.org/wiki/File:Ikura_gunkan_maki_sushi_by_LWY_in_Fukuoka.jpg',
-  ),
-  photoCredit(
-    'item-sushi-crab',
-    'Kani gunkan maki',
-    'RightCowLeftCoast',
-    'CC BY-SA 4.0',
-    'https://commons.wikimedia.org/wiki/File:Kani_gunkan_maki.jpg',
-  ),
-  photoCredit(
-    'item-chuka-salad',
-    'Salade wakame (Paris)',
-    'Benoît Prieur',
-    'CC0 1.0',
-    'https://commons.wikimedia.org/wiki/File:Salade_wakame_(Paris).JPG',
   ),
 ];

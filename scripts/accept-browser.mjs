@@ -101,6 +101,40 @@ try {
       check(`${prefix}: the sticky header height is a CSS variable`, stickyHeightVariable !== '', stickyHeightVariable);
     }
 
+    check(
+      `${prefix}: three menu sections are rendered`,
+      (await page.locator('#menu-sushi, #menu-rolls, #menu-sets').count()) === 3,
+    );
+    const cardCount = await page.locator('#menu button[aria-label$="₽"]').count();
+    check(`${prefix}: all 143 menu cards are rendered`, cardCount === 143, String(cardCount));
+    check(
+      `${prefix}: only hero and three category banners keep photos`,
+      (await page.locator('img').count()) === 4,
+      String(await page.locator('img').count()),
+    );
+    const captionSize = await page
+      .locator('#menu .item-visual span')
+      .first()
+      .evaluate((element) => getComputedStyle(element).fontSize);
+    const expectedCaptionSize = width < 640 ? '13px' : '14px';
+    check(
+      `${prefix}: placeholder caption is ${expectedCaptionSize}`,
+      captionSize === expectedCaptionSize,
+      captionSize,
+    );
+
+    if ((await stickyContainer.count()) === 1) {
+      const headerBox = await stickyContainer.boundingBox();
+      const chipsTop = await page
+        .getByRole('navigation', { name: 'Категории меню' })
+        .evaluate((element) => Math.round(element.getBoundingClientRect().top));
+      check(
+        `${prefix}: menu chips stick below the header`,
+        headerBox !== null && Math.abs(chipsTop - headerBox.height) <= 2,
+        `chips top ${chipsTop}px, header ${headerBox === null ? 'missing' : `${headerBox.height}px`}`,
+      );
+    }
+
     const scrollMargin = await page.evaluate(() => {
       const probe = document.createElement('section');
       probe.id = 'menu-acceptance-probe';
@@ -163,11 +197,44 @@ try {
   }
 
   const menu = await browser.newPage({ viewport: { width: 1280, height: 900 } });
-  await menu.goto(url('menu/rolls/klassicheskie'), { waitUntil: 'networkidle' });
-  check('deep link: menu route opens after a direct visit', menu.url().includes('/menu/rolls/klassicheskie'), menu.url());
-  check('deep link: menu page renders', (await menu.title()).includes('Меню'), await menu.title());
-  check('deep link: subcategory heading is visible', (await text(menu)).includes('Классические'));
-  check('deep link: menu items are rendered', (await menu.locator('button[aria-label^="Добавить"]').count()) > 0);
+  await menu.goto(url('menu/rolls/slozhnye'), { waitUntil: 'networkidle' });
+  await menu.waitForTimeout(900);
+  const deepLink = new URL(menu.url());
+  check(
+    'deep link: old menu route redirects to the home page',
+    deepLink.pathname.replace(/\/+$/u, '') === baseUrl.pathname.replace(/\/+$/u, ''),
+    menu.url(),
+  );
+  check('deep link: redirect sets the subcategory hash', deepLink.hash === '#menu-rolls-slozhnye', menu.url());
+  check('deep link: home title is shown', (await menu.title()).includes('Главная'), await menu.title());
+  check('deep link: 143 cards are rendered after the redirect', (await menu.locator('#menu button[aria-label$="₽"]').count()) === 143);
+
+  const menuHeader = menu.locator('[data-slot="sticky-header"]');
+  const menuHeaderHeight = await menuHeader.evaluate((element) => element.getBoundingClientRect().height);
+  const menuChips = menu.getByRole('navigation', { name: 'Категории меню' });
+  const menuChipsHeight = await menuChips.evaluate((element) => element.getBoundingClientRect().height);
+  const anchorsStop = menuHeaderHeight + menuChipsHeight;
+  const subHeadingTop = await menu
+    .locator('#menu-rolls-slozhnye h4')
+    .evaluate((element) => Math.round(element.getBoundingClientRect().top));
+  check(
+    'deep link: subcategory heading is scrolled below the sticky header and chips',
+    subHeadingTop >= 0 && Math.abs(subHeadingTop - anchorsStop) <= 2,
+    `heading top ${subHeadingTop}px, expected ${anchorsStop}px`,
+  );
+
+  await menu.getByRole('navigation', { name: 'Категории меню' }).getByRole('link', { name: 'Сеты' }).click();
+  await menu.waitForTimeout(900);
+  const chipLink = new URL(menu.url());
+  check('menu chips: sets chip updates the hash', chipLink.hash === '#menu-sets', menu.url());
+  const setsTop = await menu
+    .locator('#menu-sets')
+    .evaluate((element) => Math.round(element.getBoundingClientRect().top));
+  check(
+    'menu chips: sets section stops below the sticky header and chips',
+    Math.abs(setsTop - anchorsStop) <= 2,
+    `section top ${setsTop}px, expected ${anchorsStop}px`,
+  );
 
   const privacy = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await privacy.goto(url('privacy#photo-credits'), { waitUntil: 'networkidle' });

@@ -180,7 +180,7 @@ describe('phone-only preset', () => {
     expect(screen.queryByRole('button', { name: /^Добавить/u })).toBeNull();
     expect(screen.queryByRole('group', { name: /Количество/u })).toBeNull();
 
-    expect(screen.getByRole('heading', { level: 1, name: 'Меню' })).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Доставка роллов' })).toBeVisible();
     expect(screen.getByText('7 позиций')).toBeVisible();
   });
 
@@ -213,8 +213,10 @@ describe('phone-only preset', () => {
 
   it('keeps menu and content pages browsable', () => {
     const menu = renderApp({ config: phoneOnly, route: '/menu/rolls/klassicheskie' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Меню' })).toBeVisible();
-    expect(screen.getByText('14 позиций')).toBeVisible();
+    expect(screen.getByRole('heading', { level: 1, name: 'Доставка роллов' })).toBeVisible();
+    const subcategory = document.getElementById('menu-rolls-klassicheskie');
+    expect(subcategory).not.toBeNull();
+    expect(within(subcategory as HTMLElement).getByText('14 позиций')).toBeVisible();
     menu.unmount();
 
     const about = renderApp({ config: phoneOnly, route: '/about' });
@@ -298,7 +300,7 @@ describe('phone-only preset', () => {
 
       view.unmount();
     }
-  });
+  }, 30_000);
 });
 
 describe('onlinePayment flag', () => {

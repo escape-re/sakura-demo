@@ -15,29 +15,12 @@ export interface RawMenuItem {
   readonly text: string;
 }
 
-/** The 21 photo originals documented in `docs/photo-credits.md`. */
+/** The four photo originals documented in `docs/photo-credits.md`. */
 export type PhotoSlug =
   | 'hero-sushi-platter'
   | 'cat-sushi-nigiri'
   | 'cat-rolls-maki'
-  | 'cat-sets-bento'
-  | 'sub-classic-hosomaki'
-  | 'sub-complex-dragon'
-  | 'sub-fried-tempura'
-  | 'sub-baked-cheese'
-  | 'item-philadelphia'
-  | 'item-california'
-  | 'item-dynamite'
-  | 'item-vulkan'
-  | 'item-ginza'
-  | 'item-ebi-maki'
-  | 'item-boston'
-  | 'item-roll-salmon'
-  | 'item-sushi-salmon'
-  | 'item-sushi-shrimp'
-  | 'item-sushi-ikura'
-  | 'item-sushi-crab'
-  | 'item-chuka-salad';
+  | 'cat-sets-bento';
 
 /**
  * One local WebP photo with both width candidates.

@@ -3,21 +3,20 @@ import userEvent from '@testing-library/user-event';
 import { describe, expect, it } from 'vitest';
 
 import { presets } from '../config/site';
-import {
-  CATEGORY_PHOTOS,
-  HERO_PHOTO,
-  SUBCATEGORY_PHOTOS,
-  resolveMenuItemPhoto,
-} from '../menu';
+import { CATEGORY_PHOTOS, HERO_PHOTO } from '../menu';
 import { renderApp } from '../test/render-app';
 
 const full = presets.full;
 
+const CATEGORY_BANNERS = [
+  { id: 'sushi', label: 'Суши', photo: CATEGORY_PHOTOS.sushi },
+  { id: 'rolls', label: 'Роллы', photo: CATEGORY_PHOTOS.rolls },
+  { id: 'sets', label: 'Сеты', photo: CATEGORY_PHOTOS.sets },
+] as const;
+
 /** Finds the card by its accessible name: dish, weight/count and price. */
 function menuCard(name: string): HTMLElement {
-  return screen.getByRole('button', {
-    name: (accessibleName) => accessibleName.startsWith(`${name}, `),
-  });
+  return screen.getByRole('button', { name: new RegExp(`^${name}, `) });
 }
 
 describe('home photos', () => {
@@ -37,121 +36,52 @@ describe('home photos', () => {
     expect(image.getAttribute('alt')).toMatch(/нигири/u);
   });
 
-  it('shows a lazy photo on each of the three category tiles', () => {
+  it('shows one lazy decorative banner per category section', () => {
     renderApp({ config: full, route: '/' });
 
-    const categories = screen.getByRole('navigation', { name: 'Категории меню' });
-    const expected = [
-      ['Суши', CATEGORY_PHOTOS.sushi],
-      ['Роллы', CATEGORY_PHOTOS.rolls],
-      ['Сеты', CATEGORY_PHOTOS.sets],
-    ] as const;
+    for (const { id, photo } of CATEGORY_BANNERS) {
+      const section = document.getElementById(`menu-${id}`);
+      const image = section?.querySelector('img') ?? null;
 
-    for (const [label, photo] of expected) {
-      const link = within(categories).getByRole('link', { name: new RegExp(label) });
-      const image = within(link).getByRole('img');
-
+      expect(image, `missing banner in #menu-${id}`).not.toBeNull();
       expect(image).toHaveAttribute('src', photo.src);
       expect(image).toHaveAttribute('srcset', photo.srcSet);
       expect(image).toHaveAttribute('loading', 'lazy');
       expect(image).toHaveAttribute('width', '1200');
       expect(image).toHaveAttribute('height', '900');
-      expect(image.getAttribute('alt')).not.toMatch(/фото/iu);
+      // The section heading names the category, so the banner is decorative.
+      expect(image).toHaveAttribute('alt', '');
     }
+  });
+
+  it('keeps exactly four images on the home page: hero and three banners', () => {
+    renderApp({ config: full, route: '/' });
+
+    expect(document.querySelectorAll('img')).toHaveLength(4);
   });
 });
 
 describe('menu photos', () => {
-  it('adds four visual subcategory tiles on the rolls root and keeps the chips', () => {
-    renderApp({ config: full, route: '/menu/rolls' });
-
-    const tiles = screen.getByRole('navigation', { name: 'Плитки подкатегорий роллов' });
-    const expected = [
-      ['klassicheskie', 'Классические', SUBCATEGORY_PHOTOS.klassicheskie],
-      ['slozhnye', 'Сложные', SUBCATEGORY_PHOTOS.slozhnye],
-      ['zharenye', 'Жареные', SUBCATEGORY_PHOTOS.zharenye],
-      ['zapechenye', 'Запечённые', SUBCATEGORY_PHOTOS.zapechenye],
-    ] as const;
-
-    for (const [id, label, photo] of expected) {
-      const link = within(tiles).getByRole('link', { name: new RegExp(label) });
-      const image = within(link).getByRole('img');
-
-      expect(link).toHaveAttribute('href', `/menu/rolls/${id}`);
-      expect(image).toHaveAttribute('src', photo.src);
-      expect(image).toHaveAttribute('srcset', photo.srcSet);
-      expect(image).toHaveAttribute('loading', 'lazy');
-      expect(image).toHaveAttribute('width', '1200');
-      expect(image).toHaveAttribute('height', '900');
-    }
-
-    expect(screen.getByRole('navigation', { name: 'Подкатегории роллов' })).toBeVisible();
-  });
-
-  it('does not show subcategory tiles inside a subcategory route', () => {
-    renderApp({ config: full, route: '/menu/rolls/slozhnye' });
-
-    expect(
-      screen.queryByRole('navigation', { name: 'Плитки подкатегорий роллов' }),
-    ).toBeNull();
-  });
-
-  it('renders a decorative item thumbnail in the card with srcSet, lazy loading and dimensions', () => {
-    renderApp({ config: full, route: '/menu/sushi' });
+  it('renders the branded placeholder instead of a dish photo in every card', () => {
+    renderApp({ config: full, route: '/' });
 
     const card = menuCard('Чука салат');
-    const image = card.querySelector('img');
-    const photo = resolveMenuItemPhoto({ id: 'sushi-chuka-salat' });
 
-    expect(photo).not.toBeNull();
-    expect(image).not.toBeNull();
-    expect(image).toHaveAttribute('src', photo?.src);
-    expect(image).toHaveAttribute('srcset', photo?.srcSet);
-    expect(image).toHaveAttribute('loading', 'lazy');
-    expect(image).toHaveAttribute('width', '1200');
-    expect(image).toHaveAttribute('height', '900');
-    // The card already names the dish; the thumbnail must not repeat it in the
-    // accessible name, so it is decorative.
-    expect(image).toHaveAttribute('alt', '');
-    expect(image?.closest('[aria-hidden="true"]')).not.toBeNull();
-    expect(within(card).queryByRole('img')).toBeNull();
+    expect(card.querySelector('img')).toBeNull();
+    expect(within(card).getByText('Здесь ваше фото')).toBeVisible();
+    expect(card).toHaveAccessibleName('Чука салат, 170 г, 250 ₽');
   });
 
-  it('keeps the branded placeholder for an item without a photo', () => {
-    renderApp({ config: full, route: '/menu/sushi' });
-
-    const card = menuCard('Спайси');
-
-    expect(resolveMenuItemPhoto({ id: 'sushi-spaysi' })).toBeNull();
-    expect(within(card).queryByRole('img')).toBeNull();
-    expect(within(card).getByText('Спайси')).toBeVisible();
-  });
-
-  it('shows the photo in the item dialog', async () => {
+  it('keeps the branded placeholder in the item dialog', async () => {
     const user = userEvent.setup();
-    renderApp({ config: full, route: '/menu/rolls/slozhnye' });
+    renderApp({ config: full, route: '/' });
 
-    await user.click(menuCard('Филадельфия'));
+    await user.click(menuCard('Чука салат'));
 
-    const dialog = screen.getByRole('dialog', { name: 'Филадельфия' });
-    const image = within(dialog).getByRole('img');
+    const dialog = screen.getByRole('dialog', { name: 'Чука салат' });
 
-    expect(image).toHaveAttribute('loading', 'lazy');
-    expect(image).toHaveAttribute('srcset', expect.stringContaining('600w'));
-    expect(image).toHaveAttribute('width', '1200');
-    expect(image).toHaveAttribute('height', '900');
-    expect(image.getAttribute('alt')).toMatch(/лосос/u);
-  });
-
-  it('keeps the branded placeholder in the dialog for an item without a photo', async () => {
-    const user = userEvent.setup();
-    renderApp({ config: full, route: '/menu/sushi' });
-
-    await user.click(menuCard('Спайси'));
-
-    const dialog = screen.getByRole('dialog', { name: 'Спайси' });
-
-    expect(within(dialog).queryByRole('img')).toBeNull();
-    expect(within(dialog).getByRole('heading', { name: 'Спайси' })).toBeVisible();
+    expect(dialog.querySelector('img')).toBeNull();
+    expect(within(dialog).getByText('Здесь ваше фото')).toBeVisible();
+    expect(within(dialog).getByRole('heading', { name: 'Чука салат' })).toBeVisible();
   });
 });

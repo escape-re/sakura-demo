@@ -29,6 +29,12 @@
      * anchors use it with scroll-margin-top.
      */
     --sticky-header-height: 8.875rem;
+    /*
+     * The sticky menu chips row sits directly under the header: py-2 (16 px),
+     * a 44 px chip and two 1 px borders. Menu anchors must clear both, or the
+     * focused heading lands underneath the chips.
+     */
+    --sticky-menu-chips-height: 3.875rem;
   }
 
   @media (min-width: 48rem) {
@@ -42,9 +48,17 @@
     scroll-behavior: smooth;
   }
 
-  /* Menu anchors stop below the sticky header instead of underneath it. */
+  /*
+   * Menu anchors stop below the sticky header. Category and subcategory
+   * anchors also clear the sticky chips row; the block itself starts above
+   * the chips, so it only needs the header offset.
+   */
   [id^="menu"] {
     scroll-margin-top: var(--sticky-header-height);
+  }
+
+  [id^="menu-"] {
+    scroll-margin-top: calc(var(--sticky-header-height) + var(--sticky-menu-chips-height));
   }
 
   body {
