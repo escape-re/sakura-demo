@@ -28,8 +28,13 @@ export function AppLayout({ config, children }: AppLayoutProps) {
       <a href={`#${MAIN_CONTENT_ID}`} onClick={focusMainContent} className="skip-link">
         Перейти к содержимому
       </a>
-      <DemoStrip />
-      <SiteHeader config={config} />
+      <div
+        data-slot="sticky-header"
+        className="sticky top-0 z-50 border-b border-ink/10 bg-paper"
+      >
+        <DemoStrip />
+        <SiteHeader config={config} />
+      </div>
       <main id={MAIN_CONTENT_ID} tabIndex={-1} className="flex-1">
         {children}
       </main>
