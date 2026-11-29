@@ -261,7 +261,8 @@ describe('checkout delivery cost', () => {
     renderApp({ config: full, route: '/checkout' });
 
     expect(within(summary()).queryByText(/не хватает/)).toBeNull();
-    expectSummaryValue('Подытог', '300 ₽');
+    expectSummaryValue('Сумма заказа', '300 ₽');
+    expect(within(summary()).queryByText('Подытог')).toBeNull();
     expectSummaryValue('Доставка', '50 ₽');
     expectSummaryValue('Итого', '350 ₽');
 

@@ -1,4 +1,4 @@
-import { useCallback, useState } from 'react';
+import { useCallback, useMemo, useState } from 'react';
 import { Link } from 'react-router-dom';
 
 import { useCart } from '../../cart/CartProvider';
@@ -30,7 +30,7 @@ interface MenuBlockProps {
  * the structural elements rather than on decorative wrappers.
  */
 export function MenuBlock({ config }: MenuBlockProps) {
-  const { addMenuItem } = useCart();
+  const { addMenuItem, setMenuQuantity, cart } = useCart();
   const [openItemId, setOpenItemId] = useState<string | null>(null);
   const openItem = menuItems.find((item) => item.id === openItemId) ?? null;
 
@@ -39,9 +39,17 @@ export function MenuBlock({ config }: MenuBlockProps) {
 
   const canAddToCart = config.features.orderMode === 'cart';
   const primaryPhone = config.brand.phones.at(0);
+  const quantities = useMemo(
+    () => new Map(cart.menuLines.map((line) => [line.id, line.quantity] as const)),
+    [cart],
+  );
   const handleAdd = useCallback(
     (item: MenuItem, quantity = 1) => addMenuItem(item.id, quantity),
     [addMenuItem],
+  );
+  const handleRemoveOne = useCallback(
+    (item: MenuItem, quantity: number) => setMenuQuantity(item.id, quantity - 1),
+    [setMenuQuantity],
   );
 
   return (
@@ -83,8 +91,10 @@ export function MenuBlock({ config }: MenuBlockProps) {
         <MenuCategorySection
           key={category.id}
           category={category}
+          quantities={quantities}
           onOpen={handleOpen}
           onAdd={canAddToCart ? handleAdd : undefined}
+          onRemoveOne={canAddToCart ? handleRemoveOne : undefined}
         />
       ))}
 
@@ -102,11 +112,19 @@ export function MenuBlock({ config }: MenuBlockProps) {
 
 interface MenuCategorySectionProps {
   readonly category: MenuCategory;
+  readonly quantities: ReadonlyMap<string, number>;
   readonly onOpen: (item: MenuItem) => void;
   readonly onAdd?: (item: MenuItem) => void;
+  readonly onRemoveOne?: (item: MenuItem, quantity: number) => void;
 }
 
-function MenuCategorySection({ category, onOpen, onAdd }: MenuCategorySectionProps) {
+function MenuCategorySection({
+  category,
+  quantities,
+  onOpen,
+  onAdd,
+  onRemoveOne,
+}: MenuCategorySectionProps) {
   const items = menuItemsByCategory(category.id);
   const sectionId = `menu-${category.id}`;
   const headingId = `${sectionId}-heading`;
@@ -135,7 +153,13 @@ function MenuCategorySection({ category, onOpen, onAdd }: MenuCategorySectionPro
       <p className="mt-3 text-sm text-ink/70">{formatPositionCount(items.length)}</p>
 
       {category.subcategories.length === 0 ? (
-        <MenuGrid items={items} onOpen={onOpen} onAdd={onAdd} />
+        <MenuGrid
+          items={items}
+          quantities={quantities}
+          onOpen={onOpen}
+          onAdd={onAdd}
+          onRemoveOne={onRemoveOne}
+        />
       ) : (
         category.subcategories.map((subcategory) => {
           const subItems = items.filter((item) => item.subcategory === subcategory.id);
@@ -146,7 +170,13 @@ function MenuCategorySection({ category, onOpen, onAdd }: MenuCategorySectionPro
                 {subcategory.label}
               </h4>
               <p className="mt-2 text-sm text-ink/70">{formatPositionCount(subItems.length)}</p>
-              <MenuGrid items={subItems} onOpen={onOpen} onAdd={onAdd} />
+              <MenuGrid
+                items={subItems}
+                quantities={quantities}
+                onOpen={onOpen}
+                onAdd={onAdd}
+                onRemoveOne={onRemoveOne}
+              />
             </div>
           );
         })
@@ -157,16 +187,24 @@ function MenuCategorySection({ category, onOpen, onAdd }: MenuCategorySectionPro
 
 interface MenuGridProps {
   readonly items: readonly MenuItem[];
+  readonly quantities: ReadonlyMap<string, number>;
   readonly onOpen: (item: MenuItem) => void;
   readonly onAdd?: (item: MenuItem) => void;
+  readonly onRemoveOne?: (item: MenuItem, quantity: number) => void;
 }
 
-function MenuGrid({ items, onOpen, onAdd }: MenuGridProps) {
+function MenuGrid({ items, quantities, onOpen, onAdd, onRemoveOne }: MenuGridProps) {
   return (
     <ul className="mt-4 grid grid-cols-2 gap-3 sm:grid-cols-3 sm:gap-4 lg:grid-cols-4">
       {items.map((item) => (
         <li key={item.id} className="min-w-0">
-          <MenuCard item={item} onOpen={onOpen} onAdd={onAdd} />
+          <MenuCard
+            item={item}
+            quantity={quantities.get(item.id) ?? 0}
+            onOpen={onOpen}
+            onAdd={onAdd}
+            onRemoveOne={onRemoveOne}
+          />
         </li>
       ))}
     </ul>

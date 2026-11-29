@@ -265,6 +265,100 @@ try {
     await legacyPage.close();
   }
 
+  // Cart controls on a phone: add gives a counter, a minus and the cart line;
+  // the minus steps down and removes the line at one.
+  const cardCart = await browser.newPage({ viewport: { width: 360, height: 800 } });
+  await cardCart.goto(baseUrl.href, { waitUntil: 'networkidle' });
+  const chukaCardPhone = cardCart
+    .locator('li')
+    .filter({ has: cardCart.getByRole('button', { name: 'Чука салат, 170 г, 250 ₽' }) })
+    .first();
+  await chukaCardPhone.scrollIntoViewIfNeeded();
+
+  const addChukaPhone = chukaCardPhone.getByRole('button', { name: 'Добавить «Чука салат» в корзину' });
+  const removeChukaPhone = chukaCardPhone.getByRole('button', { name: 'Убрать одну «Чука салат» из корзины' });
+  const increaseChukaPhone = chukaCardPhone.getByRole('button', { name: 'Увеличить количество «Чука салат»' });
+  const badgePhone = chukaCardPhone.getByTestId('cart-badge');
+
+  await addChukaPhone.click();
+  check(
+    '360px cart: + adds the item and the header announces it',
+    (await cardCart.getByRole('status').innerText()).includes('В корзине 1 позиция'),
+    await cardCart.getByRole('status').innerText(),
+  );
+  check('360px cart: the visual corner shows the counter', (await badgePhone.innerText()) === '1', await badgePhone.innerText());
+  const removeBox = await removeChukaPhone.boundingBox();
+  const increaseBox = await increaseChukaPhone.boundingBox();
+  check(
+    '360px cart: the minus appears left of the plus',
+    (await removeChukaPhone.count()) === 1 &&
+      sameRow(removeBox, increaseBox) &&
+      removeBox !== null &&
+      increaseBox !== null &&
+      removeBox.x + removeBox.width <= increaseBox.x + 1,
+    JSON.stringify({ removeBox, increaseBox }),
+  );
+  const cartLineBox = await chukaCardPhone.getByText('В корзине: 1', { exact: true }).boundingBox();
+  const priceBox = await chukaCardPhone.getByText('250 ₽', { exact: true }).boundingBox();
+  check(
+    '360px cart: the cart line sits under the price',
+    (await chukaCardPhone.innerText()).includes('В корзине: 1') &&
+      cartLineBox !== null &&
+      priceBox !== null &&
+      cartLineBox.y > priceBox.y,
+    JSON.stringify({ cartLineBox, priceBox }),
+  );
+
+  const removeVisualBox = await removeChukaPhone.locator('span').first().boundingBox();
+  check(
+    '360px cart: controls keep 44 px hit targets with 36 px visuals',
+    removeBox !== null &&
+      increaseBox !== null &&
+      removeVisualBox !== null &&
+      removeBox.width === 44 &&
+      removeBox.height === 44 &&
+      increaseBox.width === 44 &&
+      increaseBox.height === 44 &&
+      removeVisualBox.width === 36 &&
+      removeVisualBox.height === 36,
+    JSON.stringify({ removeBox, increaseBox, removeVisualBox }),
+  );
+
+  const popAnimation = await badgePhone.evaluate((element) => getComputedStyle(element).animationName);
+  check('360px cart: the counter pops in with a scale animation', popAnimation === 'cart-pop', popAnimation);
+
+  await increaseChukaPhone.click();
+  check(
+    '360px cart: + increments the counter and the cart line',
+    (await badgePhone.innerText()) === '2' && (await chukaCardPhone.innerText()).includes('В корзине: 2'),
+    `${await badgePhone.innerText()} / ${(await chukaCardPhone.innerText()).slice(-40)}`,
+  );
+
+  await removeChukaPhone.click();
+  check(
+    '360px cart: − decrements the counter and the cart line',
+    (await badgePhone.innerText()) === '1' && (await chukaCardPhone.innerText()).includes('В корзине: 1'),
+    `${await badgePhone.innerText()} / ${(await chukaCardPhone.innerText()).slice(-40)}`,
+  );
+
+  await removeChukaPhone.click();
+  check(
+    '360px cart: − at one removes the line and the minus',
+    (await badgePhone.count()) === 0 &&
+      (await removeChukaPhone.count()) === 0 &&
+      !(await chukaCardPhone.innerText()).includes('В корзине:') &&
+      (await addChukaPhone.count()) === 1,
+  );
+
+  await cardCart.emulateMedia({ reducedMotion: 'reduce' });
+  await addChukaPhone.click();
+  const reducedAnimation = await badgePhone.evaluate((element) => getComputedStyle(element).animationName);
+  check(
+    '360px cart: reduced motion disables the counter animation',
+    reducedAnimation === 'none',
+    reducedAnimation,
+  );
+
   const menu = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await menu.goto(url('menu/rolls/slozhnye'), { waitUntil: 'networkidle' });
   await menu.waitForTimeout(900);
@@ -324,7 +418,7 @@ try {
   await checkout.goto(url('menu/sushi'), { waitUntil: 'networkidle' });
   const addChuka = checkout.getByRole('button', { name: 'Добавить «Чука салат» в корзину' });
   await addChuka.click();
-  await addChuka.click();
+  await checkout.getByRole('button', { name: 'Увеличить количество «Чука салат»' }).click();
   await checkout.getByRole('link', { name: /Корзина/u }).click();
   await checkout.getByRole('heading', { level: 1, name: 'Корзина' }).waitFor();
   const cartText = await text(checkout);
@@ -350,6 +444,12 @@ try {
   await checkout.getByRole('heading', { level: 1, name: 'Демо-заказ D-1042' }).waitFor();
   const orderText = await text(checkout);
   check('order: no zone row', !/Зона доставки/iu.test(orderText));
+  check(
+    'labels: cart, checkout and order say "Сумма заказа" and never "Подытог"',
+    [cartText, checkoutText, orderText].every(
+      (screenText) => screenText.includes('Сумма заказа') && !screenText.includes('Подытог'),
+    ),
+  );
   const orderDelivery = await checkout
     .locator('section[aria-label="Итог заказа"] dl > div')
     .nth(1)
