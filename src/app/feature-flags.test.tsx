@@ -219,13 +219,9 @@ describe('phone-only preset', () => {
     expect(within(subcategory as HTMLElement).getByText('14 позиций')).toBeVisible();
     menu.unmount();
 
-    const about = renderApp({ config: phoneOnly, route: '/about' });
-    expect(screen.getByRole('heading', { level: 1, name: 'О нас' })).toBeVisible();
-    about.unmount();
-
-    const contacts = renderApp({ config: phoneOnly, route: '/contacts' });
-    expect(screen.getByRole('heading', { level: 1, name: 'Контакты' })).toBeVisible();
-    contacts.unmount();
+    const info = renderApp({ config: phoneOnly, route: '/info' });
+    expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
+    info.unmount();
 
     renderApp({ config: phoneOnly, route: '/privacy' });
     expect(screen.getByRole('heading', { level: 1, name: /Политик/u })).toBeVisible();
@@ -242,7 +238,7 @@ describe('phone-only preset', () => {
 
   it('has no links to the screens the preset disables', () => {
     const guarded = /^\/(?:cart|checkout|payment|order|admin)(?:\/|$)/u;
-    const routes = ['/', '/menu/sushi', '/about', '/contacts', '/reviews', '/privacy'];
+    const routes = ['/', '/menu/sushi', '/info', '/reviews', '/privacy'];
 
     for (const route of routes) {
       const view = renderApp({ config: phoneOnly, route });
@@ -260,7 +256,7 @@ describe('phone-only preset', () => {
 
   it('has no inert controls: every visible button opens the item dialog', async () => {
     const user = userEvent.setup();
-    const routes = ['/', '/menu/sushi', '/about', '/contacts', '/reviews', '/privacy'];
+    const routes = ['/', '/menu/sushi', '/info', '/reviews', '/privacy'];
 
     for (const route of routes) {
       const view = renderApp({ config: phoneOnly, route });
@@ -359,12 +355,11 @@ describe('reviews flag', () => {
     expect(footerLink('Демо-админка')).toBeVisible();
   });
 
-  it('removes the about quote and its link', () => {
+  it('keeps the legacy about route on the info page without reviews', () => {
     renderApp({ config: configWith({ reviews: false }), route: '/about' });
 
+    expect(screen.getByRole('heading', { level: 1, name: 'О нас и контакты' })).toBeVisible();
     expect(screen.queryByText(firstReviewText)).toBeNull();
-    expect(screen.queryByRole('heading', { name: 'Отзывы гостей' })).toBeNull();
-    expect(screen.queryByRole('link', { name: 'Все отзывы' })).toBeNull();
   });
 
   it('returns 404 for the reviews route', () => {
@@ -419,9 +414,9 @@ describe('feature-flag dead links', () => {
       forbidden: /^\/reviews(?:\/|$)/u,
     },
     {
-      name: 'reviews-off about',
+      name: 'reviews-off info',
       config: configWith({ reviews: false }),
-      route: '/about',
+      route: '/info',
       forbidden: /^\/reviews(?:\/|$)/u,
     },
     {

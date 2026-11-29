@@ -88,10 +88,6 @@ export function validateSiteConfig(config: SiteConfig): string[] {
     }
   }
 
-  if (!isFilled(config.menuSnapshotDate)) {
-    issues.push('Не указана дата снимка меню (menuSnapshotDate).');
-  }
-
   return issues;
 }
 

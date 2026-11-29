@@ -392,27 +392,12 @@ describe('home reviews preview', () => {
 });
 
 describe('home about and contacts', () => {
-  it('summarizes about with a link and contacts with real tel links', () => {
+  it('keeps both blocks off the home page and links to them nowhere', () => {
     renderApp({ config: full, route: '/' });
 
-    const about = screen.getByRole('region', { name: 'О нас' });
-    expect(within(about).getByRole('link', { name: 'Подробнее о нас' })).toHaveAttribute(
-      'href',
-      '/about',
-    );
-
-    const contacts = screen.getByRole('region', { name: 'Контакты' });
-    expect(within(contacts).getByText(full.brand.address)).toBeVisible();
-    expect(within(contacts).getByRole('link', { name: /Яндекс\.Картах/ })).toHaveAttribute(
-      'href',
-      full.brand.mapUrl,
-    );
-
-    for (const phone of full.brand.phones) {
-      expect(within(contacts).getByRole('link', { name: phone.label })).toHaveAttribute(
-        'href',
-        `tel:${phone.tel}`,
-      );
-    }
+    expect(screen.queryByRole('region', { name: 'О нас' })).toBeNull();
+    expect(screen.queryByRole('region', { name: 'Контакты' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Подробнее о нас' })).toBeNull();
+    expect(screen.queryByRole('link', { name: 'Все контакты' })).toBeNull();
   });
 });

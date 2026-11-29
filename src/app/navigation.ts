@@ -13,7 +13,7 @@ export function buildNavItems(config: SiteConfig): NavItem[] {
     items.push({ to: '/reviews', label: 'Отзывы' });
   }
 
-  items.push({ to: '/about', label: 'О нас' }, { to: '/contacts', label: 'Контакты' });
+  items.push({ to: '/info', label: 'О нас' });
 
   return items;
 }

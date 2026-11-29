@@ -175,10 +175,20 @@ try {
           navBox.y + navBox.height <= height,
         JSON.stringify(navBox),
       );
+      const navLinks = await nav.getByRole('link').all();
+      const navLabels = await Promise.all(navLinks.map((link) => link.innerText()));
+      const aboutHref = navLinks[2] === undefined ? null : await navLinks[2].getAttribute('href');
+      const aboutPath = aboutHref === null ? null : new URL(aboutHref, baseUrl).pathname;
       check(
-        `${prefix}: all four navigation links are visible`,
-        (await nav.getByRole('link').count()) === 4,
-        String(await nav.getByRole('link').count()),
+        `${prefix}: all three navigation links are visible`,
+        navLinks.length === 3,
+        String(navLinks.length),
+      );
+      check(
+        `${prefix}: navigation is exactly Меню, Отзывы, О нас and about leads to /info`,
+        JSON.stringify(navLabels) === JSON.stringify(['Меню', 'Отзывы', 'О нас']) &&
+          aboutPath === new URL(url('info')).pathname,
+        JSON.stringify({ navLabels, aboutHref, aboutPath }),
       );
     } else {
       const brandBox = await rect(brand);
@@ -194,6 +204,65 @@ try {
     }
 
     await page.close();
+  }
+
+  const footerPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await footerPage.goto(baseUrl.href, { waitUntil: 'networkidle' });
+  const footer = footerPage.locator('footer');
+  const footerText = await footer.innerText();
+  const demoNote = 'Демонстрационная версия, не официальный сайт. Заказы в демо не принимаются и никуда не отправляются.';
+  check('footer: full demo note is visible', footerText.includes(demoNote), footerText.slice(0, 160));
+
+  const noteBox = await footer.getByText(demoNote, { exact: true }).boundingBox();
+  const adminBox = await footer.getByRole('link', { name: 'Демо-админка' }).boundingBox();
+  check(
+    'footer: demo admin link sits under the demo note',
+    noteBox !== null && adminBox !== null && adminBox.y >= noteBox.y + noteBox.height - 2,
+    JSON.stringify({ noteBox, adminBox }),
+  );
+  check(
+    'footer: no menu snapshot date, map address link or demo column',
+    !/Дата снимка меню|27\.11\.2026/u.test(footerText) &&
+      !footerText.includes('Адрес на карте') &&
+      !/^\s*Демо\s*$/mu.test(footerText),
+    footerText.slice(0, 240),
+  );
+
+  const infoPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+  await infoPage.goto(url('info'), { waitUntil: 'networkidle' });
+  await infoPage.getByRole('heading', { level: 1, name: 'О нас и контакты' }).waitFor();
+  check('info: title names the combined page', (await infoPage.title()).includes('О нас и контакты'), await infoPage.title());
+  const infoText = await text(infoPage);
+  check(
+    'info: address, hours, phones and delivery terms are visible',
+    infoText.includes('г. Камышин, ул. 5 МКР, д. 52а') &&
+      infoText.includes('пн–вс 10:00–22:00') &&
+      infoText.includes('+7 906 403-28-68') &&
+      infoText.includes('Доставка по городу — 50 ₽, бесплатно от 900 ₽'),
+  );
+  check('info: the map block is labelled as a temporary placeholder', /временная заглушка/iu.test(infoText));
+  const infoMapLinks = infoPage.getByRole('link', { name: /Яндекс\.Картах/u });
+  const infoMapHref = (await infoMapLinks.count()) === 0 ? null : await infoMapLinks.first().getAttribute('href');
+  check(
+    'info: the map link opens Yandex Maps',
+    infoMapHref !== null && infoMapHref.startsWith('https://yandex.ru/maps/'),
+    String(infoMapHref),
+  );
+
+  for (const legacy of ['about', 'contacts']) {
+    const legacyPage = await browser.newPage({ viewport: { width: 1280, height: 900 } });
+    await legacyPage.goto(url(legacy), { waitUntil: 'networkidle' });
+    const legacyUrl = new URL(legacyPage.url());
+    check(
+      `redirect: /${legacy} lands on /info`,
+      legacyUrl.pathname === new URL(url('info')).pathname,
+      legacyPage.url(),
+    );
+    check(
+      `redirect: /${legacy} shows the combined heading`,
+      (await text(legacyPage)).includes('О нас и контакты'),
+    );
+    await legacyPage.close();
   }
 
   // Cart controls on a phone: add gives a counter, a minus and the cart line;
