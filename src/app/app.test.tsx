@@ -29,7 +29,8 @@ const shellRoutes = [
 ];
 
 function expectShell(): void {
-  expect(screen.getByText(DEMO_STRIP_TEXT)).toBeVisible();
+  expect(screen.getByText('Демо-версия сайта')).toBeVisible();
+  expect(screen.queryByText(/не официальный сайт/)).toBeNull();
   expect(screen.getByRole('banner')).toBeVisible();
   expect(screen.getByRole('main')).toBeVisible();
   expect(screen.getByRole('contentinfo')).toBeVisible();

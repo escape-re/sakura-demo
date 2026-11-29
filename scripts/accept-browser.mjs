@@ -28,18 +28,139 @@ async function overflow(page) {
   return page.evaluate(() => document.documentElement.scrollWidth - document.documentElement.clientWidth);
 }
 
+/** Viewport widths from the brief: the phone, the tablet and the desktop. */
+const WIDTHS = [
+  { width: 360, height: 800 },
+  { width: 768, height: 900 },
+  { width: 1280, height: 900 },
+];
+
+function sameRow(...boxes) {
+  if (boxes.some((box) => box === null)) return false;
+
+  const centers = boxes.map((box) => box.y + box.height / 2);
+  return Math.max(...centers) - Math.min(...centers) <= 8;
+}
+
+async function rect(locator) {
+  return locator.boundingBox();
+}
+
 const browser = await chromium.launch({ executablePath: browserPath, args: ['--no-sandbox'] });
 
 try {
-  const page = await browser.newPage({ viewport: { width: 360, height: 800 } });
-
   console.log(`accept: ${baseUrl.href}`);
 
-  await page.goto(baseUrl.href, { waitUntil: 'networkidle' });
-  check('home: title names the brand', (await page.title()).includes('Сакура'), await page.title());
-  check('home: h1 is present', (await page.locator('h1').count()) > 0);
-  check('home: demo strip is visible', (await text(page)).includes('Демонстрационный сайт'));
-  check('home: no horizontal overflow at 360 px', (await overflow(page)) <= 1, `overflow ${await overflow(page)} px`);
+  for (const { width, height } of WIDTHS) {
+    const page = await browser.newPage({ viewport: { width, height } });
+    const prefix = `${width}px home`;
+
+    await page.goto(baseUrl.href, { waitUntil: 'networkidle' });
+    check(`${prefix}: title names the brand`, (await page.title()).includes('Сакура'), await page.title());
+    check(`${prefix}: h1 is present`, (await page.locator('h1').count()) > 0);
+
+    const homeText = await text(page);
+    check(`${prefix}: demo strip shows the new text`, homeText.includes('Демо-версия сайта'));
+    check(`${prefix}: the old demo strip text is gone`, !homeText.includes('Демонстрационный сайт'));
+    check(`${prefix}: no horizontal overflow`, (await overflow(page)) <= 1, `overflow ${await overflow(page)} px`);
+
+    const stickyContainer = page.locator('[data-slot="sticky-header"]');
+    check(`${prefix}: demo strip and header share one sticky container`, (await stickyContainer.count()) === 1);
+
+    if ((await stickyContainer.count()) === 1) {
+      const style = await stickyContainer.evaluate((element) => {
+        const computed = getComputedStyle(element);
+        return {
+          position: computed.position,
+          top: computed.top,
+          zIndex: computed.zIndex,
+          background: computed.backgroundColor,
+          borderBottom: computed.borderBottomWidth,
+          height: element.getBoundingClientRect().height,
+        };
+      });
+
+      check(`${prefix}: the container is sticky at the top`, style.position === 'sticky' && style.top === '0px', JSON.stringify(style));
+      check(`${prefix}: the container stays above the page content`, Number(style.zIndex) >= 50, style.zIndex);
+      check(
+        `${prefix}: the container owns the background and the bottom border`,
+        style.background !== 'rgba(0, 0, 0, 0)' && style.borderBottom !== '0px',
+        `${style.background} / ${style.borderBottom}`,
+      );
+      check(`${prefix}: the sticky container has a positive height`, style.height > 0, `${style.height} px`);
+
+      await page.evaluate(() => window.scrollTo(0, 1400));
+      await page.waitForTimeout(150);
+      const scrolledTop = await stickyContainer.evaluate((element) => Math.round(element.getBoundingClientRect().top));
+      check(`${prefix}: header stays on screen after scrolling`, Math.abs(scrolledTop) <= 1, `top ${scrolledTop} px`);
+      check(`${prefix}: no horizontal overflow after scrolling`, (await overflow(page)) <= 1, `overflow ${await overflow(page)} px`);
+
+      const stickyHeightVariable = await page.evaluate(() =>
+        getComputedStyle(document.documentElement).getPropertyValue('--sticky-header-height').trim(),
+      );
+      check(`${prefix}: the sticky header height is a CSS variable`, stickyHeightVariable !== '', stickyHeightVariable);
+    }
+
+    const scrollMargin = await page.evaluate(() => {
+      const probe = document.createElement('section');
+      probe.id = 'menu-acceptance-probe';
+      document.body.append(probe);
+      const value = getComputedStyle(probe).scrollMarginTop;
+      probe.remove();
+      return value;
+    });
+    check(
+      `${prefix}: menu anchors reserve the sticky header height`,
+      Number.parseFloat(scrollMargin) > 0,
+      scrollMargin,
+    );
+
+    const header = page.getByRole('banner');
+    const brand = header.getByRole('link', { name: 'Сакура', exact: true });
+    const call = header.getByRole('link', { name: 'Позвонить' });
+    const cart = header.getByRole('link', { name: /Корзина/ });
+    const nav = header.getByRole('navigation', { name: 'Основная навигация' });
+
+    if (width === 360) {
+      const brandBox = await rect(brand);
+      const callBox = await rect(call);
+      const cartBox = await rect(cart);
+      const navBox = await rect(nav);
+
+      check(
+        `${prefix}: brand, call and cart share one row`,
+        sameRow(brandBox, callBox, cartBox),
+        JSON.stringify({ brandBox, callBox, cartBox }),
+      );
+      check(
+        `${prefix}: navigation is a visible row below them`,
+        navBox !== null &&
+          navBox.height >= 40 &&
+          brandBox !== null &&
+          navBox.y >= brandBox.y + brandBox.height - 2 &&
+          navBox.y + navBox.height <= height,
+        JSON.stringify(navBox),
+      );
+      check(
+        `${prefix}: all four navigation links are visible`,
+        (await nav.getByRole('link').count()) === 4,
+        String(await nav.getByRole('link').count()),
+      );
+    } else {
+      const brandBox = await rect(brand);
+      const callBox = await rect(call);
+      const cartBox = await rect(cart);
+      const navBox = await rect(nav);
+
+      check(
+        `${prefix}: brand, navigation and actions fit on one row`,
+        sameRow(brandBox, callBox, cartBox, navBox),
+        JSON.stringify({ brandBox, callBox, cartBox, navBox }),
+      );
+    }
+
+    await page.close();
+  }
 
   const menu = await browser.newPage({ viewport: { width: 1280, height: 900 } });
   await menu.goto(url('menu/rolls/klassicheskie'), { waitUntil: 'networkidle' });
