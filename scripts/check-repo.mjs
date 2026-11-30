@@ -1,7 +1,7 @@
-// Repository hygiene checks: tracked paths, debugging leftovers and local paths in docs.
-// These are the mechanical standards that a reviewer would otherwise grep by hand.
+// Repository hygiene checks: tracked paths, debugging leftovers, local paths in docs and
+// the ADR index. These are the mechanical standards that a reviewer would otherwise grep by hand.
 import { execFileSync } from 'node:child_process';
-import { readFile } from 'node:fs/promises';
+import { readdir, readFile } from 'node:fs/promises';
 
 const TEXT_FILE = /\.(?:md|ts|tsx|mjs|js|json|yml|yaml|css|html|sh|txt)$/;
 const FORBIDDEN_TRACKED = ['.agent-notes/', '.npm-cache/', '.tmp', '.worktrees/', 'dist/', 'internal/', 'node_modules/'];
@@ -52,6 +52,18 @@ for (const file of tracked) {
   });
 }
 
+// A new ADR is unreachable until the domain doc names it, so the index is checked, not
+// reviewed by eye.
+const ADR_DIR = 'docs/adr';
+const ADR_INDEX = 'docs/agents/domain.md';
+const adrIndex = await readFile(ADR_INDEX, 'utf8').catch(() => null);
+if (adrIndex !== null) {
+  const adrs = (await readdir(ADR_DIR).catch(() => [])).filter((name) => /^\d{4}-.+\.md$/.test(name)).sort();
+  for (const adr of adrs) {
+    if (!adrIndex.includes(adr)) fail(ADR_INDEX, 0, `ADR ${adr} is not listed in the decision tree`);
+  }
+}
+
 if (failures.length > 0) {
   console.error('[check-repo] Repository hygiene failed:');
   for (const failure of failures) {
@@ -60,4 +72,4 @@ if (failures.length > 0) {
   process.exit(1);
 }
 
-console.log('[check-repo] OK: tracked paths, debugging leftovers and local paths are clean.');
+console.log('[check-repo] OK: tracked paths, debugging leftovers, local paths and the ADR index are clean.');

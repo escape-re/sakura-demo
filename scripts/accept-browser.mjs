@@ -1,13 +1,115 @@
 // Smoke acceptance of the built demo in a real browser: things jsdom cannot check.
-// Run against a served build: `npm run preview`, then `npm run accept [url]`.
-import { execFileSync } from 'node:child_process';
+// With no argument it starts `vite preview` for the local `dist/` on a free port, so two
+// worktrees never share a server. With a URL it checks that server and refuses a build
+// that differs from the local `dist/`.
+import { execFileSync, spawn } from 'node:child_process';
+import { readFile } from 'node:fs/promises';
+import { createServer } from 'node:net';
+import { resolve } from 'node:path';
 
 import { chromium } from 'playwright-core';
 
-const DEFAULT_URL = 'http://127.0.0.1:4173/sakura-demo/';
-const baseUrl = new URL(process.argv[2] ?? DEFAULT_URL);
-if (!baseUrl.pathname.endsWith('/')) baseUrl.pathname += '/';
+const explicitUrl = process.argv[2] ?? null;
+const BUILD_DIR = resolve(process.cwd(), 'dist');
+const LOOPBACK = new Set(['127.0.0.1', 'localhost', '::1', '[::1]']);
+const ASSET_REF = /<(?:script|link)\b[^>]*?\b(?:src|href)="([^"]*\/assets\/[^"]+)"/gi;
+
+function assetPaths(html) {
+  return [...html.matchAll(ASSET_REF)].map((match) => match[1]).sort();
+}
+
+async function freePort() {
+  const server = createServer();
+  await new Promise((done, fail) => server.once('error', fail).listen(0, '127.0.0.1', done));
+  const { port } = server.address();
+  await new Promise((done) => server.close(done));
+  return port;
+}
+
+async function waitForPreview(target, child, log) {
+  for (let attempt = 0; attempt < 100; attempt += 1) {
+    if (child.exitCode !== null) break;
+    try {
+      const response = await fetch(target, { signal: AbortSignal.timeout(1000) });
+      if (response.ok) return;
+    } catch {}
+    await new Promise((done) => setTimeout(done, 100));
+  }
+  throw new Error(`vite preview did not answer on ${target}; run \`npm run build\` first\n${log.join('')}`);
+}
+
+/** Starts the local preview and returns its URL plus a stop function. */
+async function startPreview() {
+  const port = await freePort();
+  const child = spawn(
+    process.execPath,
+    [
+      resolve('node_modules/vite/bin/vite.js'),
+      'preview',
+      '--host',
+      '127.0.0.1',
+      '--port',
+      String(port),
+      '--strictPort',
+    ],
+    { stdio: ['ignore', 'pipe', 'pipe'], env: process.env },
+  );
+  const log = [];
+  child.stdout.on('data', (chunk) => log.push(String(chunk)));
+  child.stderr.on('data', (chunk) => log.push(String(chunk)));
+  const target = `http://127.0.0.1:${port}/sakura-demo/`;
+  const stop = () => {
+    if (child.exitCode === null) child.kill('SIGTERM');
+  };
+  try {
+    await waitForPreview(target, child, log);
+  } catch (error) {
+    stop();
+    throw error;
+  }
+  return { target, stop };
+}
+
+/** Fails when the addressed server serves a build other than the local `dist/`. */
+async function assertLocalBuild(target) {
+  let local;
+  try {
+    local = assetPaths(await readFile(resolve(BUILD_DIR, 'index.html'), 'utf8'));
+  } catch {
+    throw new Error(`no ${BUILD_DIR}/index.html: run \`npm run build\` first`);
+  }
+  const served = assetPaths(await (await fetch(target)).text());
+  const same =
+    served.length > 0 &&
+    served.length === local.length &&
+    served.every((asset, index) => asset === local[index]);
+  if (!same) {
+    const show = (assets) => assets.join(', ') || 'none';
+    throw new Error(
+      `${target} serves another build: local ${show(local)}, served ${show(served)}; ` +
+        'start the preview from this worktree',
+    );
+  }
+}
+
+let preview = null;
+let baseUrl;
+try {
+  if (explicitUrl === null) preview = await startPreview();
+  baseUrl = new URL(explicitUrl ?? preview.target);
+  if (!baseUrl.pathname.endsWith('/')) baseUrl.pathname += '/';
+  if (LOOPBACK.has(baseUrl.hostname)) await assertLocalBuild(baseUrl.href);
+} catch (error) {
+  preview?.stop();
+  console.error(`accept: ${error.message}`);
+  process.exit(1);
+}
 const url = (path) => new URL(path, baseUrl).href;
+process.on('SIGINT', () => {
+  preview?.stop();
+  process.exit(130);
+});
+process.on('exit', () => preview?.stop());
 
 const browserPath = execFileSync(process.execPath, ['scripts/find-browser.mjs'], { encoding: 'utf8' }).trim();
 const failures = [];
@@ -955,6 +1057,7 @@ try {
   check('404: unknown route shows the explanation', (await text(missing)).includes('Страница не найдена'));
 } finally {
   await browser.close();
+  preview?.stop();
 }
 
 if (failures.length > 0) {
